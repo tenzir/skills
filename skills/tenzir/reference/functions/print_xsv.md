@@ -17,7 +17,9 @@ print_xsv(input:record, field_separator=str, list_separator=str, null_value=str)
 
 ## Description
 
-The `parse_xsv` function prints a record’s values as delimiter separated string.
+The `print_xsv` function prints a record’s values as delimiter separated string.
+
+A nested record contributes the values of its fields. A `null` nested record prints as a single `null_value`, like any other `null`.
 
 The following table lists existing XSV configurations:
 

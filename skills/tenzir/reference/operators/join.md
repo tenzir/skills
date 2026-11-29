@@ -145,7 +145,7 @@ A source subpipeline that produces the right-hand events. It must start with a s
 
 ### Query optimization
 
-The compiler pushes downstream [`select`](select.md) projections, infallible [`where`](where.md) filters, equivalence-class predicates across plain `lhs == rhs` key pairs, and [`head`](head.md) limits (for `kind="left"`) through `join` into upstream and right-hand sources where semantically safe. For `kind="semi"` and `kind="anti"`, the right-hand source projects down to key fields only. When `pick` is not `"all"`, right-side filters stay after `join` so candidate selection remains exact; when event-time streaming (`on`) is active, filters stay after `join` on both sides so filtered events still advance watermarks (projections still push down to both sources).
+The compiler pushes downstream [`select`](select.md) projections, infallible [`where`](where.md) filters, equivalence-class predicates across plain `lhs == rhs` key pairs, and [`head`](head.md) limits (for `kind="left"` in finite build and periodic snapshot modes) through `join` into upstream and right-hand sources where semantically safe. For `kind="semi"` and `kind="anti"`, the right-hand source projects down to key fields only. In streaming windowed mode, [`head`](head.md) limits stay after `join` because output emits in match and finalization order rather than input order. When `pick` is not `"all"`, right-side filters stay after `join` so candidate selection remains exact; when event-time streaming (`on`) is active, filters stay after `join` on both sides so filtered events still advance watermarks (projections still push down to both sources).
 
 ## Examples
 

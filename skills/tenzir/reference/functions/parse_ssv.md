@@ -43,7 +43,7 @@ The string denoting an absent value.
 
 ### `auto_expand = bool (optional)`
 
-Automatically add fields to the schema when encountering events with too many values instead of dropping the excess values.
+Add a field for every excess value instead of dropping the excess values. The added fields are named `unnamed1`, `unnamed2`, and so on. Each string gets only the fields for its own excess values, independent of other strings.
 
 ### `auto_fill = bool (optional)`
 

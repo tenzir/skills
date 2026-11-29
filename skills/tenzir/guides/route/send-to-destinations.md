@@ -113,7 +113,7 @@ These operators preserve event structure instead of requiring a `message` expres
 
 ### Analytics platforms
 
-Send data to platforms like [Splunk](https://tenzir.com/product/integrations/splunk.md), [OpenSearch](https://tenzir.com/product/integrations/opensearch.md), [Elasticsearch](https://tenzir.com/product/integrations/elasticsearch.md), and [VictoriaLogs](https://tenzir.com/product/integrations/victorialogs.md), which accepts the same bulk API as OpenSearch.
+Send data to platforms like [Splunk](https://tenzir.com/product/integrations/splunk.md), [OpenSearch](https://tenzir.com/product/integrations/opensearch.md), [Elasticsearch](https://tenzir.com/product/integrations/elasticsearch.md), [VictoriaLogs](https://tenzir.com/product/integrations/victorialogs.md) (which accepts the same bulk API as OpenSearch), and [Grafana Loki](https://tenzir.com/product/integrations/grafana-loki.md).
 
 Send to a Splunk HEC endpoint with [`to_splunk`](../../reference/operators/to_splunk.md):
 
@@ -130,6 +130,25 @@ from {time: 2026-01-01T00:00:00Z, message: "authentication failed"}
 to_opensearch "https://opensearch.example.com:9200",
   action="index",
   index="security-events"
+```
+
+Send logs to Grafana Loki with [`to_loki`](../../reference/operators/to_loki.md), mapping fields to stream labels, structured metadata, and per-event tenant IDs:
+
+```tql
+from {
+  ts: 2026-01-01T00:00:00Z,
+  service: "auth",
+  org_id: "prod-eu",
+  trace_id: "4bf92f3577b34da6",
+  message: "authentication failed",
+}
+to_loki "https://loki.example.com",
+  labels={app: service},
+  line=this,
+  timestamp=ts,
+  structured_metadata={trace_id: trace_id},
+  tenant=org_id,
+  headers={Authorization: "Bearer " + secret("LOKI_TOKEN")}
 ```
 
 ### Cloud services

@@ -1,6 +1,6 @@
 ---
 title: "Set budget"
-description: "Sets, changes or removes an organization's monthly budget, in the smallest unit of its currency, in whole units of it: 150000 is 1,500."
+description: "Sets, changes or removes an organization's monthly budget, in the smallest unit of its currency, in whole units of it."
 canonical: https://tenzir.com/docs/reference/api/billing/set-budget
 source: https://tenzir.com/docs/reference/api/billing/set-budget.md
 section: "Docs"
@@ -8,13 +8,13 @@ section: "Docs"
 
 # Set budget
 
-> Sets, changes or removes an organization's monthly budget, in the smallest unit of its currency, in whole units of it: 150000 is 1,500.
+> Sets, changes or removes an organization's monthly budget, in the smallest unit of its currency, in whole units of it.
 
 `POST /api/organizations/{org}/billing/set-budget`
 
-Sets, changes or removes an organization's monthly budget, in the smallest unit of its currency, in whole units of it: 150000 is 1,500. Only Enterprise can set one. It applies to PAYG ingest and infrastructure spend, not the minimum-spend shortfall, taxes or credit purchases, and warns and enforces but never caps the invoice. Requires Organization.setBudget
+Sets, changes or removes an organization's monthly budget, in the smallest unit of its currency, in whole units of it. Only Enterprise can set one. Requires Organization.setBudget
 
-Authentication: `bearer` + `session` + `apiKey`.
+Authentication: `apiKey` + `session` + `bearer`.
 
 ## Path parameters
 

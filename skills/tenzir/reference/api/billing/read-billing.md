@@ -1,6 +1,6 @@
 ---
 title: "Read billing"
-description: "How an organization is billed, its plan and currency, the plans it can switch to, any scheduled month-end downgrade to Community, and current Community downgrade cleanup blockers."
+description: "How an organization is billed, its plan and currency, its Stripe Subscription billing state (status, current period, scheduled cancellation, delinquency), cached card summary, Community downgrade blockers, and offered plans."
 canonical: https://tenzir.com/docs/reference/api/billing/read-billing
 source: https://tenzir.com/docs/reference/api/billing/read-billing.md
 section: "Docs"
@@ -8,13 +8,13 @@ section: "Docs"
 
 # Read billing
 
-> How an organization is billed, its plan and currency, the plans it can switch to, any scheduled month-end downgrade to Community, and current Community downgrade cleanup blockers.
+> How an organization is billed, its plan and currency, its Stripe Subscription billing state (status, current period, scheduled cancellation, delinquency), cached card summary, Community downgrade blockers, and offered plans.
 
 `GET /api/organizations/{org}/billing`
 
-How an organization is billed, its plan and currency, the plans it can switch to, any scheduled month-end downgrade to Community, and current Community downgrade cleanup blockers. An organization without a currency gets one suggested from the region the request comes from. Requires Organization.readBilling
+How an organization is billed, its plan and currency, its Stripe Subscription billing state (status, current period, scheduled cancellation, delinquency), cached card summary, Community downgrade blockers, and offered plans. Requires Organization.readBilling
 
-Authentication: `bearer` + `session` + `apiKey`.
+Authentication: `apiKey` + `session` + `bearer`.
 
 ## Path parameters
 
@@ -27,7 +27,7 @@ Authentication: `bearer` + `session` + `apiKey`.
 
 ## Responses
 
-### `200`: How an organization is billed, its budget, and the plans on offer
+### `200`: How an organization is billed, its budget, subscription state, and the plans on offer
 
 Media type: `application/json`
 
@@ -78,8 +78,6 @@ Media type: `application/json`
 
         * `grantExpiryWarningDays` (`integer`, optional): How many days before the last active credit grant expires to warn the organization. Range: `> 0, <= 9007199254740991`.
 
-        * `hostedEgressBytesPerCredit` (`integer | null`, optional): Maximum Cloud NAT internet egress per granted credit for Community hosted deployments, in decimal bytes; null disables the guardrail. Range: `> 0, <= 9007199254740991`.
-
         * `hostedAllowanceCredits` (`string | null`, required)
 
         * `signupGrant` (`Signup Grant Terms | null`, required): The free credits a new user gets once, on the default organization, for any usage
@@ -101,17 +99,8 @@ Media type: `application/json`
 
           Map values:
 
-          Any of:
-
-          * **Option 1** (`object`)
-
-            * `creditListPrice` (`integer`, required): One credit at list price, which PAYG always pays. Range: `> 0, <= 9007199254740991`.
-            * `monthlyMinimum` (`integer`, required): The least an organization pays per calendar month, in arrears: paid usage (PAYG and purchased credits at what was paid for them) counts toward it, free credits never do, and nothing rolls over. Range: `>= 0, <= 9007199254740991`.
-
-          * **Option 2** (`object`)
-
-            * `creditListPrice` (`integer`, required): One credit at list price, which PAYG always pays. Range: `> 0, <= 9007199254740991`.
-            * `platformFee` (`integer`, required): The monthly minimum, as plans published before it name it. Range: `>= 0, <= 9007199254740991`.
+          * `creditListPrice` (`integer`, required): One credit at list price, which PAYG always pays. Range: `> 0, <= 9007199254740991`.
+          * `monthlyMinimum` (`integer`, required): The least an organization pays per calendar month, in arrears: paid usage (PAYG and purchased credits at what was paid for them) counts toward it, free credits never do, and nothing rolls over. Range: `>= 0, <= 9007199254740991`.
 
         * `ingestCreditsPerGb` (`object`, required): Per decimal GB of ingress; egress has no meter
 
@@ -204,8 +193,6 @@ Media type: `application/json`
 
     * `grantExpiryWarningDays` (`integer`, optional): How many days before the last active credit grant expires to warn the organization. Range: `> 0, <= 9007199254740991`.
 
-    * `hostedEgressBytesPerCredit` (`integer | null`, optional): Maximum Cloud NAT internet egress per granted credit for Community hosted deployments, in decimal bytes; null disables the guardrail. Range: `> 0, <= 9007199254740991`.
-
     * `hostedAllowanceCredits` (`string | null`, required)
 
     * `signupGrant` (`Signup Grant Terms | null`, required): The free credits a new user gets once, on the default organization, for any usage
@@ -256,8 +243,6 @@ Media type: `application/json`
 
       * `grantExpiryWarningDays` (`integer`, optional): How many days before the last active credit grant expires to warn the organization. Range: `> 0, <= 9007199254740991`.
 
-      * `hostedEgressBytesPerCredit` (`integer | null`, optional): Maximum Cloud NAT internet egress per granted credit for Community hosted deployments, in decimal bytes; null disables the guardrail. Range: `> 0, <= 9007199254740991`.
-
       * `hostedAllowanceCredits` (`string | null`, required)
 
       * `signupGrant` (`Signup Grant Terms | null`, required): The free credits a new user gets once, on the default organization, for any usage
@@ -279,17 +264,8 @@ Media type: `application/json`
 
         Map values:
 
-        Any of:
-
-        * **Option 1** (`object`)
-
-          * `creditListPrice` (`integer`, required): One credit at list price, which PAYG always pays. Range: `> 0, <= 9007199254740991`.
-          * `monthlyMinimum` (`integer`, required): The least an organization pays per calendar month, in arrears: paid usage (PAYG and purchased credits at what was paid for them) counts toward it, free credits never do, and nothing rolls over. Range: `>= 0, <= 9007199254740991`.
-
-        * **Option 2** (`object`)
-
-          * `creditListPrice` (`integer`, required): One credit at list price, which PAYG always pays. Range: `> 0, <= 9007199254740991`.
-          * `platformFee` (`integer`, required): The monthly minimum, as plans published before it name it. Range: `>= 0, <= 9007199254740991`.
+        * `creditListPrice` (`integer`, required): One credit at list price, which PAYG always pays. Range: `> 0, <= 9007199254740991`.
+        * `monthlyMinimum` (`integer`, required): The least an organization pays per calendar month, in arrears: paid usage (PAYG and purchased credits at what was paid for them) counts toward it, free credits never do, and nothing rolls over. Range: `>= 0, <= 9007199254740991`.
 
       * `ingestCreditsPerGb` (`object`, required): Per decimal GB of ingress; egress has no meter
 
@@ -335,27 +311,7 @@ Media type: `application/json`
     * `effectiveFrom` (`string`, required)
     * `edition` (`"provisioned"`, required)
 
-* `scheduledDowngrade` (`Scheduled Downgrade | null`, optional): A pending Enterprise to Community downgrade scheduled for the end of the current UTC calendar month
-
-  * `targetEdition` (`"community"`, required): The edition the organization will switch to at effectiveAt
-
-  * `effectiveAt` (`string`, required)
-
-  * `requestedAt` (`string`, required)
-
-  * `blockedReason` (`string | null`, optional)
-
-  * `blockedAt` (`string | null`, optional)
-
-  * `blockers` (`Community Downgrade Blockers`, required): Current blockers to clear before the scheduled downgrade can execute
-
-    * `missingOwner` (`boolean`, optional): No active organization member holds the built-in Owner role
-    * `workspaces` (`integer`, required): Number of workspaces above the Community limit (0 when within the limit of 1). Range: `>= 0, <= 9007199254740991`.
-    * `deployments` (`integer`, required): Number of deployments above the Community limit (0 when within the limit of 1). Range: `>= 0, <= 9007199254740991`.
-    * `ingestEndpoints` (`integer`, required): Number of ingest endpoints above the Community limit (0 when within the limit of 1). Range: `>= 0, <= 9007199254740991`.
-    * `oversizedHostedDeployments` (`integer`, required): Number of Tenzir-hosted deployments larger than Community supports (or any hosted deployment when Community offers none). Range: `>= 0, <= 9007199254740991`.
-
-* `downgradeBlockers` (`Community Downgrade Blockers | null`, optional): Missing ownership and excess resources that prevent a downgrade to Community
+* `downgradeBlockers` (`Community Downgrade Blockers | null`, optional): Missing ownership and excess resources above Community edition limits
 
   * `missingOwner` (`boolean`, optional): No active organization member holds the built-in Owner role
   * `workspaces` (`integer`, required): Number of workspaces above the Community limit (0 when within the limit of 1). Range: `>= 0, <= 9007199254740991`.
@@ -367,22 +323,24 @@ Media type: `application/json`
 
 * `paymentProvider` (`enum`, optional): Which payment backend this installation uses for self-serve billing. Allowed values: `stripe`, `fake`, `unavailable`.
 
-* `paymentMethod` (`Payment Method Summary`, optional): Summary of the organization’s saved payment method
+* `stripeTestMode` (`boolean`, optional)
+
+* `paymentMethod` (`Payment Method Summary`, optional): Cached summary of the organization’s Stripe customer default card
 
   * `brand` (`string | null`, required)
   * `last4` (`string | null`, required)
   * `expMonth` (`integer | null`, required) Range: `>= 1, <= 12`.
   * `expYear` (`integer | null`, required) Range: `>= 2000, <= 9007199254740991`.
-  * `status` (`enum`, required): Current authentication and usability state of the organization’s saved payment method. Allowed values: `none`, `active`, `requires_action`, `failed`.
 
-* `pendingSetup` (`Billing Setup Session Summary | null`, optional): Current state of a Stripe card setup session
+* `subscriptionBilling` (`Subscription Billing State | null`, optional): Lifecycle, billing period, scheduled cancellation, and delinquency state of the organization’s Stripe Subscription
 
-  * `id` (`string`, required): Unique identifier of a Stripe card setup session
-  * `purpose` (`enum`, required): Why the organization started a Stripe payment method setup session. Allowed values: `upgrade`, `replace_payment_method`.
-  * `status` (`enum`, required): Lifecycle status of a Stripe payment method setup session. Allowed values: `pending`, `completed`, `failed`, `canceled`, `expired`.
-  * `currency` (`string | null`, required): An ISO 4217 code. A plan offers the currencies it has prices for, and nothing converts between them
-  * `failureReason` (`string | null`, required)
-  * `createdAt` (`string`, required)
+  * `status` (`enum`, required): Canonical status of the organization’s Enterprise Stripe Subscription. Allowed values: `active`, `past_due`, `unpaid`, `canceled`, `incomplete`, `incomplete_expired`, `trialing`, `paused`.
+  * `currentPeriodStart` (`string | null`, required)
+  * `currentPeriodEnd` (`string | null`, required)
+  * `cancelAt` (`string | null`, required)
+  * `invoiceFinalizationFailed` (`boolean`, required): Whether Stripe could not finalize the latest subscription invoice (for example due to an incomplete billing address for tax)
+
+* `pendingUpgrade` (`boolean`, optional)
 
 * `pendingPurchase` (`Pending Credit Purchase Summary | null`, optional): Non-secret summary of a pending prepaid credit purchase on the billing overview
 
@@ -390,7 +348,7 @@ Media type: `application/json`
   * `quantity` (`integer`, required) Range: `> 0, <= 9007199254740991`.
   * `quotedAmount` (`integer`, required): Quoted pre-tax amount in minor units. Range: `> 0, <= 9007199254740991`.
   * `currency` (`string`, required): An ISO 4217 code. A plan offers the currencies it has prices for, and nothing converts between them
-  * `status` (`enum`, required): Lifecycle status of a prepaid credit purchase. Allowed values: `pending`, `paid`, `failed`, `canceled`, `expired`, `refunded`, `disputed`.
+  * `status` (`enum`, required): Lifecycle status of a prepaid credit purchase. Allowed values: `pending`, `paid`, `failed`, `expired`.
   * `createdAt` (`string`, required)
 
 ### `400`: CredentialConflict | Validation

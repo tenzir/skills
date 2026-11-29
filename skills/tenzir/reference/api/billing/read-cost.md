@@ -1,6 +1,6 @@
 ---
 title: "Read cost"
-description: "What the usage of an organization uses in the current billing period: on Community, today’s daily self-hosted allowance, credit balance, grants, and credit consumption by category and day (never invoiced, no PAYG); on Enterprise, credits an"
+description: "What the usage of an organization uses in the current billing period."
 canonical: https://tenzir.com/docs/reference/api/billing/read-cost
 source: https://tenzir.com/docs/reference/api/billing/read-cost.md
 section: "Docs"
@@ -8,13 +8,13 @@ section: "Docs"
 
 # Read cost
 
-> What the usage of an organization uses in the current billing period: on Community, today’s daily self-hosted allowance, credit balance, grants, and credit consumption by category and day (never invoiced, no PAYG); on Enterprise, credits an
+> What the usage of an organization uses in the current billing period.
 
 `GET /api/organizations/{org}/billing/cost`
 
-What the usage of an organization uses in the current billing period: on Community, today’s daily self-hosted allowance, credit balance, grants, and credit consumption by category and day (never invoiced, no PAYG); on Enterprise, credits and PAYG by category, paid usage against the monthly minimum spend, the cost to date (PAYG plus any minimum shortfall), the estimated invoice, each credit grant’s balance, the projection at the current rate, and each day of the period and the last 30 days. Organization-scoped ingest endpoint ingress is represented in daily rows with `hosting: "tenzir"` and the nil UUID (`00000000-0000-0000-0000-000000000000`) for `deploymentId` and `workspaceId`. Days the usage ledger has not closed are estimates from telemetry. Requires Organization.readCost
+What the usage of an organization uses in the current billing period. Requires Organization.readCost
 
-Authentication: `bearer` + `session` + `apiKey`.
+Authentication: `apiKey` + `session` + `bearer`.
 
 ## Path parameters
 
@@ -105,13 +105,12 @@ Any of:
 
     * `status` (`enum`, required): Derived from the dates and what is left, never stored. Allowed values: `active`, `upcoming`, `used`, `expired`.
 
-    * `purchase` (`Credit Grant Purchase Metadata | null`, optional): Linked prepaid Stripe purchase status, tax summary, and refund total for a purchased credit grant; bearer invoice URLs are read separately via Organization.readCreditPurchase
+    * `purchase` (`Credit Grant Purchase Metadata | null`, optional): Linked prepaid Stripe purchase status and tax summary for a purchased credit grant; bearer invoice URLs are read separately via Organization.readCreditPurchase
 
       * `purchaseId` (`string`, required): Unique identifier of a prepaid credit purchase
-      * `status` (`enum`, required): Lifecycle status of a prepaid credit purchase. Allowed values: `pending`, `paid`, `failed`, `canceled`, `expired`, `refunded`, `disputed`.
+      * `status` (`enum`, required): Lifecycle status of a prepaid credit purchase. Allowed values: `pending`, `paid`, `failed`, `expired`.
       * `taxAmount` (`integer | null`, required) Range: `>= 0, <= 9007199254740991`.
       * `totalPaid` (`integer | null`, required) Range: `>= 0, <= 9007199254740991`.
-      * `refundedAmount` (`integer`, required): Total refunded minor units recorded against this purchase. Range: `>= 0, <= 9007199254740991`.
 
   * `days` (`array<Community Day Usage>`, required): Every day from the earlier of the period start and 29 days ago through today, oldest first
 
@@ -251,13 +250,12 @@ Any of:
 
     * `status` (`enum`, required): Derived from the dates and what is left, never stored. Allowed values: `active`, `upcoming`, `used`, `expired`.
 
-    * `purchase` (`Credit Grant Purchase Metadata | null`, optional): Linked prepaid Stripe purchase status, tax summary, and refund total for a purchased credit grant; bearer invoice URLs are read separately via Organization.readCreditPurchase
+    * `purchase` (`Credit Grant Purchase Metadata | null`, optional): Linked prepaid Stripe purchase status and tax summary for a purchased credit grant; bearer invoice URLs are read separately via Organization.readCreditPurchase
 
       * `purchaseId` (`string`, required): Unique identifier of a prepaid credit purchase
-      * `status` (`enum`, required): Lifecycle status of a prepaid credit purchase. Allowed values: `pending`, `paid`, `failed`, `canceled`, `expired`, `refunded`, `disputed`.
+      * `status` (`enum`, required): Lifecycle status of a prepaid credit purchase. Allowed values: `pending`, `paid`, `failed`, `expired`.
       * `taxAmount` (`integer | null`, required) Range: `>= 0, <= 9007199254740991`.
       * `totalPaid` (`integer | null`, required) Range: `>= 0, <= 9007199254740991`.
-      * `refundedAmount` (`integer`, required): Total refunded minor units recorded against this purchase. Range: `>= 0, <= 9007199254740991`.
 
   * `days` (`array<Day Cost>`, required): Every day from the earlier of the period start and 29 days ago through today, oldest first
 

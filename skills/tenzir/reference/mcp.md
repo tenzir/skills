@@ -13,7 +13,7 @@ The [platform](../explanations/platform.md)’s MCP server lets an AI agent do w
 
 ## Endpoint
 
-The server uses the streamable HTTP transport at `https://platform.tenzir.com/mcp`. Clients discover how to sign in from the platform’s live [OAuth protected resource metadata](https://platform.tenzir.com/.well-known/oauth-protected-resource/mcp), so a client needs nothing but the endpoint URL:
+The server uses the streamable HTTP transport at `https://platform.tenzir.com/mcp` and supports MCP protocol revisions `2026-07-28` (stateless) and `2025-11-25` (session-based). Clients discover how to sign in from the platform’s live [OAuth protected resource metadata](https://platform.tenzir.com/.well-known/oauth-protected-resource/mcp), so a client needs nothing but the endpoint URL:
 
 | Resource                                                                                                  | Purpose                                                              |
 | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -89,7 +89,7 @@ The `read_docs` tool serves our documentation, laid out for agents, and the sche
 
 * The `skill` parameter selects the skill: `tenzir` by default, or a schema skill such as `tenzir-ocsf`.
 * The `version` parameter selects the docs of a deployment’s Tenzir release, as `list_deployments` reports it. A version between releases reads the newest release before it, and without a version, the tool reads the latest Tenzir 7 release. The result names the release that answered.
-* A `query` searches the docs, or a single long page when you also give one.
+* The `query` parameter searches across the selected skill (both the `tenzir` docs and schema skills such as `tenzir-ocsf`), or within a single `page` when one is given, returning matching excerpts and page paths.
 
 An agent connected via MCP therefore needs no skills installed.
 

@@ -7,9 +7,9 @@ section: "Docs"
 
 # Azure Authentication
 
-> Tenzir’s Azure operators authenticate with Microsoft Entra ID using the Azure SDK’s default credential chain, a shared account key, an application client secret, or workload identity federation. This page describes the shared azureauth option used by fromazureblobstorage and toazureblobstorage.
+> Tenzir’s Azure operators authenticate with Microsoft Entra ID using the Azure SDK’s default credential chain, a shared account key, an application client secret, or workload identity federation. This page describes the shared azureauth option used by fromazureblobstorage, toazureblobstorage, and fromlokistorage.
 
-Tenzir’s Azure operators authenticate with Microsoft Entra ID using the Azure SDK’s default credential chain, a shared account key, an application client secret, or workload identity federation. This page describes the shared `azure_auth` option used by [`from_azure_blob_storage`](operators/from_azure_blob_storage.md) and [`to_azure_blob_storage`](operators/to_azure_blob_storage.md).
+Tenzir’s Azure operators authenticate with Microsoft Entra ID using the Azure SDK’s default credential chain, a shared account key, an application client secret, or workload identity federation. This page describes the shared `azure_auth` option used by [`from_azure_blob_storage`](operators/from_azure_blob_storage.md), [`to_azure_blob_storage`](operators/to_azure_blob_storage.md), and [`from_loki_storage`](operators/from_loki_storage.md).
 
 ## Ambient credentials
 

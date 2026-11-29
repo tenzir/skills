@@ -1,6 +1,6 @@
 ---
 title: "Read usage state"
-description: "Where an organization stands against its usage limit, and the state of each of its deployments: active, locked or suspended."
+description: "Where an organization stands against its usage limit, Enterprise subscription delinquency state, and Community over-limit restrictions, and the state of each deployment and ingest endpoint."
 canonical: https://tenzir.com/docs/reference/api/billing/read-usage-state
 source: https://tenzir.com/docs/reference/api/billing/read-usage-state.md
 section: "Docs"
@@ -8,13 +8,13 @@ section: "Docs"
 
 # Read usage state
 
-> Where an organization stands against its usage limit, and the state of each of its deployments: active, locked or suspended.
+> Where an organization stands against its usage limit, Enterprise subscription delinquency state, and Community over-limit restrictions, and the state of each deployment and ingest endpoint.
 
 `GET /api/organizations/{org}/usage/state`
 
-Where an organization stands against its usage limit, and the state of each of its deployments: active, locked or suspended. On Community, running out of credits or exceeding the hosted internet egress guardrail (`credits.hostedEgressExceeded`) suspends Tenzir-hosted deployments immediately, while self-hosted deployments keep running within the daily UTC allowance and suspend beyond it until 00:00 UTC (`resumableAt`). On Enterprise with a budget, reaching it suspends Tenzir-hosted deployments and makes self-hosted ones locked once the grace of the plan, by default 24 hours and 7 days, has passed since it was first reached in the billing period. A suspended deployment stays suspended until it is resumed. Ingest endpoints are Tenzir-hosted: whenever the limit suspends Tenzir-hosted deployments, whether the organization has any or not, it suspends its endpoints (`ingestEndpoints`), whose routers then refuse every request with 403 until each is resumed. It has no amounts. Requires Organization.readUsageState
+Where an organization stands against its usage limit, Enterprise subscription delinquency state, and Community over-limit restrictions, and the state of each deployment and ingest endpoint. Requires Organization.readUsageState
 
-Authentication: `bearer` + `session` + `apiKey`.
+Authentication: `apiKey` + `session` + `bearer`.
 
 ## Path parameters
 
@@ -82,6 +82,20 @@ Media type: `application/json`
   * `name` (`string`, required): The name pipelines refer to an ingest endpoint by, unique in its organization: lowercase letters, digits, and single dashes. Length: `>= 2, <= 21`.
   * `state` (`enum`, required): The state of an ingest endpoint. `suspended`: its router refuses every request sent to it with 403, so it accepts and bills nothing. It ends only when the endpoint is resumed, which the usage limit allows once it no longer suspends Tenzir-hosted resources. Allowed values: `active`, `suspended`.
   * `resumable` (`boolean`, required): Whether the endpoint is suspended and the usage limit allows resuming it now. Nothing resumes on its own
+
+* `delinquency` (`Subscription Delinquency State | null`, optional): Enterprise Stripe subscription delinquency and invoice finalization state affecting banners and enforcement
+
+  * `status` (`enum | null`, required): Whether an Enterprise Stripe subscription is `past_due` (provisioning blocked, hosted resources paused until payment) or `unpaid` (self-hosted also locked). Allowed values: `past_due`, `unpaid`.
+  * `provisioningRestricted` (`boolean`, required): True whenever the canonical Enterprise subscription is `past_due` or `unpaid`
+  * `invoiceFinalizationFailed` (`boolean`, required): True when Stripe could not finalize the latest subscription invoice
+
+* `overLimit` (`Community Downgrade Blockers | null`, optional): Missing ownership and excess resources above Community edition limits
+
+  * `missingOwner` (`boolean`, optional): No active organization member holds the built-in Owner role
+  * `workspaces` (`integer`, required): Number of workspaces above the Community limit (0 when within the limit of 1). Range: `>= 0, <= 9007199254740991`.
+  * `deployments` (`integer`, required): Number of deployments above the Community limit (0 when within the limit of 1). Range: `>= 0, <= 9007199254740991`.
+  * `ingestEndpoints` (`integer`, required): Number of ingest endpoints above the Community limit (0 when within the limit of 1). Range: `>= 0, <= 9007199254740991`.
+  * `oversizedHostedDeployments` (`integer`, required): Number of Tenzir-hosted deployments larger than Community supports (or any hosted deployment when Community offers none). Range: `>= 0, <= 9007199254740991`.
 
 ### `400`: CredentialConflict | Validation
 

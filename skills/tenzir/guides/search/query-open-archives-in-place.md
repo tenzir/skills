@@ -98,6 +98,24 @@ Choose the reader that fits your workload:
 * Use `from_s3` or `from_file` with `read_parquet` for direct object-store range reads, encrypted Parquet files (`encryption_key`), strict TQL semantics, and streaming scans that compose cleanly with TQL filters and normalization.
 * Use `from_duckdb ":memory:"` with `sql` when you need SQL joins across multiple Parquet files or DuckDB-specific SQL functions.
 
+## Query Grafana Loki 4 archives directly
+
+If your team archives logs in [Grafana Loki 4](https://tenzir.com/product/integrations/grafana-loki.md) object storage, use [`from_loki_storage`](../../reference/operators/from_loki_storage.md) to read TSDB indexes and MemChunk objects directly from `s3://`, `gs://`, `az://`, `abfs://`, `abfss://`, Azure HTTPS endpoints, or local filesystems without running a Loki server. Access is strictly read-only.
+
+Just like `read_parquet`, `from_loki_storage` uses downstream [`where`](../../reference/operators/where.md) predicates and [`head`](../../reference/operators/head.md) limits to prune TSDB periods, postings, and chunks while preserving exact TQL semantics:
+
+```tql
+from_loki_storage "s3://loki-prod-archive",
+  index_cache="/var/cache/tenzir/loki-tsdb",
+  deletes="annotate"
+where timestamp >= 2026-11-01T10:00:00Z and timestamp < 2026-11-01T11:00:00Z
+where tenant == "prod-eu" and labels.app == "api-gateway"
+select timestamp, labels, line, deleted_by
+head 100
+```
+
+Use `mode="inventory"` to inspect tenants, periods, and chunk counts before a broad search, or `mode="delete_requests"` and `deletes="annotate"` to keep forensic visibility into Loki delete requests during incident response.
+
 ## Combine archive hits with hot data stores
 
 Historical investigations often span both cold object-store archives and hot tables in a database or SIEM. Use [`merge`](../../reference/operators/merge.md) to query an S3 Parquet archive and a hot ClickHouse table in the same pipeline, tag each source tier, enrich the combined hits with a lookup-table context via [`context_enrich`](../../reference/operators/context_enrich.md), and order the result by time:
@@ -140,6 +158,7 @@ Querying in place is designed for selective investigations and analytics over st
 * [Replay historical events](../replay/replay-historical-events.md)
 * [Amazon S3](https://tenzir.com/product/integrations/amazon/s3.md)
 * [DuckDB](https://tenzir.com/product/integrations/duckdb.md)
+* [Grafana Loki](https://tenzir.com/product/integrations/grafana-loki.md)
 * [Transpilation](../../explanations/transpilation.md)
 * [Pipeline](../../explanations/pipeline.md)
 * [Optimizations](../../reference/optimizations.md)

@@ -12,7 +12,7 @@ section: "Docs"
 
 `POST /api/organizations/{org}/workspaces/{workspace}/hosted-deployments`
 
-Registers a deployment in a workspace that the platform runs itself, and starts it. It connects on its own, without an install. Refused when the platform hosts no deployments or no more of them, for a type not on offer for the organization (such as Large or X-Large on Community), for a cloud or region not on offer (such as AWS on Community), when the organization is restricted by a usage limit (including the Community hosted internet egress guardrail), for an image the registry does not have, and for a slug that another deployment in the workspace has or that the name cannot provide. Requires Workspace.createHostedDeployment.
+Registers a deployment in a workspace that the platform runs itself, and starts it. It connects on its own, without an install. Refused when the platform hosts no deployments or no more of them, for a type not on offer for the organization (such as Large or X-Large on Community), for a cloud or region not on offer (such as AWS on Community), when the organization is restricted by a usage limit (including fair-use limits), for an image the registry does not have, and for a slug that another deployment in the workspace has or that the name cannot provide. Requires Workspace.createHostedDeployment.
 
 Authentication: `bearer` + `session` + `apiKey`.
 

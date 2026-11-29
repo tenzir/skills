@@ -655,6 +655,14 @@ Receives events from an Apache Kafka topic.
 from_kafka "logs"
 ```
 
+### [from\_loki\_storage](operators/from_loki_storage.md)
+
+Reads Grafana Loki 4 archives directly from object storage or local filesystems without running a Loki server.
+
+```tql
+from_loki_storage "s3://loki-archive"
+```
+
 ### [from\_microsoft\_365\_activity](operators/from_microsoft_365_activity.md)
 
 Reads unified audit records from the Microsoft 365 Management Activity API.
@@ -1119,6 +1127,14 @@ Sends messages to an Apache Kafka topic.
 
 ```tql
 to_kafka "topic"
+```
+
+### [to\_loki](operators/to_loki.md)
+
+Sends events to Grafana Loki's HTTP Push API.
+
+```tql
+to_loki "https://loki.example.com"
 ```
 
 ### [to\_nats](operators/to_nats.md)
