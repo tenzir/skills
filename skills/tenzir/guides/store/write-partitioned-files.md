@@ -68,7 +68,7 @@ Each partition rotates independently. The operator checks `max_size` after it re
 
 ## Encrypt archived files
 
-Encrypt Parquet files before uploading them when the storage provider should not have the decryption key. Configure AWS authentication as described in our [Amazon S3 integration](https://tenzir.com/product/integrations/amazon/s3.md), and use a Tenzir node with access to your secret store for both writing and reading.
+Encrypt Parquet files before uploading them when the storage provider should not have the decryption key. Configure AWS authentication as described in our [Amazon S3 integration](https://tenzir.com/product/integrations/amazon/s3.md), and use a Tenzir deployment with access to your secret store for both writing and reading.
 
 1. Generate 32 random bytes, a 256-bit AES key, in standard base64 format:
 
@@ -99,11 +99,11 @@ Encrypt Parquet files before uploading them when the storage provider should not
    }
    ```
 
-   The Tenzir node decrypts the data as it reads. Automatic format detection cannot supply the key, so keep the explicit reader. The `decode_base64` function rejects invalid base64. The reader fails if the key is missing, its decoded length is unsupported, or authentication fails. Our [`read_parquet`](../../reference/operators/read_parquet.md) reference describes reader behavior and compatibility limits.
+   The Tenzir deployment decrypts the data as it reads. Automatic format detection cannot supply the key, so keep the explicit reader. The `decode_base64` function rejects invalid base64. The reader fails if the key is missing, its decoded length is unsupported, or authentication fails. Our [`read_parquet`](../../reference/operators/read_parquet.md) reference describes reader behavior and compatibility limits.
 
 Keep the original key available for as long as you retain the files. Replacing `PARQUET_KEY` does not re-encrypt existing files; older files still need their original key.
 
-File encryption protects the contents of the Parquet file. Object names, partition paths, and object sizes remain visible to the storage provider, so keep sensitive values out of partition fields and filenames. Control access to the Tenzir node and secret store separately, because a reader that can retrieve the key can decrypt the archive.
+File encryption protects the contents of the Parquet file. Object names, partition paths, and object sizes remain visible to the storage provider, so keep sensitive values out of partition fields and filenames. Control access to the Tenzir deployment and secret store separately, because a reader that can retrieve the key can decrypt the archive.
 
 ## Account for buffering operators
 

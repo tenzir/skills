@@ -97,6 +97,8 @@ Media type: `application/json`
   * `ingestEndpoints` (`integer`, required): Number of ingest endpoints above the Community limit (0 when within the limit of 1). Range: `>= 0, <= 9007199254740991`.
   * `oversizedHostedDeployments` (`integer`, required): Number of Tenzir-hosted deployments larger than Community supports (or any hosted deployment when Community offers none). Range: `>= 0, <= 9007199254740991`.
 
+* `hostedEgressExceeded` (`boolean`, optional): Whether Tenzir-hosted internet egress has reached the fair-use limit
+
 ### `400`: CredentialConflict | Validation
 
 Media type: `application/json`

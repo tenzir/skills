@@ -22,9 +22,9 @@ The `from_redis` operator reads from a Redis server. It produces one event per l
 
 By default, the operator pops items from the right end of one or more lists. Producers that push to the left end then form a queue that the operator consumes in FIFO order. The operator waits on the server with a blocking pop instead of polling.
 
-Popping an item removes it from the list. When the pipeline stops gracefully, the operator lets a pop in flight finish and emits its items, which takes up to a second with a responsive server. When the pipeline is cancelled, such as by a second interrupt, the operator stops at once. It then pushes the items that it popped but did not emit back to the end of the list that they came from, so that the next consumer receives them in their original order. If that fails for 10 seconds, the node logs an error with the number of items. Items that downstream operators drop, such as [`head`](head.md) after its limit, count as emitted. Use `count` instead of [`head`](head.md) to pop an exact number of items.
+Popping an item removes it from the list. When the pipeline stops gracefully, the operator lets a pop in flight finish and emits its items, which takes up to a second with a responsive server. When the pipeline is cancelled, such as by a second interrupt, the operator stops at once. It then pushes the items that it popped but did not emit back to the end of the list that they came from, so that the next consumer receives them in their original order. If that fails for 10 seconds, Tenzir logs an error with the number of items. Items that downstream operators drop, such as [`head`](head.md) after its limit, count as emitted. Use `count` instead of [`head`](head.md) to pop an exact number of items.
 
-A cancelled pipeline also hands back the items of the pop in flight, as long as the server answers it within 1.5 seconds. Otherwise, the node logs an error.
+A cancelled pipeline also hands back the items of the pop in flight, as long as the server answers it within 1.5 seconds. Otherwise, Tenzir logs an error.
 
 When the connection drops, the operator emits a warning and reconnects with exponential backoff. An item that the server sent while the connection failed is lost.
 

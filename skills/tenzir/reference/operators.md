@@ -655,6 +655,14 @@ Receives events from an Apache Kafka topic.
 from_kafka "logs"
 ```
 
+### [from\_loki](operators/from_loki.md)
+
+Queries and streams logs and metrics from a live Grafana Loki server over HTTP.
+
+```tql
+from_loki "https://loki.example.com"
+```
+
 ### [from\_loki\_storage](operators/from_loki_storage.md)
 
 Reads Grafana Loki 4 archives directly from object storage or local filesystems without running a Loki server.

@@ -33,7 +33,7 @@ from_s3 "s3://my-bucket/data.json"
 
 ### Named profiles
 
-To use a profile other than `default`, set the `AWS_PROFILE` environment variable before starting `tenzir` or `tenzir-node`:
+To use a profile other than `default`, set the `AWS_PROFILE` environment variable before starting `tenzir`:
 
 ```bash
 export AWS_PROFILE=my-profile
@@ -44,9 +44,9 @@ Profiles defined in `~/.aws/config` can chain into other profiles, assume roles 
 
 ### Configuring credentials for the service user
 
-The AWS CLI writes its configuration files under `~/.aws`, which only the owning user can read. Configure credentials for the same user account that runs `tenzir` and `tenzir-node`.
+The AWS CLI writes its configuration files under `~/.aws`, which only the owning user can read. Configure credentials for the same user account that runs `tenzir`.
 
-The `tenzir-node` systemd unit by default creates a `tenzir` user and runs as that user, so AWS credentials must be configured for that user and `~/.aws` must be readable by it.
+When running a deployment as a systemd service (`tenzir.service`), configure AWS credentials for the service user and `~/.aws` must be readable by it.
 
 ## Ambient credentials
 
@@ -128,7 +128,7 @@ export AWS_PROFILE=tenzir-writer
 export AWS_REGION=eu-central-1
 ```
 
-The signing helper is a separate AWS executable, not included with Tenzir. Download it and verify its published checksum as described in the [AWS credential helper documentation](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/credential-helper.html), and keep the private key readable only by the user that runs `tenzir-node`.
+The signing helper is a separate AWS executable, not included with Tenzir. Download it and verify its published checksum as described in the [AWS credential helper documentation](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/credential-helper.html), and keep the private key readable only by the user that runs `tenzir`.
 
 The AWS SDK reruns the `credential_process` before the temporary credentials expire, so long-running pipelines keep authenticating without restarts. Do not copy the temporary credentials the helper returns into static `aws_iam` fields: they never refresh there, and the pipeline stops authenticating when they expire. When one process needs multiple AWS identities, reference the profile explicitly with `aws_iam={profile: "tenzir-writer"}`; otherwise prefer the default chain with `AWS_PROFILE`.
 

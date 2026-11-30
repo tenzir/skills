@@ -14,7 +14,7 @@ Querying a remote data store should transfer only the rows or aggregates you nee
 
 [`sort`](../../reference/operators/sort.md), or [`head`](../../reference/operators/head.md), Tenzir compiles the longest supported run of those operators into the remote system’s native query language and executes them where the data lives. The remote system, its **target**, runs those transpiled stages with its native semantics, and Tenzir runs everything that follows.
 
-This guide shows how pushdown works across SQL, SPL, KQL, APL, PowerQuery, and CloudWatch Logs sources, how to verify what runs in the target, when to opt out with `pushdown=false`, and when to write a native target query instead.
+This guide shows how pushdown works across SQL, SPL, KQL, APL, LogQL, PowerQuery, and CloudWatch Logs sources, how to verify what runs in the target, when to opt out with `pushdown=false`, and when to write a native target query instead.
 
 ## Push operators across target families
 
@@ -133,6 +133,20 @@ head 100
 ```
 
 CloudWatch evaluates the filter pattern, time range, and event limit before returning logs. CloudWatch does not compute column projections or summaries, so any `select` or `summarize` runs in Tenzir after the matching events arrive.
+
+### Grafana Loki (LogQL)
+
+The [`from_loki`](../../reference/operators/from_loki.md) operator transpiles downstream `where` predicates on `labels.<k>`, `line`, `timestamp`, and `tenant`, plus a trailing `head` limit, into LogQL stream selectors, line filters, half-open `[start, end)` time bounds, and `X-Scope-OrgID` headers:
+
+```tql
+from_loki "https://loki.example.com",
+  headers={Authorization: "Bearer " + secret("loki-token")}
+where tenant == "team-a" and labels.app == "nginx" and "error" in line
+where timestamp >= 2026-11-01T00:00:00Z and timestamp < 2026-11-01T01:00:00Z
+head 100
+```
+
+Loki evaluates `{app="nginx"} |= "error"` across the one-hour range for `team-a` and caps the result at 100 entries. Plain stream selectors passed via `query=` compose with downstream filters, while `structured_metadata.*` predicates, `summarize`, and `sort` run locally in Tenzir. See our [LogQL optimizations reference](../../reference/optimizations/logql.md) for exact transpilation rules and semantic details.
 
 Each backend differs in which functions, aggregations, and time-bucket widths its target computes. Check our [optimizations reference](../../reference/optimizations.md) for the exact per-target matrices, and read our explanation of [transpilation](../../explanations/transpilation.md) for the shared execution model.
 

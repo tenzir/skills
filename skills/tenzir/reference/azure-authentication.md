@@ -22,9 +22,9 @@ If you omit both `azure_auth` and `account_key`, the operators use the Azure SDK
 * `AZURE_CLIENT_CERTIFICATE_PATH`
 * `AZURE_FEDERATED_TOKEN_FILE`
 
-The chain also picks up a workload identity that Azure Kubernetes Service (AKS) projects into the pod and the session that `az login` writes on a developer machine, which makes it the simplest option when the node talks to a single Entra tenant.
+The chain also picks up a workload identity that Azure Kubernetes Service (AKS) projects into the pod and the session that `az login` writes on a developer machine, which makes it the simplest option when the deployment talks to a single Entra tenant.
 
-Operators that use ambient credentials share the node’s configured identity. Use `azure_auth` to configure an identity for each operator instance, for example when a node must reach storage accounts in several tenants.
+Operators that use ambient credentials share the deployment’s configured identity. Use `azure_auth` to configure an identity for each operator instance, for example when a deployment must reach storage accounts in several tenants.
 
 ## Account key
 

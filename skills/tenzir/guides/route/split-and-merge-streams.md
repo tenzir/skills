@@ -11,11 +11,11 @@ section: "Docs"
 
 This guide shows you how to connect pipelines using [`publish`](../../reference/operators/publish.md) and [`subscribe`](../../reference/operators/subscribe.md) operators. You’ll learn to split event streams for parallel processing and merge multiple sources into a single pipeline, both across pipelines and within a single one.
 
-Tenzir gives you two ways to split and merge streams. Publish/subscribe topics connect *separate* pipelines on the same node, which is what you want when the producers and consumers have independent lifetimes or when you add and remove consumers over time. Topics are node-local, so crossing node boundaries needs an external broker such as Kafka or NATS instead, as the guide on how to [send to destinations](send-to-destinations.md) shows. The [`fork`](../../reference/operators/fork.md) and [`merge`](../../reference/operators/merge.md) operators split and merge *inside* a single pipeline, which keeps a self-contained flow in one place: `fork` attaches an extra sink that consumes a copy of the stream, and `merge` attaches an extra source that contributes events into the stream.
+Tenzir gives you two ways to split and merge streams. Publish/subscribe topics connect *separate* pipelines on the same deployment, which is what you want when the producers and consumers have independent lifetimes or when you add and remove consumers over time. Topics are deployment-local, so crossing deployment boundaries needs an external broker such as Kafka or NATS instead, as the guide on how to [send to destinations](send-to-destinations.md) shows. The [`fork`](../../reference/operators/fork.md) and [`merge`](../../reference/operators/merge.md) operators split and merge *inside* a single pipeline, which keeps a self-contained flow in one place: `fork` attaches an extra sink that consumes a copy of the stream, and `merge` attaches an extra source that contributes events into the stream.
 
 ## How publish/subscribe works
 
-The [`publish`](../../reference/operators/publish.md) operator sends events to a named channel (topic) on a node. The [`subscribe`](../../reference/operators/subscribe.md) operator receives events from that channel. Multiple subscribers can receive the same events, and multiple publishers can write to the same topic.
+The [`publish`](../../reference/operators/publish.md) operator sends events to a named channel (topic) on a deployment. The [`subscribe`](../../reference/operators/subscribe.md) operator receives events from that channel. Multiple subscribers can receive the same events, and multiple publishers can write to the same topic.
 
 ```tql
 // Publisher pipeline
@@ -208,7 +208,7 @@ On shutdown, Tenzir drains in-flight publish/subscribe data before it stops pipe
 
 Avoid cyclic publish/subscribe topologies. If a pipeline publishes back into a stream that eventually feeds the same pipeline again, Tenzir can’t guarantee a fully graceful drain and may drop data during shutdown.
 
-There is also a small probability of data loss during shutdown when using dynamic topics. In practice, this is likely to happen only for newly started nodes or newly observed topics during shutdown.
+There is also a small probability of data loss during shutdown when using dynamic topics. In practice, this is likely to happen only for newly started deployments or newly observed topics during shutdown.
 
 ## Combine both approaches
 
@@ -230,7 +230,7 @@ Likewise, a `merge` subpipeline can subscribe to a topic to blend a shared strea
 
 Subscribers propagate back pressure to publishers. If a subscribing pipeline can’t keep up, publishers slow down to match, preventing data loss.
 
-Pipelines not visible on the overview page at [app.tenzir.com](https://app.tenzir.com) drop data instead of slowing publishers. This prevents slow ad-hoc queries from blocking production pipelines.
+Ad-hoc pipelines run outside a workspace’s configured pipelines drop data instead of slowing publishers. This prevents slow exploratory queries from blocking production pipelines.
 
 ## See also
 

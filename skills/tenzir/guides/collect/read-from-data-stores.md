@@ -167,7 +167,7 @@ from_mysql table="audit_log",
 where severity == "high"
 ```
 
-With DuckDB, live mode picks up rows that other pipelines in the same node append to the table:
+With DuckDB, live mode picks up rows that other pipelines in the same deployment append to the table:
 
 ```tql
 from_duckdb "alerts.duckdb", table="alerts", live=true, tracking_column="id"

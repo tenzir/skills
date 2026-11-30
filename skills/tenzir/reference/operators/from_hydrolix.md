@@ -40,7 +40,7 @@ Production clusters almost always enforce such a time range, with the `hdx_query
 
 The URL of the Hydrolix cluster, for example `https://acme.hydrolix.live`. This is the same URL that you pass to [`to_hydrolix`](to_hydrolix.md).
 
-The operator connects to the host of the URL. The scheme decides whether the connection uses TLS: `https://` enables it and `http://` disables it, whatever the TLS defaults of the node say. Without a scheme, the `tls` argument and the node configuration decide. Other schemes are an error. The operator ignores the port, path, and query of the URL, because the native interface listens on a port of its own.
+The operator connects to the host of the URL. The scheme decides whether the connection uses TLS: `https://` enables it and `http://` disables it, whatever the TLS defaults of the deployment say. Without a scheme, the `tls` argument and the deployment configuration decide. Other schemes are an error. The operator ignores the port, path, and query of the URL, because the native interface listens on a port of its own.
 
 ### `token = string`
 

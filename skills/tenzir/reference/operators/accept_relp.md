@@ -80,7 +80,7 @@ Any value not specified in the record will either be picked up from the configur
 
 Accept plaintext and TLS RELP clients on the same endpoint. Connections that start with a TLS ClientHello use the configured TLS settings. Other connections continue as plaintext.
 
-Enable TLS either with the `tls` option or with the node-level `tenzir.tls.enable` setting. `auto_detect_tls` defaults to `false`.
+Enable TLS either with the `tls` option or with the deployment-level `tenzir.tls.enable` setting. `auto_detect_tls` defaults to `false`.
 
 ## Output schema
 

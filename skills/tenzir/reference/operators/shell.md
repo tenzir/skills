@@ -37,10 +37,10 @@ By default, the `shell` operator does not accept secrets. If you want to allow u
 
 ## Examples
 
-### Show a live log from the `tenzir-node` service
+### Show a live log from the `tenzir` service
 
 ```tql
-shell "journalctl -u tenzir-node -f"
+shell "journalctl -u tenzir -f"
 read_json
 ```
 

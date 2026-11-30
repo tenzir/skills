@@ -46,7 +46,7 @@ The fastest way to understand Tenzir is to watch it work on real data. In a few 
 
    * App
 
-     Open **Deployments**, select **New deployment**, then **Tenzir-hosted**, name it `quickstart`, and select **Start deployment**. On the Community edition, select **Self-hosted** instead and follow the install dialog.
+     Open **Deployments**, select **New deployment**, then **Tenzir-hosted**, name it `quickstart`, and select **Start deployment**. Community accounts can run a hosted deployment up to Medium using their free starting credits, or select **Self-hosted** to run on your own machine instead.
 
    * CLI
 

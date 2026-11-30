@@ -21,7 +21,7 @@ from_loki_storage url:string,
 
 ## Description
 
-The `from_loki_storage` operator reads Grafana Loki 4 archives directly from object storage (`s3://`, `gs://`, `az://`, `abfs://`, `abfss://`, and Azure HTTPS endpoints) or local filesystems (`file://`, local directories, or a single carved chunk file) without running a Loki server. Access is strictly read-only: the operator never writes, modifies, or deletes objects in the archive.
+The `from_loki_storage` operator reads Grafana Loki 4 archives directly from object storage (`s3://`, `gs://`, `az://`, `abfs://`, `abfss://`, and Azure HTTPS endpoints) or local filesystems (`file://`, local directories, or a single carved chunk file) without running a Loki server. Access is strictly read-only: the operator never writes, modifies, or deletes objects in the archive. To query or stream a live Loki server over HTTP instead, use [`from_loki`](from_loki.md).
 
 The reader decodes TSDB v2 to v4 indexes (including gzip-compressed `.tsdb.gz` files), reads MemChunk v1 to v4 objects across all Loki compression codecs (all nine wire IDs, including `none`, `gzip`, `lz4`, `snappy`, `flate`, and `zstd`) with v4 structured metadata and CRC32C verification, deduplicates replicated chunks, and falls back to direct chunk scanning when no `index/` directory is present.
 
@@ -278,6 +278,7 @@ select timestamp, tenant, labels, line
 
 ## See also
 
+* [`from_loki`](from_loki.md)
 * [`to_loki`](to_loki.md)
 * [Grafana Loki](https://tenzir.com/product/integrations/grafana-loki.md)
 * [Query open archives in place](../../guides/search/query-open-archives-in-place.md)

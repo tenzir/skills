@@ -28,6 +28,7 @@ Each remote target links to a page describing when it takes over operators, its 
 | [Splunk (SPL)](optimizations/spl.md)                  | 🟢      | 🟡       | 🟢     | 🟢          | 🟢     | 🟢     |
 | [SentinelOne](optimizations/sentinelone.md)           | 🟢      | 🟢       | ⚪      | 🟢          | 🟡     | 🟡     |
 | [CloudWatch Logs](optimizations/cloudwatch.md)        | 🟡      | ⚪        | ⚪      | ⚪           | ⚪      | 🟡     |
+| [Grafana Loki (LogQL)](optimizations/logql.md)        | 🟡      | ⚪        | ⚪      | ⚪           | ⚪      | 🟢     |
 | [Microsoft Graph](optimizations/microsoft-graph.md)   | 🟡      | 🟡       | ⚪      | ⚪           | ⚪      | 🟡     |
 
 Source operators and per-target restrictions
@@ -43,9 +44,11 @@ Source operators per target:
 * [Splunk (SPL)](optimizations/spl.md): [`from_splunk`](operators/from_splunk.md)
 * [SentinelOne](optimizations/sentinelone.md): [`from_sentinelone_data_lake`](operators/from_sentinelone_data_lake.md)
 * [CloudWatch Logs](optimizations/cloudwatch.md): [`from_amazon_cloudwatch`](operators/from_amazon_cloudwatch.md)
+* [Grafana Loki (LogQL)](optimizations/logql.md): [`from_loki`](operators/from_loki.md)
 * [Microsoft Graph](optimizations/microsoft-graph.md): [`from_microsoft_graph`](operators/from_microsoft_graph.md)
 
 - `where` (CloudWatch Logs): message filter patterns, time ranges, and up to 100 log streams.
+- `where` (Grafana Loki (LogQL)): stream labels, line filters, time bounds, and tenant.
 - `where` (Microsoft Graph): documented `v1.0` `$filter` properties only.
 - `select` (ClickHouse / Hydrolix): includes named tuple elements.
 - `select` (DuckDB): includes `STRUCT` fields.
@@ -60,6 +63,7 @@ Source operators per target:
 - `head` (Axiom (APL)): positive counts only (`head 0` runs in Tenzir).
 - `head` (SentinelOne): up to 1,600,000 rows in PowerQuery.
 - `head` (CloudWatch Logs): in `search` and `replay` modes; not in `live` mode.
+- `head` (Grafana Loki (LogQL)): limits returned entries in the query's `direction`.
 - `head` (Microsoft Graph): stops paging and sets `$top` where documented.
 
 Other operators narrow what they read or pass requirements upstream while keeping exact TQL results:

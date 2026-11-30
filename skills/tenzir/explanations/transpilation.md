@@ -12,7 +12,7 @@ section: "Docs"
 
 TQL works as a single query frontend across heterogeneous data systems. When a pipeline reads from a database, a SIEM, or an API and follows the source with operators such as [`where`](../reference/operators/where.md), [`select`](../reference/operators/select.md), [`drop`](../reference/operators/drop.md),
 
-[`summarize`](../reference/operators/summarize.md), [`sort`](../reference/operators/sort.md), or [`head`](../reference/operators/head.md), Tenzir compiles those operators into the remote system’s native language (SQL, KQL, SPL, PowerQuery, or API query parameters) and executes them where the data lives. That mechanism is called **pushdown**, and you can disable it per source with `pushdown=false`.
+[`summarize`](../reference/operators/summarize.md), [`sort`](../reference/operators/sort.md), or [`head`](../reference/operators/head.md), Tenzir compiles those operators into the remote system’s native language (SQL, KQL, SPL, APL, LogQL, PowerQuery, or API query parameters) and executes them where the data lives. That mechanism is called **pushdown**, and you can disable it per source with `pushdown=false`.
 
 The main use case is **federated search**: you write one TQL pipeline instead of learning a separate dialect for every store, and each remote system, its **target**, returns only the rows or summary groups your pipeline keeps instead of transferring everything Tenzir would discard. For example, take this pipeline:
 
@@ -164,7 +164,7 @@ Tenzir then runs the summary locally and keeps at most 10 summary rows. These ru
 
 Sources with explicit time-range APIs ([`from_splunk`](../reference/operators/from_splunk.md) with `index`,
 
-[`from_sentinelone_data_lake`](../reference/operators/from_sentinelone_data_lake.md) without `query`, [`from_amazon_cloudwatch`](../reference/operators/from_amazon_cloudwatch.md), and [`from_microsoft_365_activity`](../reference/operators/from_microsoft_365_activity.md)) narrow their request window from timestamp comparisons in downstream filters:
+[`from_sentinelone_data_lake`](../reference/operators/from_sentinelone_data_lake.md) without `query`, [`from_amazon_cloudwatch`](../reference/operators/from_amazon_cloudwatch.md), [`from_loki`](../reference/operators/from_loki.md), and [`from_microsoft_365_activity`](../reference/operators/from_microsoft_365_activity.md)) narrow their request window from timestamp comparisons in downstream filters:
 
 | Filter                              | Request window                                                                |
 | ----------------------------------- | ----------------------------------------------------------------------------- |

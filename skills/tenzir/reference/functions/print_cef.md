@@ -80,7 +80,7 @@ from {
 }
 r = extension.print_cef(
     cef_version="0",
-    device_vendor="Tenzir", device_product="Tenzir Node", device_version="5.5.0",
+    device_vendor="Tenzir", device_product="Tenzir", device_version="7.0.0",
     signature_id=signature_id, severity=severity,
     name=f"{signature_id} written by Tenzir"
 )
@@ -89,7 +89,7 @@ write_lines
 ```
 
 ```txt
-CEF:0|Tenzir|Tenzir Node|5.5.0|MyCustomSignature|MyCustomSignature written by Tenzir|8|a=42 b=Hello
+CEF:0|Tenzir|Tenzir|7.0.0|MyCustomSignature|MyCustomSignature written by Tenzir|8|a=42 b=Hello
 ```
 
 ### Upgrade a nested CEF message in Syslog

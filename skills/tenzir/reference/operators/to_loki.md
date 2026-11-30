@@ -258,6 +258,7 @@ to_loki "https://loki-ir.example.com",
 
 ## See also
 
+* [`from_loki`](from_loki.md)
 * [`from_loki_storage`](from_loki_storage.md)
 * [Grafana Loki](https://tenzir.com/product/integrations/grafana-loki.md)
 * [Send to destinations](../../guides/route/send-to-destinations.md)

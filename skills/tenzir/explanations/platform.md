@@ -57,9 +57,9 @@ When the connection drops, the deployment keeps running its pipelines and reconn
 
 Because deployments only dial out, a sender that can only push over HTTPS cannot reach them directly. An **ingest endpoint** closes that gap: it gives webhooks, SaaS integrations, and applications an HTTPS address on the platform that turns each request into an event and buffers it until your deployments pull it with the [`ingest`](../reference/operators/ingest.md) operator.
 
-Each endpoint has an organization-wide name, a URL, and a bearer token that controls who may send; the platform strips the token before events reach a pipeline. The platform buffers events for up to 24 hours or 10 GB, whichever comes first, dropping the oldest once full. Every pipeline that reads the endpoint receives every event independently: deployed pipelines resume where they left off across restarts, while ad-hoc pipelines read only events that arrive while they run.
+Each endpoint has an organization-wide name, a URL, and a bearer token that controls who may send; the platform strips the token before events reach a pipeline. The platform buffers events within a bounded retention window, dropping the oldest events once capacity is reached. Every pipeline that reads the endpoint receives every event independently: deployed pipelines resume where they left off across restarts, while ad-hoc pipelines read only events that arrive while they run.
 
-**Readers** control which deployments may pull from an endpoint, either every deployment in the organization or specific workspaces and deployments. For now, only Tenzir-hosted deployments in `europe-west3` can read ingest endpoints, because the buffer is reachable only from inside Tenzir’s cloud network. Our guide on [receiving events with ingest endpoints](../guides/collect/receive-events-with-ingest-endpoints.md) walks through setup, sender limits, and token rotation.
+**Readers** control which deployments may pull from an endpoint, either every deployment in the organization or specific workspaces and deployments. Currently, only Tenzir-hosted deployments in `europe-west3` can read ingest endpoints. Our guide on [receiving events with ingest endpoints](../guides/collect/receive-events-with-ingest-endpoints.md) walks through setup, sender limits, and token rotation.
 
 ## See also
 

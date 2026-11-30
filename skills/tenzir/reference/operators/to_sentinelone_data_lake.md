@@ -51,7 +51,7 @@ The token to use for authorization.
 
 ### `session_info = record (optional)`
 
-Some additional sessionInfo to send with each batch of events, as the `sessionInfo` field in the request body. If this option is used, it is recommended that it contains a field `serverHost` to identify the Node.
+Some additional sessionInfo to send with each batch of events, as the `sessionInfo` field in the request body. If this option is used, it is recommended that it contains a field `serverHost` to identify the deployment.
 
 This can also contain a field `parser`, which names a SentinelOne parser that will be applied to the data field `message`. This can be used to ingest unstructured data.
 
@@ -105,8 +105,8 @@ to_sentinelone_data_lake "https://ingest.eu1.sentinelone.net",
 to_sentinelone_data_lake "https://ingest.eu1.sentinelone.net",
   token=secret("sentinelone-token"),
   session_info={
-    serverHost: "Node 42",
-    serverType: "Tenzir Node",
+    serverHost: "tenzir-deployment-42",
+    serverType: "Tenzir",
     region: "Planet Earth",
   }
 ```
@@ -120,7 +120,7 @@ select message = this.print_ndjson();         // Format the entire event as JSON
 to_sentinelone_data_lake "https://ingest.eu1.sentinelone.net",
   token=secret("sentinelone-token"),
   session_info={
-    serverHost: "Node 42",
+    serverHost: "tenzir-deployment-42",
     parser: "json",                            // Have SentinelOne parse the data
   }
 ```

@@ -44,7 +44,7 @@ Tenzir enables the same YARA-X module set in every supported build:
 
 The `vt` and `cuckoo` modules are unsupported because Tenzir does not provide their runtime data. The optional `magic` module is not enabled, and experimental and test modules are excluded. Importing a banned module produces a compiler diagnostic.
 
-Rule paths and includes can read local files, so treat them as trusted node configuration. Filesystem-backed rules compile when the operator starts and do not hot-reload. Restart or replace the pipeline after changing them.
+Rule paths and includes can read local files, so treat them as trusted deployment configuration. Filesystem-backed rules compile when the operator starts and do not hot-reload. Restart or replace the pipeline after changing them.
 
 ### `path = string | list<string>`
 

@@ -55,7 +55,7 @@ The AWS account ID or external ID you chose when creating the Amazon Security La
 
 Note
 
-The user running the Tenzir Node must have permissions to write to the given partition:
+The user running the Tenzir deployment must have permissions to write to the given partition:
 
 ```plaintext
 {s3_uri}/region={region}/accountId={account_id}/

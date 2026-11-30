@@ -21,14 +21,14 @@ Before you begin
 
 Pick where your deployment runs:
 
-| Aspect      | Tenzir-hosted                                     | Self-hosted                                   |
-| ----------- | ------------------------------------------------- | --------------------------------------------- |
-| Who runs it | Tenzir, in the type and cloud region you pick     | you, on any machine that reaches the platform |
-| Data access | sources and destinations reachable from the cloud | everything in your network                    |
-| Edition     | Enterprise                                        | every edition                                 |
-| Start       | one step, it connects on its own                  | `tenzir up` or Docker on your machine         |
-| Updates     | one step in the app, the CLI, or via MCP          | where it runs                                 |
-| Ingest      | reads ingest endpoints, in `europe-west3`         | cannot read ingest endpoints yet              |
+| Aspect      | Tenzir-hosted                                                           | Self-hosted                                   |
+| ----------- | ----------------------------------------------------------------------- | --------------------------------------------- |
+| Who runs it | Tenzir, in the type and cloud region you pick                           | you, on any machine that reaches the platform |
+| Data access | sources and destinations reachable from the cloud                       | everything in your network                    |
+| Edition     | Community (up to Medium, using free credits) and Enterprise (all sizes) | every edition                                 |
+| Start       | one step, it connects on its own                                        | `tenzir up` or Docker on your machine         |
+| Updates     | one step in the app, the CLI, or via MCP                                | where it runs                                 |
+| Ingest      | reads ingest endpoints, in `europe-west3`                               | cannot read ingest endpoints yet              |
 
 A self-hosted deployment only dials out to the platform, so it needs no inbound ports. Every new deployment follows the branch `main` of its workspace’s configuration and deploys each new commit automatically.
 
@@ -61,7 +61,7 @@ A self-hosted deployment only dials out to the platform, so it needs no inbound 
 
   Without `--type`, the deployment takes the default type that `deployment types` marks, and without `--region`, the first region.
 
-The deployment starts right away and connects to the platform within a minute or two. It runs until you delete it, and on Enterprise it accrues the credits per hour of its type while it runs.
+The deployment starts right away and connects to the platform within a minute or two. It runs until you delete it and accrues the credits per hour of its type while it runs (from free starting credits on Community, or from your credit balance and pay-as-you-go on Enterprise).
 
 ## Run a deployment on your machine
 
@@ -213,7 +213,7 @@ Change the type of a Tenzir-hosted deployment when it needs more or less capacit
 
   The `update` command follows the restart until the deployment is back. Add `-d` to return right away.
 
-On Enterprise, the deployment accrues the rate of its new type from the change. A deployment that the organization’s usage limit suspended resumes only when you resume it, with **Resume deployment** on its page or `tenzir deployment resume edge-1`.
+The deployment accrues the rate of its new type from the change (Community supports sizes up to Medium; Large and X-Large require Enterprise). A deployment that the organization’s usage limit suspended resumes only when you resume it, with **Resume deployment** on its page or `tenzir deployment resume edge-1`.
 
 ## Update a self-hosted deployment
 

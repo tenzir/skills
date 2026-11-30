@@ -71,15 +71,15 @@ from {
 }
 r = attributes.print_leef(
     vendor="Tenzir",
-    product_name="Tenzir Node",
-    product_version="5.5.0",
+    product_name="Tenzir",
+    product_version="7.0.0",
     event_class_id=event_class_id)
 select r
 write_lines
 ```
 
 ```txt
-LEEF:1.0|Tenzir Node|5.5.0|critical|a=42  b=Hello
+LEEF:1.0|Tenzir|7.0.0|critical|a=42  b=Hello
 ```
 
 ### Reformat a nested LEEF message

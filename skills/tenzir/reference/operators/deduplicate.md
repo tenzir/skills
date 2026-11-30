@@ -161,7 +161,7 @@ diagnostics live=true
 deduplicate pipeline_id, run, limit=10, create_timeout=1h
 ```
 
-### Get an event whenever the node disconnected from the Tenzir Platform
+### Get an event whenever the deployment disconnected from the Tenzir Platform
 
 ```tql
 metrics "platform", live=true

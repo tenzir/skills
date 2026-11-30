@@ -111,12 +111,6 @@ Build the default image:
 docker build -t tenzir/tenzir .
 ```
 
-Build the node image (runs `tenzir-node` as entrypoint):
-
-```sh
-docker build -t tenzir/tenzir-node --target tenzir-node .
-```
-
 Build the development image with all build-time dependencies for creating custom plugins:
 
 ```sh

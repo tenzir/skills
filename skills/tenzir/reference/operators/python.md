@@ -18,13 +18,13 @@ python file=string, [requirements=string]
 
 Requirements
 
-A Python 3 (>=3.10) interpreter must be present in the `PATH` environment variable of the `tenzir` or `tenzir-node` process.
+A Python 3 (>=3.10) interpreter must be present in the `PATH` environment variable of the `tenzir` process.
 
 ## Description
 
 The `python` operator executes user-provided Python code against each event of the input.
 
-By default, the Tenzir node executing the pipeline creates a virtual environment into which the `tenzir` Python package is installed. This behavior can be turned off in the node configuration using the `plugin.python.create-venvs` boolean option.
+By default, the Tenzir deployment executing the pipeline creates a virtual environment into which the `tenzir` Python package is installed. This behavior can be turned off in the deployment configuration using the `plugin.python.create-venvs` boolean option.
 
 Performance
 

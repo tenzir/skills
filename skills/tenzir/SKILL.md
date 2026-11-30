@@ -31,7 +31,7 @@ Navigate the documentation based on the type of question:
 | "How do I…" tasks | [Guides](guides.md) — step-by-step instructions organized by task |
 | Operator or function syntax | [Operator Index](reference/operators.md) or [Function Index](reference/functions.md), then the specific page |
 | Integration setup (Splunk, Kafka, S3…) | <https://tenzir.com/product/integrations.md> — per-product setup and pipeline examples |
-| Concepts (nodes, pipelines, deployment) | [Explanations](explanations.md) — architecture and design |
+| Concepts (deployments, workspaces, pipelines) | [Explanations](explanations.md) — architecture and design |
 | Learning from scratch | [Tutorials](tutorials.md) — guided lessons |
 | TQL language rules | [Language](explanations/language.md), [Expressions](reference/expressions.md), [Statements](reference/statements.md) |
 
@@ -40,7 +40,7 @@ documentation over inventing syntax.
 
 ## Beyond the docs
 
-This map covers only the documentation of Tenzir nodes. For anything else
+This map covers only the versioned Tenzir documentation. For anything else
 about Tenzir, fetch these live pages on demand instead of answering from
 memory:
 
@@ -553,6 +553,7 @@ For the complete function listing by category, read [Function Index](reference/f
 - [CloudWatch Logs](reference/optimizations/cloudwatch.md)
 - [DuckDB](reference/optimizations/duckdb.md)
 - [KQL](reference/optimizations/kql.md)
+- [LogQL](reference/optimizations/logql.md)
 - [Microsoft Graph](reference/optimizations/microsoft-graph.md)
 - [Microsoft SQL Server](reference/optimizations/microsoft-sql.md)
 - [MySQL](reference/optimizations/mysql.md)

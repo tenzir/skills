@@ -158,7 +158,7 @@ accept_splunk hec_token=secret("splunk-hec-token")
 publish "splunk"
 ```
 
-Configure the exporter to send HEC requests to port `8088` on the Tenzir node.
+Configure the exporter to send HEC requests to port `8088` on the Tenzir deployment.
 
 ### Receive events with acknowledgements
 
