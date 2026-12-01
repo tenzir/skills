@@ -1,6 +1,6 @@
 ---
 title: "List audit events"
-description: "A page of an organization's audit log, most recent first, filtered by an optional search over actor, action and resource"
+description: "A page of an organization's audit log, most recent first, filtered by an optional search over actor, action and resource."
 canonical: https://tenzir.com/docs/reference/api/organizations/list-audit-events
 source: https://tenzir.com/docs/reference/api/organizations/list-audit-events.md
 section: "Docs"
@@ -8,11 +8,11 @@ section: "Docs"
 
 # List audit events
 
-> A page of an organization's audit log, most recent first, filtered by an optional search over actor, action and resource
+> A page of an organization's audit log, most recent first, filtered by an optional search over actor, action and resource.
 
 `GET /api/organizations/{org}/audit`
 
-A page of an organization's audit log, most recent first, filtered by an optional search over actor, action and resource
+A page of an organization's audit log, most recent first, filtered by an optional search over actor, action and resource. Not available on Community Edition.
 
 Authentication: `bearer` + `session`.
 
@@ -166,6 +166,13 @@ Any of:
 Media type: `application/json`
 
 * `_tag` (`"Unauthenticated"`, required)
+* `message` (`string`, required)
+
+### `402`: UpgradeRequired
+
+Media type: `application/json`
+
+* `_tag` (`"UpgradeRequired"`, required)
 * `message` (`string`, required)
 
 ### `403`: Unauthorized

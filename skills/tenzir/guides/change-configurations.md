@@ -16,7 +16,7 @@ Before you begin
 
 * You need a [deployment](add-a-deployment.md). A new one follows the branch `main` with **Auto deploy** on, so every commit to `main` reaches it.
 * The built-in **Member** role grants every step except writing a protected branch. Our [IAM reference](../reference/iam.md#permissions-in-the-app) lists the permission behind each step.
-* For the CLI steps, sign in with `tenzir auth login` and select a target with `tenzir use <org>/<workspace>/<deployment>`.
+* For the CLI steps, [install the Tenzir CLI](installation.md), sign in with `tenzir auth login`, and select a target with `tenzir use <org>/<workspace>/<deployment>`.
 
 ## Change the configuration
 
@@ -39,16 +39,20 @@ Every change to a configuration ends as a commit on a branch of its repository. 
   3. Edit a file, or select **Create file** to add one, such as `pipelines/alerts.tql`. The editor saves your changes into your draft of the branch as you type.
   4. To throw the draft away, select **Discard** in the top bar.
 
+  To work locally instead, select **Clone** in the workspace top bar and copy the command from the **Tenzir CLI** tab.
+
   When you select a branch without a deployment, runtime pages under **Deployment** stay clickable and tell you they need a deployment. The **Pipelines** page shows each pipeline’s **Pipeline** name, its **File** path, and (when the branch has an origin) a **Changes** column marking pipelines **Added**, **Modified**, or **Deleted** compared with the origin configuration, including your uncommitted edits. Pipelines that merging the branch would delete appear struck through below the branch’s pipelines.
 
 * CLI
 
-  Clone the configuration to edit it with your own editor and Git:
+  Clone the configuration to edit it with your own editor and Git. For example, to clone the `prod` workspace in your selected organization:
 
   ```sh
   tenzir config clone prod
   cd tenzir-workspace
   ```
+
+  If the CLI isn’t configured for your platform, pass its URL with `--url`. Our [CLI settings reference](../reference/cli.md#settings) describes the defaults.
 
   * tenzir-workspace/
 
@@ -67,6 +71,16 @@ Every change to a configuration ends as a commit on a branch of its repository. 
   Add or edit files, and add the packages that your pipelines use with `tenzir package add`, as our guide on [managing packages](manage-packages.md) shows. Nothing leaves your machine until you apply the change.
 
 Our reference on the [directory layout](../reference/directory-layout.md) lists every file a configuration may contain.
+
+### Clone with Git
+
+You can clone the workspace repository without installing the Tenzir CLI:
+
+1. In the workspace top bar, select **Clone** → **Git** and copy the URL.
+2. Run `git clone <clone-url> tenzir-workspace` with the copied URL.
+3. If Git asks for a username, enter `git`. For the password, use a personal API key with [permission to read the configuration](../reference/iam.md#permissions-in-the-app).
+
+Run `cd tenzir-workspace` to work in the clone. If you plan to push, the key also needs permission to write the configuration.
 
 ## Review and commit the change
 

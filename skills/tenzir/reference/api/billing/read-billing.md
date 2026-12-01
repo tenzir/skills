@@ -100,7 +100,7 @@ Media type: `application/json`
           Map values:
 
           * `creditListPrice` (`integer`, required): One credit at list price, which PAYG always pays. Range: `> 0, <= 9007199254740991`.
-          * `monthlyMinimum` (`integer`, required): The least an organization pays per calendar month, in arrears: paid usage (PAYG and purchased credits at what was paid for them) counts toward it, free credits never do, and nothing rolls over. Range: `>= 0, <= 9007199254740991`.
+          * `monthlyMinimum` (`integer`, required): The least an organization pays per calendar month, in arrears: PAYG, purchased credits at what was paid for them, and free credits at list price all count toward it, and nothing rolls over. Range: `>= 0, <= 9007199254740991`.
 
         * `ingestCreditsPerGb` (`object`, required): Per decimal GB of ingress; egress has no meter
 
@@ -265,7 +265,7 @@ Media type: `application/json`
         Map values:
 
         * `creditListPrice` (`integer`, required): One credit at list price, which PAYG always pays. Range: `> 0, <= 9007199254740991`.
-        * `monthlyMinimum` (`integer`, required): The least an organization pays per calendar month, in arrears: paid usage (PAYG and purchased credits at what was paid for them) counts toward it, free credits never do, and nothing rolls over. Range: `>= 0, <= 9007199254740991`.
+        * `monthlyMinimum` (`integer`, required): The least an organization pays per calendar month, in arrears: PAYG, purchased credits at what was paid for them, and free credits at list price all count toward it, and nothing rolls over. Range: `>= 0, <= 9007199254740991`.
 
       * `ingestCreditsPerGb` (`object`, required): Per decimal GB of ingress; egress has no meter
 

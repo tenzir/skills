@@ -12,7 +12,7 @@ section: "Docs"
 
 `GET /api/organizations/{org}/workspaces/{workspace}/metrics`
 
-Throughput of every pipeline in a workspace over a range: totals, the range before for trends, the current rate, a sparkline and diagnostic counts. Only deployments the caller may read metrics of are included
+Throughput of every pipeline in a workspace over a range: totals, the range before for trends, the current rate, a sparkline and diagnostic counts. Only deployments the caller may read metrics of are included. Totals, rates and sparklines have all ten kinds of traffic: what came in from outside the deployment and what left it, the bytes their transports took in or handed on, and what moved within the deployment, as with `publish` and `subscribe`. `connectors` lists every connector of a pipeline, internal ones too, per label set
 
 Authentication: `bearer` + `session` + `apiKey`.
 
@@ -63,63 +63,89 @@ Media type: `application/json`
 
   * `pipelineId` (`string`, required): An identifier that may be a path
 
-  * `sources` (`array<Connector Flow>`, required): Totals over the range, per source connector type
+  * `connectors` (`array<Connector Meters>`, required): Totals over the range, per connector type and label set, by events from most to least. Of a connector with many label sets only the largest have an entry, and the rest count towards its entry without labels
 
     Array items:
 
-    * `connector` (`string`, required): The connector type, such as `kafka`
-    * `events` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
-    * `bytes` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
+    * `connector` (`string`, required): The operator the traffic counts under, such as `from_kafka`
 
-  * `sinks` (`array<Connector Flow>`, required): Totals over the range, per sink connector type
+    * `labels` (`array<Label>`, required): What sets this entry apart from the others of its connector, each key once. Empty for what the connector moved without labels
 
-    Array items:
+      Array items:
 
-    * `connector` (`string`, required): The connector type, such as `kafka`
-    * `events` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
-    * `bytes` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
+      * `key` (`string`, required) Length: `<= 32`.
+      * `value` (`string`, required) Length: `<= 32`.
 
-  * `total` (`Ingress and Egress`, required): Over the range
+    * `transportBytesIn` (`integer`, required): Bytes a source took in, before it decompressed or parsed them, such as a compressed object fetched from S3. Range: `>= 0, <= 9007199254740991`.
 
-    * `ingress` (`Flow`, required): What passed one point of a pipeline in a window. Counters cover that window alone and are never running totals
+    * `transportBytesOut` (`integer`, required): Bytes a sink handed on, after it printed and compressed them. Range: `>= 0, <= 9007199254740991`.
 
-      * `events` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
-      * `bytes` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
+    * `ingressBytes` (`integer`, required): Bytes that events from outside the deployment were parsed from, such as after decompression. Range: `>= 0, <= 9007199254740991`.
 
-    * `egress` (`Flow`, required): What passed one point of a pipeline in a window. Counters cover that window alone and are never running totals
+    * `ingressEvents` (`integer`, required): Events that came from outside the deployment. Range: `>= 0, <= 9007199254740991`.
 
-      * `events` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
-      * `bytes` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
+    * `egressBytes` (`integer`, required): Bytes that events leaving the deployment were printed as. Range: `>= 0, <= 9007199254740991`.
 
-  * `previous` (`Ingress and Egress`, required): Over the range of the same length before it
+    * `egressEvents` (`integer`, required): Events that left the deployment. Range: `>= 0, <= 9007199254740991`.
 
-    * `ingress` (`Flow`, required): What passed one point of a pipeline in a window. Counters cover that window alone and are never running totals
+    * `internalBytesIn` (`integer`, required): Bytes of the events that came from within the deployment, such as with `subscribe`. Range: `>= 0, <= 9007199254740991`.
 
-      * `events` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
-      * `bytes` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
+    * `internalEventsIn` (`integer`, required): Events that came from within the deployment, such as with `subscribe`. Range: `>= 0, <= 9007199254740991`.
 
-    * `egress` (`Flow`, required): What passed one point of a pipeline in a window. Counters cover that window alone and are never running totals
+    * `internalBytesOut` (`integer`, required): Bytes of the events that stay within the deployment, such as with `publish` or `discard`. Range: `>= 0, <= 9007199254740991`.
 
-      * `events` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
-      * `bytes` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
+    * `internalEventsOut` (`integer`, required): Events that stay within the deployment, such as with `publish` or `discard`. Range: `>= 0, <= 9007199254740991`.
 
-  * `rate` (`object`, required): Ingress, and egress in the egress fields, per second over the last settled minute
+  * `total` (`Meters`, required): Over the range
 
-    * `events` (`number / enum`, required)
+    * `transportBytesIn` (`integer`, required): Bytes a source took in, before it decompressed or parsed them, such as a compressed object fetched from S3. Range: `>= 0, <= 9007199254740991`.
+    * `transportBytesOut` (`integer`, required): Bytes a sink handed on, after it printed and compressed them. Range: `>= 0, <= 9007199254740991`.
+    * `ingressBytes` (`integer`, required): Bytes that events from outside the deployment were parsed from, such as after decompression. Range: `>= 0, <= 9007199254740991`.
+    * `ingressEvents` (`integer`, required): Events that came from outside the deployment. Range: `>= 0, <= 9007199254740991`.
+    * `egressBytes` (`integer`, required): Bytes that events leaving the deployment were printed as. Range: `>= 0, <= 9007199254740991`.
+    * `egressEvents` (`integer`, required): Events that left the deployment. Range: `>= 0, <= 9007199254740991`.
+    * `internalBytesIn` (`integer`, required): Bytes of the events that came from within the deployment, such as with `subscribe`. Range: `>= 0, <= 9007199254740991`.
+    * `internalEventsIn` (`integer`, required): Events that came from within the deployment, such as with `subscribe`. Range: `>= 0, <= 9007199254740991`.
+    * `internalBytesOut` (`integer`, required): Bytes of the events that stay within the deployment, such as with `publish` or `discard`. Range: `>= 0, <= 9007199254740991`.
+    * `internalEventsOut` (`integer`, required): Events that stay within the deployment, such as with `publish` or `discard`. Range: `>= 0, <= 9007199254740991`.
+
+  * `previous` (`Meters`, required): Over the range of the same length before it
+
+    * `transportBytesIn` (`integer`, required): Bytes a source took in, before it decompressed or parsed them, such as a compressed object fetched from S3. Range: `>= 0, <= 9007199254740991`.
+    * `transportBytesOut` (`integer`, required): Bytes a sink handed on, after it printed and compressed them. Range: `>= 0, <= 9007199254740991`.
+    * `ingressBytes` (`integer`, required): Bytes that events from outside the deployment were parsed from, such as after decompression. Range: `>= 0, <= 9007199254740991`.
+    * `ingressEvents` (`integer`, required): Events that came from outside the deployment. Range: `>= 0, <= 9007199254740991`.
+    * `egressBytes` (`integer`, required): Bytes that events leaving the deployment were printed as. Range: `>= 0, <= 9007199254740991`.
+    * `egressEvents` (`integer`, required): Events that left the deployment. Range: `>= 0, <= 9007199254740991`.
+    * `internalBytesIn` (`integer`, required): Bytes of the events that came from within the deployment, such as with `subscribe`. Range: `>= 0, <= 9007199254740991`.
+    * `internalEventsIn` (`integer`, required): Events that came from within the deployment, such as with `subscribe`. Range: `>= 0, <= 9007199254740991`.
+    * `internalBytesOut` (`integer`, required): Bytes of the events that stay within the deployment, such as with `publish` or `discard`. Range: `>= 0, <= 9007199254740991`.
+    * `internalEventsOut` (`integer`, required): Events that stay within the deployment, such as with `publish` or `discard`. Range: `>= 0, <= 9007199254740991`.
+
+  * `rate` (`Meter Rates`, required): Per second over the last settled minute
+
+    * `transportBytesIn` (`number / enum`, required)
 
       Any of:
 
       * **Option 1** (`number`)
       * **Option 2** (`enum`)
 
-    * `bytes` (`number / enum`, required)
+    * `transportBytesOut` (`number / enum`, required)
 
       Any of:
 
       * **Option 1** (`number`)
       * **Option 2** (`enum`)
 
-    * `egressEvents` (`number / enum`, required)
+    * `ingressBytes` (`number / enum`, required)
+
+      Any of:
+
+      * **Option 1** (`number`)
+      * **Option 2** (`enum`)
+
+    * `ingressEvents` (`number / enum`, required)
 
       Any of:
 
@@ -133,15 +159,56 @@ Media type: `application/json`
       * **Option 1** (`number`)
       * **Option 2** (`enum`)
 
+    * `egressEvents` (`number / enum`, required)
+
+      Any of:
+
+      * **Option 1** (`number`)
+      * **Option 2** (`enum`)
+
+    * `internalBytesIn` (`number / enum`, required)
+
+      Any of:
+
+      * **Option 1** (`number`)
+      * **Option 2** (`enum`)
+
+    * `internalEventsIn` (`number / enum`, required)
+
+      Any of:
+
+      * **Option 1** (`number`)
+      * **Option 2** (`enum`)
+
+    * `internalBytesOut` (`number / enum`, required)
+
+      Any of:
+
+      * **Option 1** (`number`)
+      * **Option 2** (`enum`)
+
+    * `internalEventsOut` (`number / enum`, required)
+
+      Any of:
+
+      * **Option 1** (`number`)
+      * **Option 2** (`enum`)
+
   * `points` (`array<Spark Point>`, required)
 
     Array items:
 
     * `at` (`string`, required)
-    * `events` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
-    * `bytes` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
-    * `egressEvents` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
-    * `egressBytes` (`integer`, required) Range: `>= 0, <= 9007199254740991`.
+    * `transportBytesIn` (`integer`, required): Bytes a source took in, before it decompressed or parsed them, such as a compressed object fetched from S3. Range: `>= 0, <= 9007199254740991`.
+    * `transportBytesOut` (`integer`, required): Bytes a sink handed on, after it printed and compressed them. Range: `>= 0, <= 9007199254740991`.
+    * `ingressBytes` (`integer`, required): Bytes that events from outside the deployment were parsed from, such as after decompression. Range: `>= 0, <= 9007199254740991`.
+    * `ingressEvents` (`integer`, required): Events that came from outside the deployment. Range: `>= 0, <= 9007199254740991`.
+    * `egressBytes` (`integer`, required): Bytes that events leaving the deployment were printed as. Range: `>= 0, <= 9007199254740991`.
+    * `egressEvents` (`integer`, required): Events that left the deployment. Range: `>= 0, <= 9007199254740991`.
+    * `internalBytesIn` (`integer`, required): Bytes of the events that came from within the deployment, such as with `subscribe`. Range: `>= 0, <= 9007199254740991`.
+    * `internalEventsIn` (`integer`, required): Events that came from within the deployment, such as with `subscribe`. Range: `>= 0, <= 9007199254740991`.
+    * `internalBytesOut` (`integer`, required): Bytes of the events that stay within the deployment, such as with `publish` or `discard`. Range: `>= 0, <= 9007199254740991`.
+    * `internalEventsOut` (`integer`, required): Events that stay within the deployment, such as with `publish` or `discard`. Range: `>= 0, <= 9007199254740991`.
     * `activity` (`integer`, required): Events all its sources read and all its sinks wrote in the step, external and internal alike. Zero where the deployment does not measure it. Range: `>= 0, <= 9007199254740991`.
 
   * `warnings` (`integer`, required): Over the part of the range within the last 30 days. Range: `>= 0, <= 9007199254740991`.

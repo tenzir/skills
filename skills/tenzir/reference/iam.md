@@ -69,6 +69,8 @@ In terms of the [permissions in the app](iam.md#permissions-in-the-app), the bui
 | Usage              | Read                        | none                        |
 | Billing            | Change plan                 | none                        |
 
+You can view or export an organization’s audit log on Enterprise, Sovereign, or Provisioned editions if you have the corresponding permission. Tenzir still records audit events on Community Edition, but you can’t view or export them until the organization upgrades to Enterprise.
+
 ### Recovery access
 
 The platform refuses a change to roles, assignments, or members that would leave no member able to recover the organization. At least one member with a user account must keep these actions:

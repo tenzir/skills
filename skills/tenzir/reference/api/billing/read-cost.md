@@ -92,7 +92,8 @@ Any of:
 
       * `id` (`string`, required): A UUID
       * `orgId` (`string`, required): A UUID
-      * `source` (`enum`, required): Where the credits of a grant came from: a purchase, or the free credits a new user gets once. Allowed values: `purchase`, `signup`.
+      * `source` (`enum`, required): Whether the credits of a grant were bought (`purchase`) or granted for free (`free`). Allowed values: `purchase`, `free`.
+      * `tag` (`enum`, optional): Category of a free grant (`signup`, `promo`, or `goodwill`); absent on purchases. Allowed values: `signup`, `promo`, `goodwill`.
       * `quantity` (`integer`, required) Range: `> 0, <= 9007199254740991`.
       * `amountPaid` (`integer`, required): What was paid for all of it; effective cost divides by quantity. Range: `>= 0, <= 9007199254740991`.
       * `currency` (`string`, required): An ISO 4217 code. A plan offers the currencies it has prices for, and nothing converts between them
@@ -237,7 +238,8 @@ Any of:
 
       * `id` (`string`, required): A UUID
       * `orgId` (`string`, required): A UUID
-      * `source` (`enum`, required): Where the credits of a grant came from: a purchase, or the free credits a new user gets once. Allowed values: `purchase`, `signup`.
+      * `source` (`enum`, required): Whether the credits of a grant were bought (`purchase`) or granted for free (`free`). Allowed values: `purchase`, `free`.
+      * `tag` (`enum`, optional): Category of a free grant (`signup`, `promo`, or `goodwill`); absent on purchases. Allowed values: `signup`, `promo`, `goodwill`.
       * `quantity` (`integer`, required) Range: `> 0, <= 9007199254740991`.
       * `amountPaid` (`integer`, required): What was paid for all of it; effective cost divides by quantity. Range: `>= 0, <= 9007199254740991`.
       * `currency` (`string`, required): An ISO 4217 code. A plan offers the currencies it has prices for, and nothing converts between them
