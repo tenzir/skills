@@ -1,6 +1,6 @@
 ---
 name: tenzir-ocsf
-description: Answer questions about OCSF (Open Cybersecurity Schema Framework). Use when the user asks about OCSF classes, objects, attributes, profiles, extensions, or event normalization.
+description: Answer questions about OCSF (Open Cybersecurity Schema Framework). Use when the user asks about OCSF classes, objects, attributes, profiles, extensions, or event normalization, writes or reviews an OCSF mapping, checks or compares a product's OCSF output, or migrates between OCSF versions.
 ---
 
 # OCSF
@@ -14,10 +14,20 @@ files do not cover a question.
 
 ## Versions
 
-Use v1.10.0, the latest stable version, unless the user asks for another one. Stay
-within one version per answer.
+Work in the OCSF version that the task fixes, in this order: the version the
+user names, the version a mapping or package targets, then the
+`metadata.version` of the events at hand, which is also the version a product
+emits. Use v1.10.0, the latest stable version,
+for a new mapping or a general schema question. Stay within one version per
+answer.
 
 Available: v1.0.0 through v1.10.0 and v1.11.0-dev (unreleased).
+Each version directory holds the complete schema, including extensions and
+constraints, so read every version from this skill.
+
+When you map events for Tenzir, confirm that the target Tenzir release knows
+the version: `ocsf_cast` on a sample event returns `null` with a warning for
+a version it cannot resolve.
 
 Paths below use `v1.10.0/`; swap in the version you need.
 
@@ -48,10 +58,20 @@ file; `type`, `profile`, and `category` → the key in `types.yaml`,
 
 Searches that avoid opening many files:
 
-- Find a class: `grep -n -i "keyword" v1.10.0/classes.yaml`
+- Find a class by keyword: `grep -n -i "keyword" v1.10.0/classes.yaml`
+- Show one class entry by name: `grep -n -A 8 "^- name: authentication$" v1.10.0/classes.yaml`
+- Show one class entry by UID: `grep -n -B 2 -A 6 "^  uid: 3002$" v1.10.0/classes.yaml`
+- `classes.yaml` and `objects.yaml` are lists of `- name:` entries. Extension
+  items carry their extension in the name, such as
+  `win/windows_service_activity`, and every entry has the `path` of its file.
+  Open classes and objects through that `path`.
 - Find an attribute and where it is used: `grep -n -A 12 "^src_endpoint:" v1.10.0/attributes.yaml`
 - Jump to an attribute in a class: `grep -n -A 20 "^  actor:" v1.10.0/classes/process_activity.yaml`
 - Find what holds an object: `referenced_by` in `v1.10.0/objects/{name}.yaml`
+
+When the Tenzir MCP server is connected, `read_docs` with the skill
+`tenzir-ocsf` and a `query` searches these files. Add a `page` such as
+`v1.10.0/classes.yaml` to search one file of one version.
 
 ## Reading class and object files
 
@@ -97,7 +117,10 @@ Make the schema decisions in this order:
 
 1. Pick the class by its category and the `activities` in `classes.yaml`;
    read the candidate class files and compare them. `activities` omits `0`
-   (Unknown) and `99` (Other), which every class allows.
+   (Unknown) and `99` (Other), which every class allows. Pick a current
+   class: `classes.yaml` marks deprecated classes with `deprecated: true`,
+   and the class file names the replacement in `deprecated.message` and,
+   from v1.9.0, in `deprecated.superseded_by`.
 2. Set `class_uid`, `category_uid`, `activity_id`, `type_uid`
    (`class_uid * 100 + activity_id`), `severity_id`, `time`,
    `metadata.version`, and `metadata.product`.
@@ -106,6 +129,8 @@ Make the schema decisions in this order:
 4. Fill required attributes, then recommended ones. A nested object's own
    requirement levels apply once you set it. Satisfy `constraints`. When the
    source lacks a value for a required `_id` attribute, use `0` (Unknown).
+   For an attribute or enum value that carries `deprecated`, set the
+   replacement it names.
 5. For an `_id` attribute set to `99` (Other), set its `sibling` to the source
    value.
 6. Keep source fields without an OCSF target in `unmapped`.
