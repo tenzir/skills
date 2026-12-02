@@ -3,6 +3,8 @@ title: OCSF version and deprecation guidance
 type: change
 authors:
   - zedoraps
+prs:
+  - 51
 created: 2026-12-02T17:50:42Z
 ---
 
