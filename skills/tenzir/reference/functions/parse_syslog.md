@@ -22,6 +22,8 @@ Parses a string as a [Syslog](https://en.wikipedia.org/wiki/Syslog) message.
 
 Tenzir supports reading syslog messages in both the standardized “Syslog Protocol” format ([RFC 5424](https://tools.ietf.org/html/rfc5424)), and the older “BSD syslog Protocol” format ([RFC 3164](https://tools.ietf.org/html/rfc3164)).
 
+For RFC 3164 messages, the parser extracts `app_name` (and an optional `process_id`) with or without a trailing colon. The [RFC 3164 tags](../operators/read_syslog.md#rfc-3164-tags) section of [`read_syslog`](../operators/read_syslog.md) details the matching rules, hostname constraints, and tradeoffs.
+
 The function also accepts Cisco headers, including ASA timestamps and headers with a hostname before the timestamp. A Cisco prefix such as `%ASA-6-302014:` becomes `app_name: "ASA-6-302014"`, and `content` contains the remaining description. The `facility` and `severity` fields come from the syslog PRI value. See [`read_syslog`](../operators/read_syslog.md) for input and output examples.
 
 Input without a recognized header produces a warning and null by default.

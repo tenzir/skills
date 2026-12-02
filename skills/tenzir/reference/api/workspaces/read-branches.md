@@ -1,6 +1,6 @@
 ---
 title: "Read branches"
-description: "The workspace repository branches, the origins of branches made from another, and forwards from renamed branch names to their current names, without reading a tree"
+description: "The workspace repository branches, the origins of branches made from another with how many commits each has that its origin lacks, and forwards from renamed branch names to their current names, without reading a tree"
 canonical: https://tenzir.com/docs/reference/api/workspaces/read-branches
 source: https://tenzir.com/docs/reference/api/workspaces/read-branches.md
 section: "Docs"
@@ -8,11 +8,11 @@ section: "Docs"
 
 # Read branches
 
-> The workspace repository branches, the origins of branches made from another, and forwards from renamed branch names to their current names, without reading a tree
+> The workspace repository branches, the origins of branches made from another with how many commits each has that its origin lacks, and forwards from renamed branch names to their current names, without reading a tree
 
 `GET /api/organizations/{org}/workspaces/{workspace}/branches`
 
-The workspace repository branches, the origins of branches made from another, and forwards from renamed branch names to their current names, without reading a tree
+The workspace repository branches, the origins of branches made from another with how many commits each has that its origin lacks, and forwards from renamed branch names to their current names, without reading a tree
 
 Authentication: `bearer` + `session` + `apiKey`.
 
@@ -46,6 +46,7 @@ Media type: `application/json`
 
   * `branch` (`string`, required)
   * `origin` (`string`, required): The branch this one was made from
+  * `ahead` (`integer | null`, optional): How many commits the branch has that its origin lacks, as `git rev-list --count <origin>..<branch>` counts them: what merging it brings, nothing at 0. Range: `>= 0, <= 9007199254740991`.
 
 * `forwards` (`array<GitBranchForward>`, optional)
 

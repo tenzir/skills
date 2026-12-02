@@ -55,6 +55,7 @@ Authentication: `bearer` + `session` + `apiKey`.
 
         * `_tag` (`"Organization"`, required)
         * `orgId` (`string`, optional): A UUID
+        * `edition` (`enum`, optional): What an organization can do: Community is free with a daily self-hosted ingress allowance and credits (signup and carried-over grants) for Tenzir-hosted deployments and overflow usage, Enterprise adds everything else and is billed by usage, Sovereign has everything Enterprise has on a licensed installation of its own, and Provisioned has everything Enterprise has for one organization that Tenzir sets up, such as its demo, with nothing billed. Allowed values: `community`, `enterprise`, `sovereign`, `provisioned`.
 
       * **Invitation Selector** (`Invitation Selector`)
 
@@ -116,7 +117,7 @@ Authentication: `bearer` + `session` + `apiKey`.
 
         * `apiKeyId` (`string`, optional): A UUID
 
-        * `owner` (`User Selector / Organization Selector`, optional)
+        * `owner` (`User Selector / object`, optional)
 
           Any of:
 
@@ -125,7 +126,7 @@ Authentication: `bearer` + `session` + `apiKey`.
             * `_tag` (`"User"`, required)
             * `userId` (`string<uuid>`, optional): The platform's own identifier for a user. Pattern: `^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|[fF]{8}-[fF]{4}-[fF]{4}-[fF]{4}-[fF]{12})$`.
 
-          * **Organization Selector** (`Organization Selector`)
+          * **Option 2** (`object`)
 
             * `_tag` (`"Organization"`, required)
             * `orgId` (`string`, optional): A UUID
@@ -233,6 +234,7 @@ Media type: `application/json`
 
         * `_tag` (`"Organization"`, required)
         * `orgId` (`string`, optional): A UUID
+        * `edition` (`enum`, optional): What an organization can do: Community is free with a daily self-hosted ingress allowance and credits (signup and carried-over grants) for Tenzir-hosted deployments and overflow usage, Enterprise adds everything else and is billed by usage, Sovereign has everything Enterprise has on a licensed installation of its own, and Provisioned has everything Enterprise has for one organization that Tenzir sets up, such as its demo, with nothing billed. Allowed values: `community`, `enterprise`, `sovereign`, `provisioned`.
 
       * **Invitation Selector** (`Invitation Selector`)
 
@@ -294,7 +296,7 @@ Media type: `application/json`
 
         * `apiKeyId` (`string`, optional): A UUID
 
-        * `owner` (`User Selector / Organization Selector`, optional)
+        * `owner` (`User Selector / object`, optional)
 
           Any of:
 
@@ -303,7 +305,7 @@ Media type: `application/json`
             * `_tag` (`"User"`, required)
             * `userId` (`string<uuid>`, optional): The platform's own identifier for a user. Pattern: `^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|[fF]{8}-[fF]{4}-[fF]{4}-[fF]{4}-[fF]{12})$`.
 
-          * **Organization Selector** (`Organization Selector`)
+          * **Option 2** (`object`)
 
             * `_tag` (`"Organization"`, required)
             * `orgId` (`string`, optional): A UUID

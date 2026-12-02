@@ -132,6 +132,40 @@ Some RFC 3164 emitters prepend structured-data blocks to the message content usi
 
 If the leading brackets don’t contain valid structured data, the parser leaves the content intact and uses the regular `syslog.rfc3164` schema.
 
+### RFC 3164 tags
+
+In RFC 3164 messages, the parser extracts the tag into `app_name` (and an optional `[pid]` into `process_id`) whether or not a colon follows the tag.
+
+Colon-delimited tags such as `sshd[42]: message` work as expected. When no colon is present, the parser treats the first word after the hostname as `app_name` if it meets all of the following rules:
+
+* It contains only letters, digits, `-`, `_`, or `.`, with at least one letter.
+* It optionally ends with `[pid]`.
+* It is followed by spaces or tabs and additional content on the same line.
+
+For example, this message has a space-delimited tag:
+
+```text
+<181>Nov 30 16:56:30 ise-psn01 CISE_RADIUS_Accounting 0032763176 1 0 NOTICE Radius-Accounting: RADIUS Accounting stop request
+```
+
+```tql
+{
+  facility: 22,
+  severity: 5,
+  timestamp: "Nov 30 16:56:30",
+  hostname: "ise-psn01",
+  app_name: "CISE_RADIUS_Accounting",
+  process_id: null,
+  content: "0032763176 1 0 NOTICE Radius-Accounting: RADIUS Accounting stop request",
+}
+```
+
+Tokens that do not match these rules remain in `content` with `app_name` set to `null`. This includes purely numeric tokens, numeric dates such as `2026-11-30`, IP addresses, `-`, bracketed prefixes such as `[ERROR]`, `key=value` pairs, JSON payloads, `app:value` with no space after the colon, and single-word messages.
+
+Because the colon is optional, an untagged message that starts with a plain word yields that first word as `app_name`. For example, `<34>Oct 11 22:14:15 host some free text` sets `app_name` to `"some"` and `content` to `"free text"`. If you need an unambiguous `app_name`, configure senders to terminate tags with a colon (`TAG:`).
+
+RFC 3164 hostnames cannot contain `[`. When a message omits the hostname, such as `<34>Oct 11 22:14:15 sshd[42] Accepted password for sam`, the parser sets `hostname` to `null`, `app_name` to `"sshd"`, and `process_id` to `"42"`. Bracketed hostnames such as `[192.0.2.1]` are not recognized as hostnames and stay in `content`.
+
 ### Cisco headers
 
 For supported Cisco legacy dialects, the parser stores the Cisco message identifier in `app_name`, without the leading `%` or trailing colon. The remaining description goes into `content`. For example:

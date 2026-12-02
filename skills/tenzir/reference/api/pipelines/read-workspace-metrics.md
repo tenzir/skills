@@ -12,7 +12,7 @@ section: "Docs"
 
 `GET /api/organizations/{org}/workspaces/{workspace}/metrics`
 
-Throughput of every pipeline in a workspace over a range: totals, the range before for trends, the current rate, a sparkline and diagnostic counts. Only deployments the caller may read metrics of are included. Totals, rates and sparklines have all ten kinds of traffic: what came in from outside the deployment and what left it, the bytes their transports took in or handed on, and what moved within the deployment, as with `publish` and `subscribe`. `connectors` lists every connector of a pipeline, internal ones too, per label set
+Throughput of every pipeline in a workspace over a range: totals, the range before for trends, the current rate, a sparkline and diagnostic counts. Refused unless the caller may read the pipeline metrics of every deployment it covers. Totals, rates and sparklines have all ten kinds of traffic: what came in from outside the deployment and what left it, the bytes their transports took in or handed on, and what moved within the deployment, as with `publish` and `subscribe`. `connectors` lists every connector of a pipeline, internal ones too, per label set
 
 Authentication: `bearer` + `session` + `apiKey`.
 

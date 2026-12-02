@@ -514,6 +514,10 @@ The platform decides every request with role-based access control: a member’s 
 
 ### Interfaces
 
+#### [Overview](reference/terraform.md)
+
+The Tenzir Terraform provider manages the platform as code: organizations, workspaces, access, secrets, ingest endpoints, deployments, and the files of a workspace’s configuration.
+
 #### [MCP](reference/mcp.md)
 
 The platform’s MCP server lets an AI agent do what you do in the app, with your permissions: run pipelines, read diagnostics, change the configuration, and manage deployments.

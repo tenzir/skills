@@ -33,8 +33,8 @@ Array items:
 * `name` (`string`, required) Length: `>= 1`.
 * `iconUrl` (`string | null`, optional)
 * `createdAt` (`string`, required)
-* `memberCount` (`integer`, required): How many members, including pending invitations, belong to the organization. Range: `>= 0, <= 9007199254740991`.
-* `edition` (`enum`, required): The edition the organization is on, which decides what it can do, such as move to another slug. Allowed values: `community`, `enterprise`, `sovereign`, `provisioned`.
+* `edition` (`enum`, required): The edition that determines which features are available to the organization. Allowed values: `community`, `enterprise`, `sovereign`, `provisioned`.
+* `memberCount` (`integer`, required): The number of members, including pending invitations. Range: `>= 0, <= 9007199254740991`.
 
 ### `400`: CredentialConflict | Validation
 
