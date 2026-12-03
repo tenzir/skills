@@ -26,9 +26,7 @@ Pick the OCSF version in this order:
    which also answers general schema questions.
 
 To compare or migrate, name the version of each statement; otherwise stay
-within one version per answer. For Tenzir, confirm that the target release
-knows the version: `ocsf_cast` on a sample event returns `null` with a
-warning for a version it cannot resolve.
+within one version per answer.
 
 Available: v1.0.0 through v1.10.0 and v1.11.0-dev (unreleased).
 Each version directory is complete, including extensions and constraints.
@@ -72,10 +70,6 @@ Searches that avoid opening many files:
 - Find an attribute and where it is used: `grep -n -A 12 "^src_endpoint:" v1.10.0/attributes.yaml`
 - Jump to an attribute in a class: `grep -n -A 20 "^  actor:" v1.10.0/classes/process_activity.yaml`
 - Find what holds an object: `referenced_by` in `v1.10.0/objects/{name}.yaml`
-
-When the Tenzir MCP server is connected, `read_docs` with the skill
-`tenzir-ocsf` and a `query` searches these files. Add a `page` such as
-`v1.10.0/classes.yaml` to search one file of one version.
 
 ## Reading class and object files
 
