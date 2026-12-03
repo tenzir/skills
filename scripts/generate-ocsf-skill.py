@@ -1118,13 +1118,16 @@ files do not cover a question.
 Work in the OCSF version that the task fixes, in this order: the version the
 user names, the version a mapping or package targets, then the
 `metadata.version` of the events at hand, which is also the version a product
-emits. Use ${latest}${latest_note}
-for a new mapping or a general schema question. Stay within one version per
-answer.
+emits. For a new mapping, use the version that the surrounding mappings and
+the consumers of its events use, as long as the target engine supports it.
+Use ${latest}${latest_note} for general schema questions
+and when nothing else fixes a version. To compare or migrate between
+versions, name the version of each statement; otherwise stay within one
+version per answer.
 
 Available: ${available}.
 Each version directory holds the complete schema, including extensions and
-constraints, so read every version from this skill.
+constraints, so read the version you need from this skill.
 
 When you map events for Tenzir, confirm that the target Tenzir release knows
 the version: `ocsf_cast` on a sample event returns `null` with a warning for
@@ -1161,7 +1164,7 @@ Searches that avoid opening many files:
 
 - Find a class by keyword: `grep -n -i "keyword" ${latest}/classes.yaml`
 - Show one class entry by name: `grep -n -A 8 "^- name: authentication$$" ${latest}/classes.yaml`
-- Show one class entry by UID: `grep -n -B 2 -A 6 "^  uid: 3002$$" ${latest}/classes.yaml`
+- Show one class entry by UID: `grep -n -B 2 -A 8 "^  uid: 3002$$" ${latest}/classes.yaml`
 - `classes.yaml` and `objects.yaml` are lists of `- name:` entries. Extension
   items carry their extension in the name, such as
   `win/windows_service_activity`, and every entry has the `path` of its file.
@@ -1231,7 +1234,9 @@ Make the schema decisions in this order:
    requirement levels apply once you set it. Satisfy `constraints`. When the
    source lacks a value for a required `_id` attribute, use `0` (Unknown).
    For an attribute or enum value that carries `deprecated`, set the
-   replacement it names.
+   replacement its message names. When that is another attribute, keep
+   required attributes valid, for example by choosing another `activity_id`
+   and deriving `type_uid` from it.
 5. For an `_id` attribute set to `99` (Other), set its `sibling` to the source
    value.
 6. Keep source fields without an OCSF target in `unmapped`.
