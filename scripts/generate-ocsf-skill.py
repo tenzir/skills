@@ -1121,8 +1121,7 @@ Pick the OCSF version in this order:
 2. The version the mapping or package targets.
 3. The `metadata.version` of the events at hand, which is also the version a
    product emits.
-4. For a new mapping, the version its surrounding mappings and consumers use,
-   if the target engine supports it.
+4. For a new mapping, the version its surrounding mappings and consumers use.
 5. Otherwise ${latest}${latest_note}
    which also answers general schema questions.
 
