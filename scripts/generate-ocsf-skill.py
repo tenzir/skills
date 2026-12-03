@@ -1115,23 +1115,24 @@ files do not cover a question.
 
 ## Versions
 
-Work in the OCSF version that the task fixes, in this order: the version the
-user names, the version a mapping or package targets, then the
-`metadata.version` of the events at hand, which is also the version a product
-emits. For a new mapping, use the version that the surrounding mappings and
-the consumers of its events use, as long as the target engine supports it.
-Use ${latest}${latest_note} for general schema questions
-and when nothing else fixes a version. To compare or migrate between
-versions, name the version of each statement; otherwise stay within one
-version per answer.
+Pick the OCSF version in this order:
+
+1. The version the user names.
+2. The version the mapping or package targets.
+3. The `metadata.version` of the events at hand, which is also the version a
+   product emits.
+4. For a new mapping, the version its surrounding mappings and consumers use,
+   if the target engine supports it.
+5. Otherwise ${latest}${latest_note}
+   which also answers general schema questions.
+
+To compare or migrate, name the version of each statement; otherwise stay
+within one version per answer. For Tenzir, confirm that the target release
+knows the version: `ocsf_cast` on a sample event returns `null` with a
+warning for a version it cannot resolve.
 
 Available: ${available}.
-Each version directory holds the complete schema, including extensions and
-constraints, so read the version you need from this skill.
-
-When you map events for Tenzir, confirm that the target Tenzir release knows
-the version: `ocsf_cast` on a sample event returns `null` with a warning for
-a version it cannot resolve.
+Each version directory is complete, including extensions and constraints.
 
 Paths below use `${latest}/`; swap in the version you need.
 
