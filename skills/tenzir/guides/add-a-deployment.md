@@ -28,7 +28,18 @@ Pick where your deployment runs:
 | Edition     | Community (up to Medium, using free credits) and Enterprise (all sizes) | every edition                                 |
 | Start       | one step, it connects on its own                                        | `tenzir up` or Docker on your machine         |
 | Updates     | one step in the app, the CLI, or via MCP                                | where it runs                                 |
-| Ingest      | reads ingest endpoints, in `europe-west3`                               | cannot read ingest endpoints yet              |
+| Ingest      | reads ingest endpoints in its cloud and region                          | cannot read ingest endpoints yet              |
+
+Tenzir runs hosted deployments in Google Cloud or AWS, in these regions:
+
+| Cloud        | Regions                                               |
+| ------------ | ----------------------------------------------------- |
+| Google Cloud | `europe-west3` (Frankfurt), `us-central1` (Iowa)      |
+| AWS          | `eu-central-1` (Frankfurt), `us-east-1` (N. Virginia) |
+
+A type costs the same credits per hour in both clouds. AWS requires Enterprise, and offers no Tiny type, because its smallest suitable machine is larger than Tiny. The app, `tenzir deployment types`, and your agent list the clouds, regions, and types that your organization can use.
+
+Place a Tenzir-hosted deployment in the cloud and region where your data is emitted or stored, such as the region of the bucket or message broker it reads from. Your cloud provider bills egress fees for data that leaves its region, so a deployment next to its data avoids those fees and reads it with lower latency. The same applies to [ingest endpoints](collect/receive-events-with-ingest-endpoints.md): a deployment reads only the endpoints in its own cloud and region.
 
 A self-hosted deployment only dials out to the platform, so it needs no inbound ports. Every new deployment follows the branch `main` of its workspace’s configuration and deploys each new commit automatically.
 
@@ -39,7 +50,7 @@ A self-hosted deployment only dials out to the platform, so it needs no inbound 
   Ask your agent:
 
   ```prompt
-  Create a Tenzir-hosted deployment named edge-1 in my workspace prod. Show me the available types and regions first.
+  Create a Tenzir-hosted deployment named edge-1 in my workspace prod. Show me the available types, clouds, and regions first.
   ```
 
   The agent lists the types with their vCPUs, memory, and rates, and creates the deployment once you choose.
@@ -47,19 +58,19 @@ A self-hosted deployment only dials out to the platform, so it needs no inbound 
 * App
 
   1. Open **Deployments** and select **New deployment**.
-  2. Select **Tenzir-hosted**, then pick a name, a type, and a region.
+  2. Select **Tenzir-hosted**, then pick a name, a type, a cloud, and a region.
   3. Select **Start deployment**.
 
 * CLI
 
-  List the types and regions, then create the deployment:
+  List the types, clouds, and regions, then create the deployment:
 
   ```sh
   tenzir deployment types
-  tenzir deployment create edge-1 --hosted --type small --region europe-west3
+  tenzir deployment create edge-1 --hosted --type small --cloud gcp --region europe-west3
   ```
 
-  Without `--type`, the deployment takes the default type that `deployment types` marks, and without `--region`, the first region.
+  Without `--type`, the deployment takes the default type that `deployment types` marks. Without `--cloud`, it takes the cloud of `--region`, or else the first cloud, and without `--region`, the first region of its cloud.
 
 The deployment starts right away and connects to the platform within a minute or two. It runs until you delete it and accrues the credits per hour of its type while it runs (from free starting credits on Community, or from your credit balance and pay-as-you-go on Enterprise).
 

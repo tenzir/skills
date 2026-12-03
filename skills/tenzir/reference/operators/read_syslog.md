@@ -166,6 +166,8 @@ Because the colon is optional, an untagged message that starts with a plain word
 
 RFC 3164 hostnames cannot contain `[`. When a message omits the hostname, such as `<34>Oct 11 22:14:15 sshd[42] Accepted password for sam`, the parser sets `hostname` to `null`, `app_name` to `"sshd"`, and `process_id` to `"42"`. Bracketed hostnames such as `[192.0.2.1]` are not recognized as hostnames and stay in `content`.
 
+The header must be on the first line of a message. Everything after a line break stays in `content`, so the parser never takes `hostname`, `app_name`, or `process_id` from a later line.
+
 ### Cisco headers
 
 For supported Cisco legacy dialects, the parser stores the Cisco message identifier in `app_name`, without the leading `%` or trailing colon. The remaining description goes into `content`. For example:
@@ -248,13 +250,13 @@ For input such as `<45>Some message`, the priority must be between 0 and 191, wi
 }
 ```
 
-When enabled, this fallback preserves everything after `>`, including leading whitespace and unrecognized or malformed headers. It also accepts an empty body. Each line with a valid PRI prefix starts a new event instead of continuing the previous event. Lines without a recognized header can still continue a previous event.
+When enabled, this fallback preserves everything after `>`, including leading whitespace and unrecognized or malformed headers. It also accepts an empty body. Each line with a valid PRI prefix starts a new event instead of continuing the previous event. With non-transparent framing, lines without a recognized header can still continue a previous event.
 
 Automatic format detection with [`read_auto`](read_auto.md) requires a recognizable syslog header; a PRI prefix alone is insufficient. Select `read_syslog` explicitly for streams containing only PRI-prefixed text. Set `accept_pri_only=true` for those streams. Automatic detection leaves this option disabled, including after it selects `read_syslog`.
 
 **Enabling this option can hide malformed syslog headers.** For example, an RFC 5424 message missing the space between structured data and its message body can be returned successfully as PRI-prefixed text. Only `facility` and `severity` are extracted; the malformed header and body remain in `content`, and the other header fields are null. No warning identifies this fallback.
 
-With the option disabled, unrecognized input keeps the existing behavior: an unmatched line can continue the preceding message, or becomes an unknown record if there is no preceding recognized message.
+With the option disabled, unrecognized input keeps the existing behavior: with non-transparent framing, an unmatched line can continue the preceding message. Otherwise, it becomes an unknown record.
 
 ### Framing
 
@@ -272,7 +274,7 @@ The length `50` has no brackets. The angle brackets around the priority value `1
 
 The length prefix can contain up to 10 digits and must not start with zero. The priority must contain 1–3 digits with a value from 0 through 191 and no leading zeros except for `<0>`. Detection waits for more input while this signature is incomplete. If the signature does not match, or input ends before it is complete, the reader uses non-transparent framing and preserves all buffered bytes. Legacy timestamps such as `2 18:` and `2026 Apr` therefore continue to use non-transparent framing.
 
-Counted messages can contain embedded newlines and do not require a trailing newline. Use `octet_counting=true` for counted streams whose first message has no PRI header. This explicit setting preserves the existing permissive parsing behavior and emits a deprecation warning.
+Counted messages can contain embedded newlines and do not require a trailing newline. Each counted message becomes an event of its own and never continues the previous one, even when it fails to parse. Use `octet_counting=true` for counted streams whose first message has no PRI header. This explicit setting preserves the existing permissive parsing behavior and emits a deprecation warning.
 
 The selected framing stays fixed for the lifetime of the stream. When used inside [`accept_tcp`](accept_tcp.md), detection runs independently for each connection. After selecting octet counting, malformed lengths remain errors; the reader does not switch to non-transparent framing.
 

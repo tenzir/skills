@@ -14,7 +14,7 @@ This guide sets up an [ingest endpoint](../../explanations/platform.md#ingest-en
 
 Before you begin
 
-You need a [Tenzir-hosted deployment](../add-a-deployment.md) in `europe-west3` and a configuration in its workspace. Self-hosted deployments cannot read ingest endpoints yet. Your role needs **Ingest Endpoints** → **Manage**, **Configuration** → **Write** and **Deploy**, and **Adhoc Pipelines** → **Create** and **Run**. Our [IAM reference](../../reference/iam.md) lists the details.
+You need a [Tenzir-hosted deployment](../add-a-deployment.md) and a configuration in its workspace. Only Tenzir-hosted deployments in the endpoint’s cloud and region can read it, so create the endpoint where your deployment runs. Self-hosted deployments cannot read ingest endpoints yet. Your role needs **Ingest Endpoints** → **Manage**, **Configuration** → **Write** and **Deploy**, and **Adhoc Pipelines** → **Create** and **Run**. Our [IAM reference](../../reference/iam.md) lists the details.
 
 ## Create an endpoint
 
@@ -23,6 +23,7 @@ Open **Ingest Endpoints** in the app and select **New ingest endpoint**:
 1. Enter a name, such as `app-events`. It must be unique in your organization and consist of 3 to 21 lowercase letters, digits, and single dashes.
 2. Describe what sends events here.
 3. Choose which deployments may read the endpoint.
+4. Check the region that the dialog buffers the events in. It follows the deployments you chose. Select **Change region** to pick another one, but only deployments in that cloud and region can read the endpoint.
 
 The endpoint’s page shows the URL and the token that senders need.
 

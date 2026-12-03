@@ -7,9 +7,11 @@ section: "Docs"
 
 # Glossary
 
-> This page defines the terms that name things you work with in Tenzir: the components, the entities a pipeline manipulates, and the units we ship. For the names of the transformations themselves, see Learn the data lifecycle.
+> This page defines the terms that name things you work with in Tenzir: the components, the entities a pipeline manipulates, and the units we ship. For the names of the transformations themselves, see
 
-This page defines the terms that name things you work with in Tenzir: the components, the entities a pipeline manipulates, and the units we ship. For the names of the transformations themselves, see [Learn the data lifecycle](../tutorials/learn-the-data-lifecycle.md).
+This page defines the terms that name things you work with in Tenzir: the components, the entities a pipeline manipulates, and the units we ship. For the names of the transformations themselves, see
+
+[Learn the data lifecycle](../tutorials/learn-the-data-lifecycle.md).
 
 Missing term?
 
@@ -68,6 +70,14 @@ Contexts come in various types, such as a lookup table, Bloom filter, and GeoIP 
 * [Declare contexts](../guides/enrich/declare-contexts.md)
 * [Add enrichment contexts](../tutorials/add-enrichment-contexts.md)
 
+## Credit
+
+The unit of metered usage on the [platform](glossary.md#platform) for Tenzir-hosted [deployments](glossary.md#deployment), ingest endpoints, and Enterprise organizations.
+
+Credits price metered [ingress](glossary.md#ingress) per decimal gigabyte and Tenzir-hosted deployment runtime per running hour. Organizations on Enterprise draw eligible unexpired grants earliest-expiration-first and bill remaining usage as pay-as-you-go at list price.
+
+* Read how Tenzir [meters usage and credits](metering.md#credits-and-rates)
+
 ## Deployment
 
 A running Tenzir instance that runs the pipelines and contexts of one [configuration](glossary.md#configuration).
@@ -101,6 +111,14 @@ The [app](glossary.md#app) and [MCP](glossary.md#mcp) collect edits in a draft, 
 * Read why [every change is a commit](configuration.md#every-change-is-a-commit)
 * [Change configurations](../guides/change-configurations.md#review-and-commit-the-change)
 
+## Egress
+
+The data that a [pipeline](glossary.md#pipeline) delivers outside its [deployment](glossary.md#deployment), measured at the [printer](glossary.md#printer) or direct [sink](glossary.md#sink): the [events](glossary.md#event) that enter (**egress events**) and the uncompressed payload bytes produced before any compression (**egress bytes**).
+
+Tenzir reports what a sink writes to its destination after compression separately as outbound transport bytes. Egress is an operational pipeline metric alongside [ingress](glossary.md#ingress) and is never billed: self-hosted egress is free and never billed, and Tenzir-hosted egress carries no separate Tenzir charge under our Fair Use Policy.
+
+* Read how Tenzir [measures egress](metering.md#egress)
+
 ## Event
 
 One record of typed data, and the unit that [pipelines](glossary.md#pipeline) move.
@@ -125,6 +143,14 @@ Computes a value from other values, inside an expression.
 A function acts on single values, while an [operator](glossary.md#operator) acts on a stream of [events](glossary.md#event). Examples of functions are `time.round(1s)` and `ip.is_v6()`, while `where` and `summarize` are operators.
 
 * See available [functions](../reference/functions.md)
+
+## Ingress
+
+The external data that a [pipeline](glossary.md#pipeline) takes in from outside its [deployment](glossary.md#deployment), measured at the [parser](glossary.md#parser) or direct [source](glossary.md#source): the decompressed payload bytes entering the parser (**ingress bytes**) and the [events](glossary.md#event) it produces (**ingress events**). The HTTP request bodies posted to a platform [ingest endpoint](platform.md#ingest-endpoints) count as ingress too, once upon `202 Accepted`.
+
+Ingress bytes are the billed quantity behind organization usage and [credit](glossary.md#credit) billing. Tenzir reports what a source reads before decompression separately as inbound transport bytes, which are never billed. Internal traffic, such as topics and [`ingest`](../reference/operators/ingest.md) operator reads of ingest endpoints, never counts.
+
+* Read how Tenzir [measures ingress](metering.md#ingress)
 
 ## Input
 
@@ -166,12 +192,15 @@ Telemetry about [pipelines](glossary.md#pipeline) that a [deployment](glossary.m
 Metrics answer operational questions: how many events and bytes a pipeline read and wrote, when it started, finished, or failed, and which diagnostics it reported. The platform shows them for each deployment.
 
 * Read what [flows between deployment and platform](platform.md#how-deployments-connect)
+* Read how Tenzir [measures ingress and egress](metering.md)
 
 ## Module
 
 A namespace for the [operators](glossary.md#operator) and [functions](glossary.md#function) of a [package](glossary.md#package), written with `::` as separator, as in `vendor::ocsf::map`.
 
-Modules are exclusive to packages, and the package identifier is always the leading segment. Builtin operators and functions use flat names, such as [`ai_prompt`](../reference/operators/ai_prompt.md), so no builtin can shadow a package’s entities.
+Modules are exclusive to packages, and the package identifier is always the leading segment. Builtin operators and functions use flat names, such as
+
+[`ai_prompt`](../reference/operators/ai_prompt.md), so no builtin can shadow a package’s entities.
 
 * Read more about [modules](packages.md#modules)
 * [Manage packages](../guides/manage-packages.md#add-operators)
@@ -229,7 +258,9 @@ Parsers appear as the `read_*` operators, and as `parse_*` [functions](glossary.
 
 A sequence of [operators](glossary.md#operator) that data flows through, written in [TQL](glossary.md#tql).
 
-A pipeline can run once and return a result, or run continuously until you stop it. Pipelines connect to each other through topics with [`publish`](../reference/operators/publish.md) and [`subscribe`](../reference/operators/subscribe.md), which is how a deployment ends up as many small pipelines rather than one large one.
+A pipeline can run once and return a result, or run continuously until you stop it. Pipelines connect to each other through topics with [`publish`](../reference/operators/publish.md) and
+
+[`subscribe`](../reference/operators/subscribe.md), which is how a deployment ends up as many small pipelines rather than one large one.
 
 * Learn more about [pipelines](pipeline.md)
 * [Where pipelines run](pipeline.md#where-pipelines-run)
@@ -290,7 +321,9 @@ A sink is the dual to a [source](glossary.md#source). It consumes events or byte
 
 ## Source
 
-An [operator](glossary.md#operator) that reads from an external resource, or a [pipeline](glossary.md#pipeline) that starts with an [input](glossary.md#input) operator and ends in [`publish`](../reference/operators/publish.md).
+An [operator](glossary.md#operator) that reads from an external resource, or a [pipeline](glossary.md#pipeline) that starts with an [input](glossary.md#input) operator and ends in
+
+[`publish`](../reference/operators/publish.md).
 
 The operator sense is the dual to a [sink](glossary.md#sink): it has no input and emits events or bytes into the pipeline. The pipeline sense is the counterpart to a [destination](glossary.md#destination).
 

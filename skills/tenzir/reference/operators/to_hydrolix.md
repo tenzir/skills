@@ -167,13 +167,14 @@ to_hydrolix "https://acme.hydrolix.live",
 ### Route events to a table per OCSF class
 
 ```tql
-subscribe "ocsf"
+from_kafka "ocsf"
+this = message.parse_json()
 to_hydrolix "https://acme.hydrolix.live",
   token=secret("hydrolix-token"),
-  table=f"ocsf.{class_name.replace(" ", "_").to_lower()}"
+  table="ocsf.class_" + class_uid.string()
 ```
 
-Each table uses its default transform because the example omits `transform`.
+The table name builds on `class_uid`, which every OCSF event carries, so a Network Activity event goes to `ocsf.class_4001`. For an event without a class, the expression yields `null`, and the operator skips the event with a warning. Each table uses its default transform because the example omits `transform`.
 
 ### Send events to a table that requires an access token
 

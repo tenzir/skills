@@ -174,8 +174,8 @@ Starting and stopping a pipeline doesn’t change the configuration.
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `deployment list`                                             | Lists the deployments with their version, whether an update is available, whether they’re reachable, and when each was last seen.                       |
 | `deployment info [<deployment>]`                              | Shows a deployment’s details, load, CPU and memory, and the branch it follows.                                                                          |
-| `deployment create [<name>]`                                  | Registers a deployment that you run yourself. With `--hosted`, Tenzir runs it, in `--type` and `--region`.                                              |
-| `deployment types`                                            | Lists the types and regions of Tenzir-hosted deployments, with vCPUs, memory, and rates.                                                                |
+| `deployment create [<name>]`                                  | Registers a deployment that you run yourself. With `--hosted`, Tenzir runs it, in `--type`, `--cloud`, and `--region`.                                  |
+| `deployment types`                                            | Lists the types, clouds, and regions of Tenzir-hosted deployments, with vCPUs, memory, and rates.                                                       |
 | `deployment resize [<deployment>] --type <type>`              | Runs a Tenzir-hosted deployment as another type, which restarts it.                                                                                     |
 | `deployment update [<deployment>] [--version <v>] [-d]`       | Runs a Tenzir-hosted deployment on the version the platform offers, which restarts it.                                                                  |
 | `deployment resume [<deployment>]`                            | Resumes a deployment that the usage limit suspended, once the limit allows it.                                                                          |
@@ -212,7 +212,7 @@ The `deployment logs` command takes `--source application`, the default, or `kub
 
 The `auth login` command prints a URL to sign in with, which also works when the browser runs on another machine. The `platform api-key create` and `deployment rotate-token` commands print a secret once, and nothing reads it back. The `platform api-key create --policy <json>` flag sets the key’s [policy](iam.md#policies), and without it, the key may only read its own account.
 
-The `platform organization member list` command shows each member’s id, which `platform organization member remove`, `platform organization role assign`, and `platform organization role revoke` take. The `platform organization member invite <label>` command prints the link that admits the invitee, once.
+The `platform organization member list` command shows each member’s id, which `platform organization member remove`, `platform organization role assign`, and `platform organization role revoke` take. The `platform organization member invite <label>` command prints the link that admits the invitee, once. Our explanation of [metering](../explanations/metering.md) describes how Tenzir measures the ingress and egress that `platform organization usage` reports, alongside inbound and outbound transport bytes and the organization-wide **Ingest endpoints** row, and how `platform organization cost`, `plan`, `credits`, and `budget` apply credit rates, monthly minimum spend, and usage limits.
 
 The `platform config` commands work on a workspace’s configuration on the platform, without a clone:
 

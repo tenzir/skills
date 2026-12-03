@@ -55,7 +55,7 @@ Move data in production. The pipeline is a file in the `pipelines/` folder of th
 * **Packages** are those of the deployment’s configuration.
 * **Runs until** a configuration removes it or you stop it, across restarts.
 
-Our explanation of [deployments](deployment.md#what-a-deployment-runs) covers what else a deployment runs.
+Our explanation of [deployments](deployment.md#what-a-deployment-runs) covers what else a deployment runs, and our explanation of [metering](metering.md) describes how Tenzir measures the bytes that deployed and ad-hoc pipelines read and write.
 
 ## Typed Operators
 

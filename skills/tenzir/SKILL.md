@@ -434,6 +434,10 @@ Encryption turns a value into ciphertext that only the holders of a key can turn
 
 Understand how Tenzir compiles TQL operators after a remote source into the target's native query language, how native semantics differ from TQL, and when operators stay in Tenzir.
 
+#### [Metering](explanations/metering.md)
+
+Understand where Tenzir measures ingress, egress, and transport bytes across your pipelines and ingest endpoints, what counts toward billing, and how usage converts into credits under Community and Enterprise.
+
 ### Help
 
 #### [Glossary](explanations/glossary.md)

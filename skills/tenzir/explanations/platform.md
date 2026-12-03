@@ -47,7 +47,7 @@ The platform sees what it needs to manage your deployments, and little else:
 
 * **Configurations** flow to the deployment, along with requests to start and stop pipelines.
 * **Secrets** flow to the deployment when a pipeline asks for one, encrypted for that request.
-* **Telemetry** flows to the platform: how many events and bytes each pipeline reads and writes, when a pipeline starts, finishes, or fails, and the diagnostics that pipelines report.
+* **Telemetry** flows to the platform: how many events and bytes each pipeline reads and writes (our explanation of [metering](metering.md) details how those bytes are measured), when a pipeline starts, finishes, or fails, and the diagnostics that pipelines report.
 * **Events of ad-hoc pipelines** flow to the platform, which holds only the most recent ones, so that the Explorer and `tenzir run -r` can show them.
 * **Events sent to [ingest endpoints](platform.md#ingest-endpoints)** wait in a platform buffer until deployments pull them.
 
@@ -59,12 +59,15 @@ Because deployments only dial out, a sender that can only push over HTTPS cannot
 
 Each endpoint has an organization-wide name, a URL, and a bearer token that controls who may send; the platform strips the token before events reach a pipeline. The platform buffers events within a bounded retention window, dropping the oldest events once capacity is reached. Every pipeline that reads the endpoint receives every event independently: deployed pipelines resume where they left off across restarts, while ad-hoc pipelines read only events that arrive while they run.
 
-**Readers** control which deployments may pull from an endpoint, either every deployment in the organization or specific workspaces and deployments. Currently, only Tenzir-hosted deployments in `europe-west3` can read ingest endpoints. Our guide on [receiving events with ingest endpoints](../guides/collect/receive-events-with-ingest-endpoints.md) walks through setup, sender limits, and token rotation.
+**Readers** control which deployments may pull from an endpoint, either every deployment in the organization or specific workspaces and deployments. The platform buffers an endpoint’s events in one cloud region, and only Tenzir-hosted deployments in that same cloud and region can read them. Self-hosted deployments cannot read ingest endpoints yet.
+
+As our explanation of [ingest endpoint metering](metering.md#ingest-endpoints) details, the platform bills received HTTP request body bytes once upon `202 Accepted` at the Tenzir-hosted ingress rate, counts [`ingest`](../reference/operators/ingest.md) operator reads as internal traffic that is never billed, and refuses new HTTP requests with `403` while an endpoint is suspended until you resume it. Community organizations include one ingest endpoint, while Enterprise organizations have no endpoint limit. Our guide on [receiving events with ingest endpoints](../guides/collect/receive-events-with-ingest-endpoints.md) walks through setup, sender limits, and token rotation.
 
 ## See also
 
 * [Configuration](configuration.md)
 * [Deployment](deployment.md)
+* [Metering](metering.md)
 * [Quickstart](../guides/quickstart.md)
 * [Control access](../guides/control-access.md)
 * [Receive events with ingest endpoints](../guides/collect/receive-events-with-ingest-endpoints.md)
