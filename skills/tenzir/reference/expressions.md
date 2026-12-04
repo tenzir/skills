@@ -657,6 +657,13 @@ let $ports = [80, 443]
 third = $ports[2]? else 8080  // Fallback when index doesn't exist
 ```
 
+Indexing takes a single position. TQL has no `x[a:b]` slice syntax, so use [`slice`](functions/slice.md) for a range of a list or a string:
+
+```tql
+from {name: "hello"}
+part = name.slice(begin=1, end=3)  // "el"
+```
+
 #### Record Indexing
 
 Bracket notation accesses fields with special characters or runtime values:
@@ -664,6 +671,13 @@ Bracket notation accesses fields with special characters or runtime values:
 ```tql
 let $answers = {"the ultimate question": 42}
 result = $answers["the ultimate question"]
+```
+
+Bracket notation also reaches fields whose names are keywords, such as `in`, `if`, or `match`, which can’t appear as bare field names:
+
+```tql
+from {"in": 1}
+inbound = this["in"]
 ```
 
 Access fields based on runtime values:
@@ -717,6 +731,32 @@ Key points
 
 * Only usable in expression position (right side of `=`)
 * Only works with fields, not arbitrary expressions
+
+A `move` removes its field wherever TQL evaluates it, and TQL evaluates both sides of a conditional expression or an `else` fallback. A `move` there removes the field even when the other side supplies the value:
+
+```tql
+from {proto: "icmp", port: 0}
+dst_port = (move port) if proto == "tcp" else null
+```
+
+```tql
+{proto: "icmp", dst_port: null}
+```
+
+That’s what you want when the expression consumes the field in every case, so that nothing of it should remain. For example, `x = move y? else z` removes `y` and falls back to `z` when `y` is missing or `null`.
+
+When the field must survive the cases that the expression doesn’t cover, move it inside an [`if` statement](statements.md#if), which only runs the branch that applies. An `if` statement can change the order of events, so prefer the expression when order matters:
+
+```tql
+from {proto: "icmp", port: 0}
+if proto == "tcp" {
+  dst_port = move port
+}
+```
+
+```tql
+{proto: "icmp", port: 0}
+```
 
 ### Metadata
 
@@ -772,6 +812,13 @@ Binary operators work on two operands. The supported operations depend on the da
 | Subtraction    | `a - b` | Returns null on underflow        |
 | Multiplication | `a * b` | Returns null on overflow         |
 | Division       | `a / b` | Returns null on division by zero |
+
+TQL has no remainder operator `%`. Compute a remainder from division and [`floor`](functions/floor.md):
+
+```tql
+from {a: 7, b: 3}
+remainder = a - (a / b).floor() * b  // 1
+```
 
 #### Time and Duration Arithmetic Summary
 
@@ -1170,6 +1217,8 @@ where timestamp > $start_time - 1h
 ```
 
 They are evaluated once at pipeline start, and the result is treated as a constant.
+
+The patterns of a [`match` statement](statements.md#match) must be constant too. A pattern that refers to a field fails with `match patterns must be constant expressions`.
 
 ### Runtime Evaluation
 

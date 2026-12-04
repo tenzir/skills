@@ -37,7 +37,7 @@ Media type: `application/json`
 
   * `planId` (`string | null`, required): A UUID
 
-  * `plan` (`Plan`, required): The pinned plan, or the Community plan in force
+  * `plan` (`Plan`, required): The pinned plan, or the plan in force of the free edition it follows
 
     Any of:
 
@@ -48,6 +48,50 @@ Media type: `application/json`
       * `effectiveFrom` (`string`, required)
 
       * `edition` (`"community"`, required)
+
+      * `terms` (`Community Terms`, required): What Community gives and costs: credit rates, daily self-hosted allowance, warning thresholds, and signup grants
+
+        * `ingestCapBytes` (`integer`, optional) Range: `> 0, <= 9007199254740991`.
+
+        * `ingestCapWindowSeconds` (`integer`, optional) Range: `> 0, <= 9007199254740991`.
+
+        * `capWarningPercent` (`integer`, optional): The share of the cap that warns, in percent. Range: `> 0, <= 100`.
+
+        * `ingestCreditsPerGb` (`object`, optional): Per decimal GB of ingress; self-hosted ingress within the daily UTC allowance is free, and egress has no meter
+
+          * `tenzir` (`string`, required)
+          * `customer` (`string`, required)
+
+        * `deploymentCreditsPerHour` (`object`, optional): Per running hour of a Tenzir-hosted deployment. A size without a rate is not offered; self-hosted deployments have no such charge
+
+          * `tiny` (`string`, optional)
+          * `small` (`string`, optional)
+          * `medium` (`string`, optional)
+          * `large` (`string`, optional)
+          * `xlarge` (`string`, optional)
+
+        * `selfHostedDailyAllowanceBytes` (`integer`, optional): Free self-hosted ingress per UTC day, in decimal bytes. Ingress beyond it draws credits; hosted ingress never counts toward it. Range: `> 0, <= 9007199254740991`.
+
+        * `allowanceWarningPercent` (`integer`, optional): The share of the daily self-hosted allowance that warns when no credits remain, in percent. Range: `> 0, <= 100`.
+
+        * `creditWarningPercent` (`integer`, optional): The share of active granted credits used at which the organization is warned that few credits remain, in percent. Range: `> 0, <= 100`.
+
+        * `grantExpiryWarningDays` (`integer`, optional): How many days before the last active credit grant expires to warn the organization. Range: `> 0, <= 9007199254740991`.
+
+        * `hostedAllowanceCredits` (`string | null`, required)
+
+        * `signupGrant` (`Signup Grant Terms | null`, required): The free credits a new user gets once, on the default organization, for any usage
+
+          * `credits` (`integer`, required): Whole credits per grant. Range: `> 0, <= 9007199254740991`.
+          * `validityDays` (`integer`, required): How long the credits are valid, in days from the grant. Range: `> 0, <= 9007199254740991`.
+
+    * **Agent Plan** (`Agent Plan`)
+
+      * `id` (`string`, required): A UUID
+
+      * `effectiveFrom` (`string`, required)
+
+      * `edition` (`"agent"`, required)
 
       * `terms` (`Community Terms`, required): What Community gives and costs: credit rates, daily self-hosted allowance, warning thresholds, and signup grants
 
@@ -213,6 +257,50 @@ Media type: `application/json`
     * `effectiveFrom` (`string`, required)
 
     * `edition` (`"community"`, required)
+
+    * `terms` (`Community Terms`, required): What Community gives and costs: credit rates, daily self-hosted allowance, warning thresholds, and signup grants
+
+      * `ingestCapBytes` (`integer`, optional) Range: `> 0, <= 9007199254740991`.
+
+      * `ingestCapWindowSeconds` (`integer`, optional) Range: `> 0, <= 9007199254740991`.
+
+      * `capWarningPercent` (`integer`, optional): The share of the cap that warns, in percent. Range: `> 0, <= 100`.
+
+      * `ingestCreditsPerGb` (`object`, optional): Per decimal GB of ingress; self-hosted ingress within the daily UTC allowance is free, and egress has no meter
+
+        * `tenzir` (`string`, required)
+        * `customer` (`string`, required)
+
+      * `deploymentCreditsPerHour` (`object`, optional): Per running hour of a Tenzir-hosted deployment. A size without a rate is not offered; self-hosted deployments have no such charge
+
+        * `tiny` (`string`, optional)
+        * `small` (`string`, optional)
+        * `medium` (`string`, optional)
+        * `large` (`string`, optional)
+        * `xlarge` (`string`, optional)
+
+      * `selfHostedDailyAllowanceBytes` (`integer`, optional): Free self-hosted ingress per UTC day, in decimal bytes. Ingress beyond it draws credits; hosted ingress never counts toward it. Range: `> 0, <= 9007199254740991`.
+
+      * `allowanceWarningPercent` (`integer`, optional): The share of the daily self-hosted allowance that warns when no credits remain, in percent. Range: `> 0, <= 100`.
+
+      * `creditWarningPercent` (`integer`, optional): The share of active granted credits used at which the organization is warned that few credits remain, in percent. Range: `> 0, <= 100`.
+
+      * `grantExpiryWarningDays` (`integer`, optional): How many days before the last active credit grant expires to warn the organization. Range: `> 0, <= 9007199254740991`.
+
+      * `hostedAllowanceCredits` (`string | null`, required)
+
+      * `signupGrant` (`Signup Grant Terms | null`, required): The free credits a new user gets once, on the default organization, for any usage
+
+        * `credits` (`integer`, required): Whole credits per grant. Range: `> 0, <= 9007199254740991`.
+        * `validityDays` (`integer`, required): How long the credits are valid, in days from the grant. Range: `> 0, <= 9007199254740991`.
+
+  * **Agent Plan** (`Agent Plan`)
+
+    * `id` (`string`, required): A UUID
+
+    * `effectiveFrom` (`string`, required)
+
+    * `edition` (`"agent"`, required)
 
     * `terms` (`Community Terms`, required): What Community gives and costs: credit rates, daily self-hosted allowance, warning thresholds, and signup grants
 

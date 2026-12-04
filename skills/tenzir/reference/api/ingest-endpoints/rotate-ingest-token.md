@@ -43,6 +43,8 @@ Media type: `application/json`
 
 * `region` (`string`, required): The cloud region whose broker buffers the events, such as `europe-west3`. Only deployments that Tenzir hosts there may read the endpoint, unless the platform offers no ingest regions. It never changes
 
+* `cloud` (`enum | null`, optional): The cloud a deployment Tenzir runs is in: Google Cloud or Amazon Web Services. Allowed values: `gcp`, `aws`.
+
 * `readableBy` (`"everyone" / Ingest Endpoint Readers`, required): Every deployment of the organization, or only the listed ones. Empty lists mean no deployment
 
   Any of:

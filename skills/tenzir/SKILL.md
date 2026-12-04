@@ -24,6 +24,14 @@ Every link below is relative to <https://tenzir.com/docs/> and leads to the Mark
 
 ## How to use this skill
 
+When this map comes with local copies of the pages, as the `tenzir` agent
+skill does, every link below also resolves to a Markdown file at the same
+relative path next to this map, such as `reference/functions/search.md`.
+Read and `grep` those files first, and search them for a name or a topic
+before you fetch anything from the web. When the Tenzir MCP server is
+connected, its `read_docs` tool searches the same pages with `query`, and
+the schema skills such as `tenzir-ocsf` with `skill`.
+
 Navigate the documentation based on the type of question:
 
 | Question type | Where to look |
@@ -37,6 +45,13 @@ Navigate the documentation based on the type of question:
 
 Always read the relevant page before answering. Prefer TQL examples from the
 documentation over inventing syntax.
+
+Before you write or change TQL:
+
+1. Look up every operator and function you use in the [Operator Index](reference/operators.md) or the [Function Index](reference/functions.md). Don't assume that a name exists.
+2. Start from an example on its reference page.
+3. Run the pipeline. When it fails, read the reference page of the failing operator or function before you try variations.
+4. Don't carry over syntax from SQL, Python, or other pipeline languages. When an expression or statement doesn't behave as you expect, read [Expressions](reference/expressions.md) and [Statements](reference/statements.md).
 
 ## Beyond the docs
 

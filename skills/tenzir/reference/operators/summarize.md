@@ -37,6 +37,8 @@ To group by a certain field, use the syntax `<field>` or `<field>=<field>`. For 
 
 The [aggregation functions](../functions.md#aggregation) applied to each group are specified with `f(…)` or `<field>=f(…)`, where `f` is the name of an aggregation function (see below) and `<field>` is an optional name for the result. The aggregation function will produce a single result for each group.
 
+Each aggregation must be a single function call, so `x=sum(a)+1` doesn’t parse. Compute such values in an assignment after `summarize`.
+
 If no name is specified, the aggregation function call will automatically generate one. If processing continues after `summarize`, we strongly recommend to specify a custom name.
 
 ### `options`

@@ -109,6 +109,11 @@ Media type: `application/json`
     * `internalBytesOut` (`integer`, required): Bytes of the events that stay within the deployment, such as with `publish` or `discard`. Range: `>= 0, <= 9007199254740991`.
     * `internalEventsOut` (`integer`, required): Events that stay within the deployment, such as with `publish` or `discard`. Range: `>= 0, <= 9007199254740991`.
 
+  * `ingestEndpointTotal` (`Ingest Endpoint Input`, optional): What pipelines read from ingest endpoints, which came from outside the deployment, although the meters count it as internal input. For showing throughput only, not what ingest endpoints are billed for
+
+    * `ingestEndpointBytesIn` (`integer`, optional) Range: `>= 0, <= 9007199254740991`.
+    * `ingestEndpointEventsIn` (`integer`, optional) Range: `>= 0, <= 9007199254740991`.
+
   * `previous` (`Meters`, required): Over the range of the same length before it
 
     * `transportBytesIn` (`integer`, required): Bytes a source took in, before it decompressed or parsed them, such as a compressed object fetched from S3. Range: `>= 0, <= 9007199254740991`.
@@ -209,6 +214,8 @@ Media type: `application/json`
     * `internalEventsIn` (`integer`, required): Events that came from within the deployment, such as with `subscribe`. Range: `>= 0, <= 9007199254740991`.
     * `internalBytesOut` (`integer`, required): Bytes of the events that stay within the deployment, such as with `publish` or `discard`. Range: `>= 0, <= 9007199254740991`.
     * `internalEventsOut` (`integer`, required): Events that stay within the deployment, such as with `publish` or `discard`. Range: `>= 0, <= 9007199254740991`.
+    * `ingestEndpointBytesIn` (`integer`, optional) Range: `>= 0, <= 9007199254740991`.
+    * `ingestEndpointEventsIn` (`integer`, optional) Range: `>= 0, <= 9007199254740991`.
     * `activity` (`integer`, required): Events all its sources read and all its sinks wrote in the step, external and internal alike. Zero where the deployment does not measure it. Range: `>= 0, <= 9007199254740991`.
 
   * `warnings` (`integer`, required): Over the part of the range within the last 30 days. Range: `>= 0, <= 9007199254740991`.

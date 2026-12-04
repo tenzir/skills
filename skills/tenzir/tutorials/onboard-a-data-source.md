@@ -33,6 +33,8 @@ Every line is 14 space-separated fields in an order Amazon documents: version, a
 
 `NODATA` in the last line means Amazon captured no traffic in that window, so its zero counters are not measurements. A `-` appears wherever Amazon cannot fill a field.
 
+For your own sources, collect samples from every way their events reach you, such as native log files, a syslog relay, or an agent like Winlogbeat. The same event can look different on each path, because a relay can split or reformat records and an agent can leave out fields, so a parser that only saw one path fails on the others.
+
 ### Parse one line
 
 Take the first line into a pipeline, split it on the documented field order with `parse_ssv`, and turn the two epochs into timestamps:

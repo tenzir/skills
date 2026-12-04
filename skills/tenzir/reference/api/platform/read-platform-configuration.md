@@ -26,6 +26,13 @@ Media type: `application/json`
 
 * `ingestRegions` (`array<string>`, required): The regions that new ingest endpoints may live in, the default first. Only deployments that Tenzir hosts in an endpoint's region may read it. Empty when the platform has one broker that every deployment reaches
 
+* `ingestLocations` (`array<Deployment Location>`, optional): The clouds and regions of `ingestRegions`, in its order. Absent from a platform from before it recorded their clouds
+
+  Array items:
+
+  * `cloud` (`enum`, required): The cloud a deployment Tenzir runs is in: Google Cloud or Amazon Web Services. Allowed values: `gcp`, `aws`.
+  * `region` (`string`, required): The region of the cloud, in its own spelling, such as `europe-west3` on Google Cloud or `eu-central-1` on AWS
+
 * `deploymentKeys` (`Deployment Keys`, required): The JWK set a deployment checks the platform’s requests against. It holds more than one key while a rotation is under way
 
   * `keys` (`array<Deployment Key>`, required)

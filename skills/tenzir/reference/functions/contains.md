@@ -7,9 +7,13 @@ section: "Docs"
 
 # contains
 
-> The contains function is a deprecated alias for search. It still works, but emits a deprecation warning. Replace contains(input, target) with search(input, target), or input.contains(target) with input.search(target). The exact and ignorecase options are unchanged.
+> Searches for a value within data structures recursively.
 
-The `contains` function is a deprecated alias for [`search`](search.md). It still works, but emits a deprecation warning. Replace `contains(input, target)` with `search(input, target)`, or `input.contains(target)` with `input.search(target)`. The `exact` and `ignore_case` options are unchanged.
+Searches for a value within data structures recursively.
+
+Deprecated
+
+This function is a deprecated alias for [`search`](search.md) and emits a warning. Replace `contains(input, target)` with `search(input, target)`, or `input.contains(target)` with `input.search(target)`. The `exact` and `ignore_case` options are unchanged.
 
 ```tql
 from {user: {name: "Alice"}}

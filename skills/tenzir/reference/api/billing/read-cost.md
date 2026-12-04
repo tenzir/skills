@@ -27,7 +27,7 @@ Authentication: `apiKey` + `session` + `bearer`.
 
 ## Responses
 
-### `200`: What the usage of an organization uses in the current period: credits and the daily self-hosted allowance on Community, or credits, PAYG, and the estimated invoice on Enterprise
+### `200`: What the usage of an organization uses in the current period: credits and the daily self-hosted allowance on Community and Agent, or credits, PAYG, and the estimated invoice on Enterprise
 
 Media type: `application/json`
 
@@ -35,11 +35,11 @@ Any of:
 
 * **Community Credit Usage** (`Community Credit Usage`)
 
-  * `edition` (`"community"`, required)
+  * `edition` (`enum`, required): An edition without a plan to choose: an organization on it follows whichever of its plans is in force, pays for usage with granted credits, and is never invoiced. Allowed values: `community`, `agent`.
 
   * `asOf` (`string`, required)
 
-  * `planId` (`string`, required): The Community plan that priced it
+  * `planId` (`string`, required): The Community or Agent plan that priced it
 
   * `period` (`object`, required): The UTC calendar month, half-open
 

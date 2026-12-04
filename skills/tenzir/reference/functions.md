@@ -1657,6 +1657,14 @@ Searches for a value within data structures recursively.
 this.search("value")
 ```
 
+### [contains](functions/contains.md)
+
+Deprecated: An alias for `search`.
+
+```tql
+this.search("value")
+```
+
 ### [contains\_null](functions/contains_null.md)
 
 Checks whether the input contains any `null` values.
