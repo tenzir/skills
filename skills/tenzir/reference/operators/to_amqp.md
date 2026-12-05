@@ -78,6 +78,8 @@ username: guest
 password: guest
 ```
 
+To set a default for every pipeline of a deployment, set the environment variable `TENZIR_PLUGINS__AMQP__<OPTION>` of the deployment, such as `TENZIR_PLUGINS__AMQP__HOSTNAME`, as our reference on [deployment settings](../deployment.md#plugins-and-schemas) describes. The `options` record takes precedence over these defaults, and the URL over both.
+
 ### `mandatory = bool (optional)`
 
 If `true`, the broker returns an unroutable message instead of silently dropping it.

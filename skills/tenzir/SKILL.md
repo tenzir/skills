@@ -107,7 +107,7 @@ Give an AI agent what it needs to operate your deployments, write and test pipel
 
 #### [Add a deployment](guides/add-a-deployment.md)
 
-Add a deployment that runs your pipelines, hosted by Tenzir or on your own machine or server, keep it running and up to date, find out why it doesn't connect, and delete it when you no longer need it.
+Add a deployment that runs your pipelines, hosted by Tenzir or on your own machine or server, keep it running, configured, and up to date, find out why it doesn't connect, and delete it when you no longer need it.
 
 #### [Change configurations](guides/change-configurations.md)
 
@@ -507,7 +507,11 @@ The dependencies key of a manifest lists the packages that a configuration or a 
 
 The package.lock file pins every package that a configuration uses to one version, one commit, and a hash of its files, including the packages that these use in turn.
 
-### Tools
+### Executables
+
+#### [Deployment](reference/deployment.md)
+
+A deployment is the program that runs your pipelines.
 
 #### [Test Framework](reference/test-framework.md)
 

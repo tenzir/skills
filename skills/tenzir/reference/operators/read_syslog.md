@@ -12,7 +12,7 @@ section: "Docs"
 Parses an incoming Syslog stream into events.
 
 ```tql
-read_syslog [accept_pri_only=bool, raw_message=field, merge=bool, raw=bool, schema=string, selector=string, schema_only=bool, unflatten_separator=string]
+read_syslog [accept_pri_only=bool, raw_message=field, merge=bool, infer_types=bool, schema=string, selector=string, schema_only=bool, unflatten_separator=string]
 ```
 
 ## Description
@@ -48,7 +48,7 @@ With this input, the parser will produce the following output, with the schema n
     structured_data: {
       "exampleSDID@32473": {
         eventSource: "Application",
-        eventID: 1011,
+        eventID: "1011",
       },
     },
     message: "Event log entry",
@@ -299,9 +299,11 @@ For multi-line messages, the raw message includes all lines joined with newlines
 
 This option has no effect and only exists for backward compatibility. Tenzir keeps events with different schemas in the same batch, so heterogeneous input needs no merging.
 
-### `raw = bool (optional)`
+### `infer_types = bool (optional)`
 
-Use only the raw types that are native to the parsed format. Fields that have a type specified in the chosen `schema` will still be parsed according to the schema.
+Infer the types of values that the parsed format represents as strings. With `infer_types=true`, strings that spell numbers, booleans, IP addresses, subnets, times, or durations get those types. Fields that have a type in the chosen `schema` always get that type.
+
+Defaults to `false`.
 
 ### `schema = string (optional)`
 
@@ -483,7 +485,7 @@ from_file "checkpoint.txt" {
     checkpoint_2620: {
       action: "Accept",
       conn_direction: "Incoming",
-      flags: 8667398,
+      flags: "8667398",
     },
   },
   message: null,

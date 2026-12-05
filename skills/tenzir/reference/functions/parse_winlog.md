@@ -13,7 +13,7 @@ Parses a string as a Windows Event Log XML record.
 
 ```tql
 parse_winlog(input:string, [schema=string, selector=string,
-             schema_only=bool, raw=bool, unflatten_separator=string]) -> record
+             schema_only=bool, infer_types=bool, unflatten_separator=string]) -> record
 ```
 
 ## Description
@@ -37,9 +37,11 @@ The function handles the following Windows Event XML sections:
 
 The Windows Event Log XML string to parse. This is typically the XML output from `wevtutil`, forwarded Windows events, or exported `.evtx` files converted to XML.
 
-### `raw = bool (optional)`
+### `infer_types = bool (optional)`
 
-Use only the raw types that are native to the parsed format. Fields that have a type specified in the chosen `schema` will still be parsed according to the schema.
+Infer the types of values that the parsed format represents as strings. With `infer_types=true`, strings that spell numbers, booleans, IP addresses, subnets, times, or durations get those types. Fields that have a type in the chosen `schema` always get that type.
+
+Defaults to `false`.
 
 ### `schema = string (optional)`
 

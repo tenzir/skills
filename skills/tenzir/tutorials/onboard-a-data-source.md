@@ -37,7 +37,7 @@ For your own sources, collect samples from every way their events reach you, suc
 
 ### Parse one line
 
-Take the first line into a pipeline, split it on the documented field order with `parse_ssv`, and turn the two epochs into timestamps:
+Take the first line into a pipeline, split it on the documented field order with `parse_ssv` with `infer_types=true` so that the values get their types, and turn the two epochs into timestamps:
 
 ```tql
 from {
@@ -46,6 +46,7 @@ from {
 vpc_flow = message.parse_ssv(
   header="version account_id interface_id srcaddr dstaddr srcport dstport protocol packets bytes start end action log_status",
   null_value="-",
+  infer_types=true,
 )
 vpc_flow.start = vpc_flow.start.seconds().from_epoch()
 vpc_flow.end = vpc_flow.end.seconds().from_epoch()
@@ -73,7 +74,7 @@ vpc_flow.end = vpc_flow.end.seconds().from_epoch()
 }
 ```
 
-Addresses are `ip` values, ports and counters are numbers, and `start` and `end` are timestamps. The `parse_ssv` call produced the fields, and the last two lines produced the types. Both halves are necessary: `where vpc_flow.start > now() - 1h` needs a `time`, and `where vpc_flow.srcaddr in 10.0.0.0/8` needs an `ip`.
+Addresses are `ip` values, ports and counters are numbers, and `start` and `end` are timestamps. The `parse_ssv` call produced the fields with their inferred types, and the last two lines produced the timestamps. Both halves are necessary: `where vpc_flow.start > now() - 1h` needs a `time`, and `where vpc_flow.srcaddr in 10.0.0.0/8` needs an `ip`.
 
 Cleaning belongs to parsing
 
@@ -113,6 +114,7 @@ amazon/operators/vpc\_flow/parse\_v2.tql
 $vpc_flow = $log.parse_ssv(
   header=amazon::$vpc_flow_v2_header,
   null_value="-",
+  infer_types=true,
 )
 // AWS account IDs are 12-digit strings, and `parse_ssv` infers an integer
 // that drops leading zeroes.

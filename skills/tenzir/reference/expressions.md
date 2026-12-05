@@ -731,21 +731,24 @@ Key points
 
 * Only usable in expression position (right side of `=`)
 * Only works with fields, not arbitrary expressions
+* Not allowed in a branch that a conditional expression may skip
 
-A `move` removes its field wherever TQL evaluates it, and TQL evaluates both sides of a conditional expression or an `else` fallback. A `move` there removes the field even when the other side supplies the value:
+An assignment removes every field it moves, for all events. Within a conditional expression, a `move` may therefore only appear where TQL always evaluates it: in the condition of `if` and on the left side of `else`. For example, `x = move y? else z` removes `y` and falls back to `z` when `y` is missing or `null`.
+
+A `move` in a branch that the expression may skip is an error, because it would remove the field even where the branch is not taken. This covers `a` in `a if condition`, `b` in `a else b`, and therefore both branches of `a if condition else b`:
 
 ```tql
 from {proto: "icmp", port: 0}
 dst_port = (move port) if proto == "tcp" else null
 ```
 
-```tql
-{proto: "icmp", dst_port: null}
+```txt
+error: `move` is not allowed in a conditional branch
 ```
 
-That’s what you want when the expression consumes the field in every case, so that nothing of it should remain. For example, `x = move y? else z` removes `y` and falls back to `z` when `y` is missing or `null`.
+When an expression should consume several fields in every case, move each of them unconditionally and pick the value afterwards. For example, `x = first([move y?, move z?])` removes both `y` and `z`, and [`first`](functions/first.md) takes the first of them that is not `null`.
 
-When the field must survive the cases that the expression doesn’t cover, move it inside an [`if` statement](statements.md#if), which only runs the branch that applies. An `if` statement can change the order of events, so prefer the expression when order matters:
+When the field must survive the cases that the expression doesn’t cover, move it inside an [`if` statement](statements.md#if), which only runs the branch that applies. An `if` statement can change the order of events, so prefer an expression when order matters:
 
 ```tql
 from {proto: "icmp", port: 0}

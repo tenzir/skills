@@ -1,6 +1,6 @@
 ---
 title: "Read ingest endpoint metrics"
-description: "What one ingest endpoint accepted over a range, at a step the server picks so that a day has hourly points, with the totals and when it last accepted a request."
+description: "What one ingest endpoint accepted over a range, at a step the server picks as it does for pipeline charts, with the totals and when it last accepted a request."
 canonical: https://tenzir.com/docs/reference/api/ingest-endpoints/read-ingest-endpoint-metrics
 source: https://tenzir.com/docs/reference/api/ingest-endpoints/read-ingest-endpoint-metrics.md
 section: "Docs"
@@ -8,11 +8,11 @@ section: "Docs"
 
 # Read ingest endpoint metrics
 
-> What one ingest endpoint accepted over a range, at a step the server picks so that a day has hourly points, with the totals and when it last accepted a request.
+> What one ingest endpoint accepted over a range, at a step the server picks as it does for pipeline charts, with the totals and when it last accepted a request.
 
 `GET /api/organizations/{org}/ingest-endpoints/{endpointId}/metrics`
 
-What one ingest endpoint accepted over a range, at a step the server picks so that a day has hourly points, with the totals and when it last accepted a request. Requires IngestEndpoint.readMetrics.
+What one ingest endpoint accepted over a range, at a step the server picks as it does for pipeline charts, with the totals and when it last accepted a request. Requires IngestEndpoint.readMetrics.
 
 Authentication: `bearer` + `session` + `apiKey`.
 

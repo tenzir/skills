@@ -1,6 +1,6 @@
 ---
 title: "Add a deployment"
-description: "Add a deployment that runs your pipelines, hosted by Tenzir or on your own machine or server, keep it running and up to date, find out why it doesn't connect, and delete it when you no longer need it."
+description: "Add a deployment that runs your pipelines, hosted by Tenzir or on your own machine or server, keep it running, configured, and up to date, find out why it doesn't connect, and delete it when you no longer need it."
 canonical: https://tenzir.com/docs/guides/add-a-deployment
 source: https://tenzir.com/docs/guides/add-a-deployment.md
 section: "Docs"
@@ -8,9 +8,9 @@ section: "Docs"
 
 # Add a deployment
 
-> Add a deployment that runs your pipelines, hosted by Tenzir or on your own machine or server, keep it running and up to date, find out why it doesn't connect, and delete it when you no longer need it.
+> Add a deployment that runs your pipelines, hosted by Tenzir or on your own machine or server, keep it running, configured, and up to date, find out why it doesn't connect, and delete it when you no longer need it.
 
-A [deployment](../explanations/deployment.md) is where your pipelines run. Tenzir can host it for you, so you have one running within minutes, or you run it yourself, next to your data, on a server, in a container, or on your laptop. Either way it is the same program, and the platform manages it the same way. This guide adds both kinds, checks that they connect, keeps them running and up to date, and deletes them when their job is done.
+A [deployment](../explanations/deployment.md) is where your pipelines run. Tenzir can host it for you, so you have one running within minutes, or you run it yourself, next to your data, on a server, in a container, or on your laptop. Either way it is the same program, and the platform manages it the same way. This guide adds both kinds, checks that they connect, keeps them running, configured, and up to date, and deletes them when their job is done.
 
 Before you begin
 
@@ -147,6 +147,77 @@ sudo systemctl enable --now tenzir
 
 Without an argument and without a selected workspace, `tenzir up` runs the only deployment that has state in the directory. On a stop, systemd sends `SIGTERM`, which lets the pipelines finish like the first Ctrl-C.
 
+## Change the settings of a self-hosted deployment
+
+A self-hosted deployment takes its settings, such as its proxy or the minimum TLS version, from the `TENZIR_*` environment variables of its host. Only someone with access to the host can change them, so no configuration from the platform can cut the deployment off from the platform. The workspace’s configuration holds the pipelines, the contexts, and the packages, never these settings.
+
+Each variable names a setting below `tenzir`, or below `plugins` when it starts with `TENZIR_PLUGINS__`. A double underscore separates the levels, and a single one stands for the `-` in a name:
+
+| Variable                           | Setting                      |
+| ---------------------------------- | ---------------------------- |
+| `TENZIR_HTTPS_PROXY`               | `tenzir.https-proxy`         |
+| `TENZIR_TLS__TLS_MIN_VERSION`      | `tenzir.tls.tls-min-version` |
+| `TENZIR_CONSOLE_VERBOSITY`         | `tenzir.console-verbosity`   |
+| `TENZIR_PLUGINS__PLATFORM__CACERT` | `plugins.platform.cacert`    |
+
+Set the variables where the deployment runs:
+
+* Docker
+
+  Add them to the `environment` of the `deployment` service in `tenzir/docker-compose.yaml`:
+
+  tenzir/docker-compose.yaml
+
+  ```yaml
+  services:
+    deployment:
+      # ...
+      environment:
+        TENZIR_DEPLOYMENT_RUNTIME: compose
+        TENZIR_HTTPS_PROXY: http://proxy.internal:3128
+  ```
+
+  Then recreate the container:
+
+  ```sh
+  docker compose --file tenzir/docker-compose.yaml up --detach
+  ```
+
+* systemd
+
+  Add an `Environment=` line per variable to the `[Service]` section of the unit:
+
+  /etc/systemd/system/tenzir.service
+
+  ```ini
+  [Service]
+  Environment=TENZIR_HTTPS_PROXY=http://proxy.internal:3128
+  ```
+
+  Then reload the unit and restart the deployment:
+
+  ```sh
+  sudo systemctl daemon-reload
+  sudo systemctl restart tenzir
+  ```
+
+* tenzir up
+
+  The deployment takes the environment of the shell that starts it:
+
+  ```sh
+  tenzir down laptop
+  TENZIR_HTTPS_PROXY=http://proxy.internal:3128 tenzir up laptop -d
+  ```
+
+* Kubernetes
+
+  Set the variables in the `env` of the deployment’s container where you define the workload, such as in your manifest or Helm values, and roll it out as usual.
+
+A deployment reads its settings when it starts, so a change takes effect with the next restart. A variable that the deployment can’t read, or a setting that a deployment doesn’t have, is a warning in its logs rather than a reason not to start. Pipelines read the settings with [`config`](../reference/functions/config.md). Our reference on [deployment settings](../reference/deployment.md) lists every variable that a deployment acts on.
+
+A deployment that Tenzir hosts takes the same variables from its settings in the platform, as the section on [setting environment variables of a Tenzir-hosted deployment](add-a-deployment.md#set-environment-variables-of-a-tenzir-hosted-deployment) shows.
+
 ## Check that it connects
 
 * MCP
@@ -225,6 +296,32 @@ Change the type of a Tenzir-hosted deployment when it needs more or less capacit
   The `update` command follows the restart until the deployment is back. Add `-d` to return right away.
 
 The deployment accrues the rate of its new type from the change (Community supports sizes up to Medium; Large and X-Large require Enterprise). A deployment that the organization’s usage limit suspended resumes only when you resume it, with **Resume deployment** on its page or `tenzir deployment resume edge-1`.
+
+## Set environment variables of a Tenzir-hosted deployment
+
+Give a Tenzir-hosted deployment environment variables to tune it without touching its host. Pipelines read them with [`env`](../reference/functions/env.md), and programs that pipelines start, such as `shell` and `python`, inherit them. Saving a change restarts the deployment:
+
+* MCP
+
+  Ask your agent:
+
+  ```prompt
+  Set the environment variable TZ of edge-1 to Europe/Berlin.
+  ```
+
+* App
+
+  On the deployment’s page, under **Environment variables**, write one `NAME=value` per line. Write a value that spans lines as a JSON string in quotes. Then select **Save and restart**.
+
+* CLI
+
+  ```sh
+  tenzir deployment env edge-1 --set TZ=Europe/Berlin --unset DEBUG
+  ```
+
+  Without `--set` and `--unset`, the command shows the variables.
+
+A name consists of letters, digits, and underscores and doesn’t start with a digit. A deployment holds up to 100 variables. The settings that the platform starts the deployment with, such as its platform address and its key, take precedence over any variable. The platform stores the values in plain text, so keep credentials in [secrets](../explanations/secrets.md) instead. A self-hosted deployment takes its environment variables from its host, as the section on [changing the settings of a self-hosted deployment](add-a-deployment.md#change-the-settings-of-a-self-hosted-deployment) shows. Our reference on [deployment settings](../reference/deployment.md) lists the `TENZIR_*` variables that a deployment acts on.
 
 ## Update a self-hosted deployment
 

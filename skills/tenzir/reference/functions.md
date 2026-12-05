@@ -1357,7 +1357,7 @@ record.values()
 
 ### [config](functions/config.md)
 
-Reads Tenzir's configuration file.
+Reads Tenzir's configuration.
 
 ```tql
 config()

@@ -44,6 +44,8 @@ A configuration is a folder of plain files:
 
 Our reference on the [directory layout](../reference/directory-layout.md) lists every file a configuration may contain.
 
+A configuration says what a deployment runs, not how the deployment itself runs. Settings such as a proxy or a TLS version come from the environment of the deployment’s host, where no configuration can change them, as our guide on [changing the settings of a self-hosted deployment](../guides/add-a-deployment.md#change-the-settings-of-a-self-hosted-deployment) shows.
+
 ## Every change is a commit
 
 Because the configuration is a Git repository, its history is the history of everything your deployments run. You see who changed what and when, compare commits, and review a change before it reaches production. Every way to change a configuration ends in a commit:

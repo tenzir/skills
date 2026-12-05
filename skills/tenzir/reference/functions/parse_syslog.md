@@ -12,7 +12,7 @@ section: "Docs"
 Parses a string as a Syslog message.
 
 ```tql
-parse_syslog [accept_pri_only=bool, octet_counting=bool, raw=bool, schema=string, selector=string,
+parse_syslog [accept_pri_only=bool, octet_counting=bool, infer_types=bool, schema=string, selector=string,
               schema_only=bool, unflatten_separator=string]
 ```
 
@@ -84,9 +84,11 @@ The parameter supports three modes:
 * **`octet_counting=true`**: Require and trust the length prefix. Emits a warning and returns null if the input lacks a valid prefix. If the message is longer than the stated length, truncates to the stated length before parsing.
 * **`octet_counting=false`**: Never strip a length prefix. Parse the input as-is, treating any leading digits as part of the message.
 
-### `raw = bool (optional)`
+### `infer_types = bool (optional)`
 
-Use only the raw types that are native to the parsed format. Fields that have a type specified in the chosen `schema` will still be parsed according to the schema.
+Infer the types of values that the parsed format represents as strings. With `infer_types=true`, strings that spell numbers, booleans, IP addresses, subnets, times, or durations get those types. Fields that have a type in the chosen `schema` always get that type.
+
+Defaults to `false`.
 
 ### `schema = string (optional)`
 
@@ -211,7 +213,7 @@ output = input.parse_syslog()
     structured_data: {
       "exampleSDID@32473": {
         eventSource: "Application",
-        eventID: 1011,
+        eventID: "1011",
       },
     },
     message: "Event log entry",
@@ -283,7 +285,7 @@ output = input.parse_syslog()
       checkpoint_2620: {
         action: "Accept",
         conn_direction: "Incoming",
-        flags: 8667398,
+        flags: "8667398",
       },
     },
     message: null,

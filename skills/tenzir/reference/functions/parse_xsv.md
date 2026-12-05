@@ -15,7 +15,7 @@ Parses a string as delimiter separated values.
 parse_xsv(input:string, field_separator=string, list_separator=string, null_value=string,
           header=list<string>|string,
          [auto_expand=bool, auto_fill=bool, quotes=string, schema=string,
-          selector=string, schema_only=bool, raw=bool,
+          selector=string, schema_only=bool, infer_types=bool,
           unflatten_separator=string]) -> record
 ```
 
@@ -61,9 +61,11 @@ A string of not escaped characters that are supposed to be considered as quotes.
 
 Defaults to the characters `"'`.
 
-### `raw = bool (optional)`
+### `infer_types = bool (optional)`
 
-Use only the raw types that are native to the parsed format. Fields that have a type specified in the chosen `schema` will still be parsed according to the schema.
+Infer the types of values that the parsed format represents as strings. With `infer_types=true`, strings that spell numbers, booleans, IP addresses, subnets, times, or durations get those types. Fields that have a type in the chosen `schema` always get that type.
+
+Defaults to `false`.
 
 ### `schema = string (optional)`
 
@@ -180,9 +182,9 @@ output = input.parse_xsv(
 {
   input: "1,2,3",
   output: {
-    a: 1,
-    b: 2,
-    c: 3,
+    a: "1",
+    b: "2",
+    c: "3",
   },
 }
 ```
