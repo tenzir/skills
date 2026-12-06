@@ -1,15 +1,23 @@
-from coverage import fields,schema,ref
+"""Check the guidance and worksheet against tenzir-ocsf 1.10.0."""
 import csv
-def rows(name):return list(csv.DictReader((ref/name).open()))
-current={k for k,n in schema['classes'].items() if 1000<=int(k)<9000 and not n.get('deprecated')}
-c=rows('class-review.csv')
-assert len(c)==len(current)==58 and {r['uid'] for r in c}==current
-risks=rows('risk-class-review.csv')
-assert len(risks)==31
-assert all(set(r['candidate_classes'].split())<=current and r['test_to_run'] for r in risks)
-pairs={(k,i) for k,n in schema['classes'].items() for i in n['attributes']['activity_id']['enum']}
-a=rows('activities.csv')
-assert len(a)==len(pairs) and {(r['class_uid'],r['activity_id']) for r in a}==pairs
+import re
+from pathlib import Path
+
+from coverage import VERSION, fields, index, node
+
+assert VERSION == "1.10.0", "Run these examples with OCSF_VERSION=1.10.0"
+ref = Path(__file__).resolve().parents[1] / "references"
+schema = {group: {k: node(group, k) for k in index(group)}
+          for group in ("classes", "objects")}
+current = {k for k, n in schema["classes"].items()
+           if 1000 <= int(k) < 9000 and not n.get("deprecated")}
+assert len(current) == 58
+scenarios = (ref / "security-scenarios.md").read_text()
+risks = re.findall(r"^- \*\*Possible OCSF classes\*\* — (.*)$", scenarios, re.M)
+assert len(risks) == scenarios.count("- **Test**") == 31
+assert all(set(ids.split(", ")) <= current for ids in risks)
+pairs = {(k, i) for k, n in schema["classes"].items()
+         for i in n["attributes"]["activity_id"]["enum"]}
 for g in ('objects','classes'):
  for n in schema[g].values():
   for v in n.get('attributes',{}).values():
@@ -27,7 +35,8 @@ assert set(fields(4009,paths=['email'])['email']['constraints']['at_least_one'])
 for uid,names in [(6003,'api actor src_endpoint'),(4009,'direction_id email'),(3007,'user'),(3006,'group'),(3008,'iam_role')]:
  for k in names.split():assert fields(uid)['']['fields'][k]['requirement']=='required'
 for uid,i,label in [(6002,3,'Start'),(6002,4,'Stop'),(4009,1,'Send'),(6008,1,'General Error'),(3007,16,'Assign Roles'),(3006,12,'Assign Roles'),(3008,4,'Assign Privileges')]:
- assert next(r for r in a if r['class_uid']==str(uid) and r['activity_id']==str(i))['activity']==label
+ value = fields(uid)['']['fields']['activity_id']['enum'][str(i)]
+ assert (value['caption'] if isinstance(value, dict) else value) == label
 print('PASS',len(current),'current core classes,',sum(k in current and i not in ('0','99') for k,i in pairs),'named activities,',len(risks),'scenario rows')
 for uid in current:
     f=fields(uid,paths=['metadata.product'])

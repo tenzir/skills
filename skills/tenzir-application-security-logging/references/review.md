@@ -1,12 +1,12 @@
 # Review the logging the app already has
 
-Start with the same feature guide and practices used to build it. Trace relevant alternate routes, early returns, workers and provider callbacks. Scope feature reviews to the affected workflows. For a whole-app review extend coverage using the [security scenarios](risk-class-review.csv) and [OWASP and ATT&CK guidance](risk-review.md). Check app-specific risks beyond those examples.
+Start with the same feature guide and practices used to build it. Trace relevant alternate routes, early returns, workers and provider callbacks. Scope feature reviews to the affected workflows. For a whole-app review extend coverage using the [security scenarios](security-scenarios.md) and [OWASP and ATT&CK guidance](risk-review.md). Check app-specific risks beyond those examples.
 
 Use one shared field contract per producer. For each important stage and outcome record the entry point, expected event, independent effect check, destination, join key, field gaps and evidence. Check actor, target, tenant, source and trust again where the action changes hands. Mark unavailable context separately from a missing observation. A received value can still be wrong or unsafe.
 
 Distinguish observed at destination, implemented but unverified, missing, unavailable to producer and inapplicable. Cite code or sanitized samples. Independently check state, field quality, receipt and any alert. Compare [event IDs](../scripts/reconcile.py) at each hop. Equal totals can hide simultaneous duplication and loss. Prioritize issues by consequences and owning component. Leave untested behavior explicit.
 
-For optional schema coverage, screen the [classes](class-review.csv) and [activities](activities.csv). Explain applicable profiles and nested requirements. Reuse the [worksheet](../scripts/worksheet.py) across stages with common fields. The portable viewer takes dotted paths such as --expand actor.user. The compiled inspector takes object types such as --object user. Keep native observations when no class faithfully represents them.
+For optional schema coverage, use `tenzir-ocsf` to screen classes and activities for the target version. See the [inspection tools](ocsf-contract.md#inspect-the-target-schema) for setup. Explain applicable profiles and nested requirements. Reuse the [worksheet](../scripts/worksheet.py) across stages with common fields. The field viewer takes dotted paths such as --expand actor.user. The compiled inspector takes object types such as --object user. Keep native observations when no class faithfully represents them.
 
 ## Check coverage by capability
 

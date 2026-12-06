@@ -1,6 +1,11 @@
 ---
 name: tenzir-application-security-logging
 description: Use when writing an app or feature with secure structured logging, choosing which events and fields to capture, or reviewing an existing app’s logging. Includes optional OCSF mapping.
+metadata:
+  uses:
+    skills:
+      - name: tenzir-ocsf
+        when: The task asks for OCSF mapping or schema coverage.
 ---
 
 # Application Security Logging
@@ -18,7 +23,7 @@ Start with the feature you’re working on. The entry page is enough for routine
 | [Integrations and workers](references/feature-guide.md#integrations-and-automated-work) | Email submission, webhook calls, job attempts, tool execution and confirmed results |
 | [Service operation and security controls](references/feature-guide.md#operation-and-defense) | Startup, errors, configuration changes, blocks, alerts and logging failures |
 
-Add product-specific actions that could expose data, change permissions, spend money or interrupt service.
+Use the [security scenarios](references/security-scenarios.md) for example tests and evidence. Add product-specific actions that could expose data, change permissions, spend money or interrupt service.
 
 ## Write the logs alongside the feature
 
@@ -45,4 +50,4 @@ For advice, propose events and recording points. For a [read-only review](refere
 
 ## Optional mapping
 
-Use native structured logs by default. Open the [OCSF guide](references/ocsf-contract.md) only for schema or mapping work.
+Use native structured logs by default. For OCSF mapping or schema coverage, use `tenzir-ocsf` for the target version and the [mapping guide](references/ocsf-contract.md) to check what the app can supply.

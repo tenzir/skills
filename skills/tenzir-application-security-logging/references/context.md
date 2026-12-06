@@ -84,7 +84,9 @@ Add these entries under the application container. Read them during resource ini
 
 Inject the deployed release from a build manifest. Compare it with inventory. Generate the run ID inside the worker. A rollout label is mutable and may disagree with the binary. Test resource merge precedence in the actual SDK and collector.
 
-## Review worksheet
+## Optional OCSF worksheet
+
+See the [inspection tools](ocsf-contract.md#inspect-the-target-schema) for prerequisites and version selection.
 
     python scripts/worksheet.py 6002 start --profile host --profile container --expand application --expand device.container
 

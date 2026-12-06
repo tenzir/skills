@@ -1,6 +1,6 @@
 # Design the source event from the destination contract
 
-[Class examples](#example-targets-in-ocsf-1100) · [Inspection tools](#portable-inspection) · [Glossary mappings](#application-glossary-mappings) · [Endpoint roles](#endpoint-roles-by-class)
+[Class examples](#example-targets-in-ocsf-1100) · [Inspection tools](#inspect-the-target-schema) · [Glossary mappings](#application-glossary-mappings) · [Endpoint roles](#endpoint-roles-by-class)
 
 Start with the consumer's compiled schema, version, extensions, accepted classes and profiles. Lock its digest in CI. Inspect each class and the optional objects you plan to populate. The bundled standard-library script lists fields, enums and constraints and follows required object and alternative branches. Follow optional branches with --object. It is an inventory aid. Use the official validator for conformance.
 
@@ -47,16 +47,28 @@ Reuse a stable business reference across retries and asynchronous boundaries. Wh
 
 In OCSF 1.10.0 the trace profile applies to HTTP and API Activity. Set trace.uid when known. Only include trace.span with its uid, start_time and end_time from a completed span. Preserve parent_uid when available. Keep safe IDs in native context or unmapped when timing or profile support is missing. Keep metadata.correlation_uid available for the business operation.
 
-## Portable inspection
+## Inspect the target schema
 
-The bundled inventory uses the tenzir-ocsf resolved YAML for [OCSF 1.10.0](https://github.com/ocsf/ocsf-schema/tree/2d209039d9c476ab76e83fb58b6f99374d40a994). The class checklist covers current core classes. The activity inventory additionally includes base, deprecated and extension entries and generic enum values. Screen deprecated entries only for legacy data. The field viewer lists one level per requested path. Expand every required, alternative and selected object down to the values being captured. Consult inherited descriptions and the consumer schema for conditional semantics. This viewer does not validate emitted events or apply extension patches.
+Use `tenzir-ocsf` to select the consumer's OCSF version and inspect class activities, attributes, profiles and nested constraints. If that skill is unavailable, use the consumer's compiled schema. If neither is available, record the native evidence and leave the mapping unverified.
+
+For a whole-app review, start with the producers below. These class IDs are suggestions for 1.10.0. Check other classes and extensions in the target version when the app has specialized capabilities.
+
+| Producer | Candidate classes |
+|---|---|
+| App or owning service when the capability exists | 3002, 3003, 3004, 3006, 3007, 3008, 4002, 4009, 6001, 6002, 6003, 6005, 6006, 6007, 6008 |
+| App when directly observed. Otherwise runtime or platform | 1001, 1006, 1007, 1008, 1009, 4001, 4003 |
+| Scanner, detector or remediation executor with independent evidence | 2002, 2003, 2004, 2005, 2006, 2007, 2008, 7001, 7002, 7003, 7004 |
+| Inventory, configuration or evidence service | 5001, 5003, 5004, 5019, 5020, 5021, 5023, 5040 |
+| Relevant device, protocol implementation or sensor | 1002, 1003, 1004, 1005, 1010, 1011, 1012, 4004, 4005, 4006, 4007, 4008, 4013, 4014, 4015, 8001, 8002 |
+
+The optional field viewer and worksheet use Python 3 with PyYAML and read resolved YAML from the neighboring `tenzir-ocsf` skill. Set `TENZIR_OCSF_DIR` to its root if installed elsewhere. Set `OCSF_VERSION` to the target version, such as `1.10.0` (the default). The tests and examples target 1.10.0. Expand the selected paths and check the consumer's overrides. These tools do not validate emitted events or apply extension patches.
 
     python scripts/coverage.py 6002 --profile host --expand application --expand device
     python scripts/coverage.py 4009 --expand email
     python scripts/coverage.py 6003 --expand api --expand actor.user --expand src_endpoint
     python scripts/test_inventory.py
 
-Candidate classes in the risk table describe possible separate observations. Select by actual action and supported fields. A queued task alone proves neither an outbound send nor a scheduled job. A control denial alone proves neither a finding nor remediation. Keep denied, failed, rolled back and committed outcomes distinct. Native events can retain useful evidence even when there is no class match.
+Candidate classes in the [security scenarios](security-scenarios.md) describe possible separate observations. Select by actual action and supported fields. A queued task alone proves neither an outbound send nor a scheduled job. A control denial alone proves neither a finding nor remediation. Keep denied, failed, rolled back and committed outcomes distinct. Native events can retain useful evidence even when there is no class match.
 
 Cross-check coverage with [OWASP Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html), [Logging Vocabulary](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html) and [API Security](https://owasp.org/API-Security/editions/2023/en/0x11-t10/). Use [ATT&CK account manipulation](https://attack.mitre.org/techniques/T1098/) and [exfiltration over web services](https://attack.mitre.org/techniques/T1567/) as investigation hypotheses. An ordinary grant or export alone proves neither abuse nor detection. Associations and priorities are analyst judgments.
 

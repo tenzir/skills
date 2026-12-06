@@ -2,7 +2,7 @@
 import argparse
 import csv
 import sys
-from coverage import fields
+from coverage import VERSION, fields
 
 
 def qualify(parent, name):
@@ -48,7 +48,7 @@ def main():
     if a.activity is not None and a.activity not in nodes['']['fields']['activity_id']['enum']:
         p.error('invalid activity ID')
     rules = constraints(nodes)
-    columns = ('class stage profiles path requirement_in_parent alternatives object_type expanded '
+    columns = ('schema_version class stage profiles path requirement_in_parent alternatives object_type expanded '
                'deprecated native_field producer lifetime trust privacy investigation_need '
                'evidence_status sample_or_gap activity_id outcome destination join_key meaning '
                'condition quality entry_point contract').split()
@@ -59,7 +59,7 @@ def main():
             path = qualify(parent, name)
             choices = ' '.join(label for paths, label in rules
                                if any(v == path or v.startswith(path + '.') for v in paths))
-            w.writerow({'class': a.uid, 'stage': a.stage, 'profiles': ' '.join(a.profile),
+            w.writerow({'schema_version': VERSION, 'class': a.uid, 'stage': a.stage, 'profiles': ' '.join(a.profile),
                         'path': path, 'requirement_in_parent': t.get('requirement'),
                         'alternatives': choices, 'object_type': t.get('object'),
                         'expanded': ('yes' if path in nodes else 'no') if 'object' in t else '',
