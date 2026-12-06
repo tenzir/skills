@@ -29,34 +29,4 @@ Use the [security scenarios](security-scenarios.md) and [event fields](event-fie
 
 ## MITRE ATT&CK® interpretation
 
-The technique names, IDs and detection strategy links below come from Enterprise ATT&CK 20.1. They are covered by [MITRE’s copyright notice and license](../licenses/mitre-attack.txt). Include that file when redistributing these excerpts.
-
-> Copyright 2015-2026, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation.
-
-The table follows MITRE’s `detects` relationships. The [scenario associations](security-scenarios.md) are suggestions from the skill authors. Consult the strategies for platform requirements. They are not executable rules. A blank association means no technique was selected. Agent-specific risks do not automatically imply an Enterprise technique. Never assign adversarial intent from an outcome code, permission change, destination or invalid claim alone.
-
-[Official STIX dataset](https://github.com/mitre-attack/attack-stix-data/blob/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/enterprise-attack/enterprise-attack-20.1.json) SHA-256 is 539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5. Recheck revoked and deprecated IDs on upgrades.
-
-| Technique | Related detection strategies |
-|---|---|
-| [T1078 Valid Accounts](https://attack.mitre.org/techniques/T1078) | DET0560 |
-| [T1098 Account Manipulation](https://attack.mitre.org/techniques/T1098) | DET0096 |
-| [T1098.001 Additional Cloud Credentials](https://attack.mitre.org/techniques/T1098/001) | DET0531 |
-| [T1110.001 Password Guessing](https://attack.mitre.org/techniques/T1110/001) | DET0551 |
-| [T1110.003 Password Spraying](https://attack.mitre.org/techniques/T1110/003) | DET0487 |
-| [T1110.004 Credential Stuffing](https://attack.mitre.org/techniques/T1110/004) | DET0460 |
-| [T1136 Create Account](https://attack.mitre.org/techniques/T1136) | DET0583 |
-| [T1190 Exploit Public-Facing Application](https://attack.mitre.org/techniques/T1190) | DET0080 |
-| [T1195.002 Compromise Software Supply Chain](https://attack.mitre.org/techniques/T1195/002) | DET0309 |
-| [T1213 Data from Information Repositories](https://attack.mitre.org/techniques/T1213) | DET0413 |
-| [T1484.002 Trust Modification](https://attack.mitre.org/techniques/T1484/002) | DET0458 |
-| [T1485 Data Destruction](https://attack.mitre.org/techniques/T1485) | DET0146 |
-| [T1490 Inhibit System Recovery](https://attack.mitre.org/techniques/T1490) | DET0329 |
-| [T1550.001 Application Access Token](https://attack.mitre.org/techniques/T1550/001) | DET0185 |
-| [T1550.004 Web Session Cookie](https://attack.mitre.org/techniques/T1550/004) | DET0074 |
-| [T1556.006 Multi-Factor Authentication](https://attack.mitre.org/techniques/T1556/006) | DET0190 |
-| [T1567.002 Exfiltration to Cloud Storage](https://attack.mitre.org/techniques/T1567/002) | DET0570 |
-| [T1567.004 Exfiltration Over Webhook](https://attack.mitre.org/techniques/T1567/004) | DET0153 |
-| [T1621 Multi-Factor Authentication Request Generation](https://attack.mitre.org/techniques/T1621) | DET0160 |
-| [T1685 Disable or Modify Tools](https://attack.mitre.org/techniques/T1685) | DET0497 |
-| [T1685.002 Disable or Modify Cloud Log](https://attack.mitre.org/techniques/T1685/002) | DET0289 |
+Use the [technique index and scenario associations](../mitre/attack.md) to form hypotheses. Check each detection strategy’s platform requirements. A listed strategy does not establish that a rule ran or an alert fired. An outcome code, permission change, destination or invalid claim alone does not establish adversarial intent.
