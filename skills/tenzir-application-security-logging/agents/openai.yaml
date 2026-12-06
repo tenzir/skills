@@ -1,0 +1,4 @@
+interface:
+  display_name: "Application Security Logging"
+  short_description: "Plan, build and review security logging in any app"
+  default_prompt: "Use $tenzir-application-security-logging to guide security logging as I build this app. Include safe structured events and tests alongside each feature."

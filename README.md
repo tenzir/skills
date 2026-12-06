@@ -11,6 +11,12 @@ Skills for coding agents in the Tenzir ecosystem, built on the
   functions, deployment — plus entry points to integrations, the changelog,
   blog, and product pages
 
+### Application development
+
+- [`tenzir-application-security-logging`](skills/tenzir-application-security-logging/SKILL.md)
+  helps you choose security events and fields, implement structured logging,
+  and review what an app records. OCSF mapping is optional.
+
 ### 🧬 Schemas
 
 - `tenzir-asim`: Microsoft Sentinel ASIM reference — schemas, fields,
