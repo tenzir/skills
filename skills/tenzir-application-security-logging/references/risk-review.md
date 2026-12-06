@@ -29,7 +29,9 @@ Use the [security scenarios](security-scenarios.md) and [event fields](event-fie
 
 ## MITRE ATT&CK® interpretation
 
-The technique names, IDs and detection strategy links below come from Enterprise ATT&CK 20.1. They are covered by [MITRE’s copyright notice and license](../licenses/mitre-attack.txt). Include that file when redistributing these excerpts. ATT&CK is a registered trademark of The MITRE Corporation.
+The technique names, IDs and detection strategy links below come from Enterprise ATT&CK 20.1. They are covered by [MITRE’s copyright notice and license](../licenses/mitre-attack.txt). Include that file when redistributing these excerpts.
+
+> Copyright 2015-2026, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation.
 
 The table follows MITRE’s `detects` relationships. The [scenario associations](security-scenarios.md) are suggestions from the skill authors. Consult the strategies for platform requirements. They are not executable rules. A blank association means no technique was selected. Agent-specific risks do not automatically imply an Enterprise technique. Never assign adversarial intent from an outcome code, permission change, destination or invalid claim alone.
 
