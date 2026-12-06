@@ -1,6 +1,6 @@
 # Review the logging the app already has
 
-Start with the same feature guide and practices used to build it. Trace relevant alternate routes, early returns, workers and provider callbacks. Scope feature reviews to the affected workflows. For a whole-app review extend coverage using the [security scenarios](security-scenarios.md) and [OWASP and ATT&CK guidance](risk-review.md). Check app-specific risks beyond those examples.
+Start with the same feature guide and practices used to build it. Trace relevant alternate routes, early returns, workers and provider callbacks. Scope feature reviews to the affected workflows. For a whole-app review extend coverage using the [security scenarios](security-scenarios.md) and [OWASP and MITRE ATT&CK® guidance](risk-review.md). Check app-specific risks beyond those examples.
 
 Use one shared field contract per producer. For each important stage and outcome record the entry point, expected event, independent effect check, destination, join key, field gaps and evidence. Check actor, target, tenant, source and trust again where the action changes hands. Mark unavailable context separately from a missing observation. A received value can still be wrong or unsafe.
 

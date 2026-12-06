@@ -2,7 +2,7 @@
 
 [Identity and access](#identity-and-access) · [Requests and data](#requests-and-data) · [Integrations and workers](#integrations-and-workers) · [Operations and controls](#operations-and-controls) · [Agent behavior](#agent-behavior)
 
-Pick the scenarios that match the app. Use the [risk guide](risk-review.md) for the OWASP identifiers and ATT&CK hypotheses. When mapping is requested, check the suggested class IDs in `tenzir-ocsf` for the target version. A scenario can involve several distinct events.
+Pick the scenarios that match the app. Use the [risk guide](risk-review.md) for the OWASP identifiers and MITRE ATT&CK® hypotheses. The technique IDs are subject to [MITRE’s terms](../licenses/mitre-attack.txt). The skill authors selected the associations. When mapping is requested, check the suggested class IDs in `tenzir-ocsf` for the target version. A scenario can involve several distinct events.
 
 ## Identity and access
 

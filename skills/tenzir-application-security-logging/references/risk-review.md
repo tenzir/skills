@@ -27,11 +27,13 @@ Use the [security scenarios](security-scenarios.md) and [event fields](event-fie
 - ASI01–ASI10 refer to the [Agentic Applications Top 10 2026](https://genai.owasp.org/risk-maps-supported/top-10-for-agentic-apps-2026/).
 - Use [ASVS chapter 16](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md), the [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) and [Logging Vocabulary](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html) for requirements and event design.
 
-## ATT&CK interpretation
+## MITRE ATT&CK® interpretation
 
-The table lists selected active Enterprise ATT&CK 20.1 techniques and detection strategies connected by MITRE detects relationships. Consult the strategies for platform requirements. They are not executable rules. A blank association means no technique was selected. Agent-specific risks do not automatically imply an Enterprise technique. Never assign adversarial intent from an outcome code, permission change, destination or invalid claim alone.
+The technique names, IDs and detection strategy links below come from Enterprise ATT&CK 20.1. They are covered by [MITRE’s copyright notice and license](../licenses/mitre-attack.txt). Include that file when redistributing these excerpts. ATT&CK is a registered trademark of The MITRE Corporation.
 
-[Official STIX dataset](https://github.com/mitre-attack/attack-stix-data/blob/master/enterprise-attack/enterprise-attack-20.1.json) SHA-256 is 539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5. Recheck revoked and deprecated IDs on upgrades.
+The table follows MITRE’s `detects` relationships. The [scenario associations](security-scenarios.md) are suggestions from the skill authors. Consult the strategies for platform requirements. They are not executable rules. A blank association means no technique was selected. Agent-specific risks do not automatically imply an Enterprise technique. Never assign adversarial intent from an outcome code, permission change, destination or invalid claim alone.
+
+[Official STIX dataset](https://github.com/mitre-attack/attack-stix-data/blob/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/enterprise-attack/enterprise-attack-20.1.json) SHA-256 is 539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5. Recheck revoked and deprecated IDs on upgrades.
 
 | Technique | Related detection strategies |
 |---|---|

@@ -50,7 +50,7 @@ Bound bytes and hops. Handle IPv6, IPv4-mapped addresses, duplicate or conflicti
 | Outcome and effect | State what succeeded or failed at this stage. A policy denial can be successful enforcement. Keep decision, attempted action, committed effect, receipt, rollback and uncertainty distinct. Preserve protocol status independently. |
 | Log verbosity | Keep source level and OTel SeverityText/SeverityNumber. Never cast their numbers to OCSF. Use independent delivery and retention rules for audit events. |
 | Event severity | OCSF severity_id is required. Use documented, versioned impact criteria and retain native severity. 0 unknown, 1 informational, 2 low, 3 medium, 4 high, 5 critical, 6 fatal, 99 other. Preserve source wording for Other. Missing assessment differs from known routine activity. |
-| Risk | Optional assessment for a stated subject, scope and time window. Preserve source, score, scale, direction, thresholds, model version, factors, timestamp and expiry. No universal 0–100 scale. Never manufacture a score from HTTP status, exception level or ATT&CK association. |
+| Risk | Optional assessment for a stated subject, scope and time window. Preserve source, score, scale, direction, thresholds, model version, factors, timestamp and expiry. No universal 0–100 scale. Never manufacture a score from HTTP status, exception level or MITRE ATT&CK® association. |
 | Confidence | Keep detector confidence distinct from source trust, completeness, likelihood and severity. Document scale and evidence. Avoid invented probabilities. |
 | Priority and alert | Operational routing, urgency and actual notification are separate. Record rule version, suppression, deduplication, delivery and acknowledgement independently. |
 
