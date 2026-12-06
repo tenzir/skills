@@ -4,14 +4,16 @@ description: >-
   Answer questions using the documentation of Tenzir 7.0.0. Use whenever the
   user asks about TQL syntax, pipeline operators, functions, data parsing or
   transformation, normalization, OCSF mapping, enrichment, lookup tables,
-  contexts, packages, nodes, platform setup, deployment, configuration,
-  integrations with tools like Splunk, Kafka, S3, Elasticsearch, or any other
-  Tenzir feature. Also use when the user asks how to collect, route, filter,
+  contexts, packages, platform setup, deployments, configuration, integrations
+  with tools like Splunk, Kafka, S3, Elasticsearch, or any other Tenzir
+  feature. Also use when the user asks how to collect, route, filter,
   aggregate, or export security data with Tenzir, or needs help writing or
   debugging TQL pipelines, even if they don't mention 'Tenzir' explicitly but
-  are clearly working in a Tenzir context. Also use for questions about Tenzir
-  the company or product, release notes and changelog, blog posts, and
-  solution use cases.
+  are clearly working in a Tenzir context. Also use before you write, edit,
+  run, or test TQL: .tql files, Tenzir packages (package.yaml, operators,
+  tests), and the tenzir and tenzir-test commands. Also use for questions
+  about Tenzir the company or product, release notes and changelog, blog
+  posts, and solution use cases.
 ---
 
 # Tenzir Documentation Map
@@ -20,14 +22,13 @@ description: >-
 
 This map covers the documentation of Tenzir 7.0.0, the newest version, which is in preview.
 If the user works with an older version, read that version's index at <https://tenzir.com/docs/v<version>/llms.txt> instead; <https://tenzir.com/docs/versions.json> lists the published versions.
-Every link below is relative to <https://tenzir.com/docs/> and leads to the Markdown version of a page, which you can read on its own.
+Every link below is relative to this map and leads to the Markdown version of a page, which you can read on its own. Online, the same pages are at <https://tenzir.com/docs/>.
 
 ## How to use this skill
 
 When this map comes with local copies of the pages, as the `tenzir` agent
-skill does, every link below also resolves to a Markdown file at the same
-relative path next to this map, such as `reference/functions/search.md`.
-Read and `grep` those files first, and search them for a name or a topic
+skill does, read and `grep` those files first, such as
+`reference/functions/search.md`, and search them for a name or a topic
 before you fetch anything from the web. When the Tenzir MCP server is
 connected, its `read_docs` tool searches the same pages with `query`, and
 the schema skills such as `tenzir-ocsf` with `skill`.
@@ -41,6 +42,8 @@ Navigate the documentation based on the type of question:
 | Integration setup (Splunk, Kafka, S3…) | <https://tenzir.com/product/integrations.md> — per-product setup and pipeline examples |
 | Concepts (deployments, workspaces, pipelines) | [Explanations](explanations.md) — architecture and design |
 | Learning from scratch | [Tutorials](tutorials.md) — guided lessons |
+| Mapping events to OCSF | [Map to OCSF](guides/normalize/map-to-ocsf.md) — return minimal OCSF: set `class_uid`, `metadata.version`, and the integer enums such as `activity_id`, and leave their string siblings to [ocsf_derive](reference/functions/ocsf_derive.md), which adds them where a consumer needs them. Validate the mapping with [ocsf_cast](reference/functions/ocsf_cast.md) in the package tests |
+| Running pipelines and other `tenzir` commands | [CLI](reference/cli.md) — look a command up here before you run it |
 | TQL language rules | [Language](explanations/language.md), [Expressions](reference/expressions.md), [Statements](reference/statements.md) |
 
 Always read the relevant page before answering. Prefer TQL examples from the
