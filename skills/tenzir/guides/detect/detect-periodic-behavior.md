@@ -179,7 +179,8 @@ let $min_samples = 8
 let $min_strength = 0.5
 
 
-subscribe "ocsf"
+from_kafka "ocsf-network", options={"group.id": "dominant-period-detector"}
+this = message.parse_json(infer_types=true)
 where class_uid == 4001 and activity_id == 6
 window size=30min, every=5min, on=time,
        tolerance=1min, idle_timeout=5min {

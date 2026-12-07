@@ -58,7 +58,7 @@ Our library catalog and the **Packages** page of the app show `name`, `descripti
 
 ### The id
 
-The id names the package in `dependencies`, in `package.lock`, and in code, where it prefixes the package’s operators and constants, as in `acme_firewall::ocsf::normalize`. Our reference on the [package layout](directory-layout.md#module-names) shows how names form.
+The id names the package in `dependencies`, in `package.lock`, and in code, where it prefixes the package’s operators and constants, as in `vendor::ocsf::normalize`. Our reference on the [package layout](directory-layout.md#module-names) shows how names form.
 
 An id is a TQL identifier: it matches `[A-Za-z_][A-Za-z0-9_]*`, so it has no dashes or dots. It must not be a keyword that TQL reads as something other than a name: `_`, `and`, `as`, `def`, `else`, `false`, `fn`, `for`, `function`, `if`, `in`, `is`, `let`, `match`, `mod`, `module`, `move`, `not`, `null`, `or`, `return`, `self`, `super`, `this`, `true`, `use`, or `while`.
 

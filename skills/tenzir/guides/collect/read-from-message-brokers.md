@@ -61,10 +61,10 @@ from_kafka "events", offset="beginning"
 
 ### Configure consumer groups
 
-Kafka uses consumer groups to distribute messages across multiple consumers. Specify a group ID for coordinated consumption:
+Kafka uses consumer groups to distribute messages across multiple consumers. Consumers that share a `group.id` split the topic’s partitions for load balancing; give independent pipelines distinct `group.id` values when each must receive every message (by default, `from_kafka` uses `"tenzir"`):
 
 ```tql
-from_kafka "events", group_id="tenzir-ingest"
+from_kafka "events", options={"group.id": "tenzir-ingest"}
 ```
 
 ### Connect to Amazon MSK

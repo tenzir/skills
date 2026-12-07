@@ -17,7 +17,7 @@ Want the full walkthrough?
 
 ## Use the OCSF skill
 
-Install the `tenzir-ocsf` skill when you want an agent to help with OCSF schema decisions. See [Set up your agent](../set-up-your-agent.md#use-the-ocsf-skill) for installation and usage examples.
+Install the `tenzir-ocsf` skill when you want an agent to help with OCSF schema decisions. See [Set up your agent](../set-up-your-agent.md#use-the-schema-skills) for installation and usage examples.
 
 Ask the agent to choose the OCSF version, event class, and profiles before it maps attributes. OCSF mappings should produce the required classification and occurrence attributes first, then add primary, context, and profile-specific attributes.
 
@@ -95,10 +95,14 @@ Assign the result to a new field to preserve an unresolved event for inspection 
 ```tql
 validated = ocsf_cast(ocsf)
 if validated == null {
-  publish "ocsf-quarantine"
+  to_s3 "s3://security-lake/ocsf-quarantine/{uuid}.ndjson" {
+    write_ndjson
+  }
 } else {
   ocsf = move validated
-  publish "ocsf"
+  to_s3 "s3://security-lake/ocsf/{uuid}.parquet" {
+    write_parquet
+  }
 }
 ```
 
@@ -129,7 +133,7 @@ They also make a mapping readable in the other direction. Writing `where class_u
 
 * [Model detections in OCSF](../detect/model-detections-in-ocsf.md)
 * [Clean up values](../parse/clean-up-values.md)
-* [Set up your agent](../set-up-your-agent.md#use-the-ocsf-skill)
+* [Set up your agent](../set-up-your-agent.md#use-the-schema-skills)
 * [Map to ASIM](map-to-asim.md)
 * [Map to CIM](map-to-cim.md)
 * [Map to ECS](map-to-ecs.md)

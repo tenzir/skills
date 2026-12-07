@@ -259,14 +259,14 @@ context_enrich "threat_intel",
   mode="append",
   format="ocsf"
 where enrichments.length() > 0
-publish "investigation-findings"
+to_http "https://soar.example.com/api/cases" {
+  write_json
+}
 ```
 
 When continuing from the `fork_merge` pipeline instead, where the normalized record sits under `event`, pass `key=event.src_endpoint.ip` and `key=event.dst_endpoint.ip`.
 
-In this continuation, [`context_enrich`](../../reference/operators/context_enrich.md) attaches asset ownership and threat intelligence from declared lookup-table contexts, filters down to hits with threat-intel matches, and publishes the enriched findings with
-
-[`publish`](../../reference/operators/publish.md) for downstream alerting or ticketing pipelines.
+In this continuation, [`context_enrich`](../../reference/operators/context_enrich.md) attaches asset ownership and threat intelligence from declared lookup-table contexts, filters down to hits with threat-intel matches, and delivers the enriched findings to a case management endpoint with [`to_http`](../../reference/operators/to_http.md).
 
 When historical evidence lives in object storage rather than a database or SIEM, follow our guide on [querying open archives in place](query-open-archives-in-place.md) to scan Parquet archives directly without rehydration.
 

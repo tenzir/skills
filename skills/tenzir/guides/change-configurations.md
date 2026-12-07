@@ -27,7 +27,7 @@ Every change to a configuration ends as a commit on a branch of its repository. 
   Ask your agent for the change:
 
   ```prompt
-  Write a pipeline that keeps only Suricata alerts with severity 1 and publishes them to the topic "alerts". Add it to my configuration on main, but don't commit it yet.
+  Write a pipeline that keeps only Suricata alerts with severity 1 and forwards them to Splunk. Add it to my configuration on main, but don't commit it yet.
   ```
 
   The agent writes the change into your draft of the branch, so that you can review it in the next step.
@@ -91,7 +91,7 @@ Look at the change before it becomes a commit, and once more before it reaches a
   Ask your agent:
 
   ```prompt
-  Show me what my draft on main changes, then commit it with the message "Publish severe Suricata alerts".
+  Show me what my draft on main changes, then commit it with the message "Forward severe Suricata alerts".
   ```
 
   For a commit that exists already, ask for its diff, such as “What changed in the last commit on main?”.
@@ -109,7 +109,7 @@ Look at the change before it becomes a commit, and once more before it reaches a
 
   ```sh
   git diff
-  tenzir config apply -m 'Publish severe Suricata alerts'
+  tenzir config apply -m 'Forward severe Suricata alerts'
   ```
 
   The `config apply` command commits every change in the clone and pushes it to the branch the workspace serves, or the one that `--branch` names. To review a commit that someone else pushed, read its changed files and the diff of one of them:
@@ -376,7 +376,7 @@ A deployed revision from history is a stopgap: the branch still holds the change
   Ask your agent:
 
   ```prompt
-  Revert the commit "Publish severe Suricata alerts" on main, show me the draft, and commit it once I agree.
+  Revert the commit "Forward severe Suricata alerts" on main, show me the draft, and commit it once I agree.
   ```
 
 * App

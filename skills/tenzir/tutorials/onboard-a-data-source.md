@@ -611,7 +611,7 @@ this = ocsf_derive(this)
 
 The second example, `vpc-flow-line-to-ocsf-staged.tql`, is the staged version from [creating the mapper](onboard-a-data-source.md#create-the-mapper). Both produce the same event.
 
-The pipeline that reads a bucket and picks a topic belongs to the deployment:
+The pipeline that reads a bucket and writes to a destination belongs to the deployment:
 
 ```tql
 from_file "s3://example-flow-logs/AWSLogs/**/*.log.gz", watch=true {
@@ -619,7 +619,9 @@ from_file "s3://example-flow-logs/AWSLogs/**/*.log.gz", watch=true {
   read_lines
 }
 amazon::vpc_flow::ocsf::normalize line
-publish "ocsf"
+to_s3 "s3://security-lake/ocsf/network/{uuid}.parquet" {
+  write_parquet
+}
 ```
 
 Expose what varies as operator arguments. They are typed, checked when a pipeline compiles, and free to differ per call.

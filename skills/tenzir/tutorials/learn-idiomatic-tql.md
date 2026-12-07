@@ -1383,7 +1383,7 @@ assert severity in ["low", "medium", "high", "critical"]
 
 
 // Verify schema expectations
-subscribe "ocsf"
+from_file "ocsf.ndjson" { read_ndjson infer_types=true }
 assert @name == "ocsf.network_activity"  // Wrong event type = warning
 ```
 
@@ -1463,7 +1463,7 @@ let $required_fields = ["event_id", "timestamp", "source"]
 
 // Strict mode for critical path
 strict {
-  subscribe "prod"
+  from_file "prod.ndjson" { read_ndjson infer_types=true }
 
 
   // Assertions for data integrity

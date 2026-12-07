@@ -29,6 +29,8 @@ An **organization** is the top level. It owns the workspaces and deployments, th
 
 Each member has one or more roles. The built-in **Owner** role may do everything, the built-in **Member** role may work with the workspaces, and custom roles grant exactly the actions you choose. An API key acts for the member who created it and can narrow, but never widen, what that member may do. Our [IAM reference](../reference/iam.md) lists every role and action.
 
+An AI agent can try the platform before anyone signs up. An agent that signs up by itself gets a **sandbox**, a temporary organization of its own with one workspace and room for one hosted deployment of the smallest type. A person who claims the agent becomes the sandbox’s owner and keeps what the agent built, as our guide on [setting up your agent](../guides/set-up-your-agent.md#let-your-agent-sign-up-by-itself) shows.
+
 ## Workspaces
 
 A **workspace** groups deployments that share a purpose, such as production and staging for one team. It holds a configuration repository, the deployments that run it, and secrets. Secrets can also belong to the whole organization or to a single deployment, as our explanation of [secret owners](secrets.md#owners-and-readers) describes.
@@ -71,4 +73,5 @@ As our explanation of [ingest endpoint metering](metering.md#ingest-endpoints) d
 * [Quickstart](../guides/quickstart.md)
 * [Control access](../guides/control-access.md)
 * [Receive events with ingest endpoints](../guides/collect/receive-events-with-ingest-endpoints.md)
+* [Set up your agent](../guides/set-up-your-agent.md)
 * [IAM](../reference/iam.md)

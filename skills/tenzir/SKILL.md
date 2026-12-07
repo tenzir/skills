@@ -104,7 +104,7 @@ Connect your AI agent via MCP, sign in with the tenzir command, or create an API
 
 #### [Set up your agent](guides/set-up-your-agent.md)
 
-Give an AI agent what it needs to operate your deployments, write and test pipelines on your machine, and map events to security schemas.
+Give an AI agent what it needs to try Tenzir before you sign up, operate your deployments, write and test pipelines on your machine, and map events to security schemas.
 
 ### Operate
 
@@ -536,7 +536,7 @@ Tenzir’s Azure operators authenticate with Microsoft Entra ID using the Azure 
 
 #### [IAM](reference/iam.md)
 
-The platform decides every request with role-based access control: a member’s roles grant actions on resources, an API key’s policy narrows its member’s actions, and an agent connected via MCP acts with its user’s actions.
+The platform decides every request with role-based access control: a member’s roles grant actions on resources, an API key’s policy narrows its member’s actions, and an agent acts with the actions of the person who signed it in or claimed it.
 
 ### Interfaces
 

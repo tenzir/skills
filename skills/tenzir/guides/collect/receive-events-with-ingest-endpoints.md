@@ -79,7 +79,9 @@ pipelines/app-events.tql
 ingest "app-events"
 where method == "post"
 this = body.parse_json()
-publish "app-events"
+to_s3 "s3://security-lake/app-events/{uuid}.parquet" {
+  write_parquet
+}
 ```
 
 [Deploy the configuration](../change-configurations.md). The pipeline starts with the events that arrive after you deploy it, so it does not receive what senders pushed before, such as your first event. When it restarts, it resumes where it left off. Other pipelines that read the endpoint receive every event too.

@@ -25,6 +25,15 @@ The Explorer in the [app](glossary.md#app), `tenzir run -r`, [MCP](glossary.md#m
 
 * Read more about [where pipelines run](pipeline.md#where-pipelines-run)
 
+## Agent sandbox
+
+A temporary [organization](glossary.md#organization) that an AI agent gets when it signs up for the [platform](glossary.md#platform) by itself, without a person.
+
+A sandbox holds one [workspace](glossary.md#workspace) and room for one hosted [deployment](glossary.md#deployment) of the smallest type, and lasts a day. A person who claims the agent becomes its owner and keeps what the agent built.
+
+* [Set up your agent](../guides/set-up-your-agent.md#let-your-agent-sign-up-by-itself)
+* [IAM](../reference/iam.md#agent-sandboxes)
+
 ## API
 
 The REST interface to the [platform](glossary.md#platform) for your own scripts, CI jobs, and services.
@@ -98,7 +107,7 @@ A new deployment tracks `main` with auto deploy on. With auto deploy off, the de
 
 ## Destination
 
-A [pipeline](glossary.md#pipeline) that ends in an [output](glossary.md#output) operator and starts with [`subscribe`](../reference/operators/subscribe.md).
+An external system that receives data from a [pipeline](glossary.md#pipeline) through a [sink](glossary.md#sink) operator, such as a SIEM, data lake, or message broker.
 
 * Learn more about [pipelines](pipeline.md)
 
@@ -180,7 +189,7 @@ The library is [freely available on GitHub](https://github.com/tenzir/library), 
 
 The [Model Context Protocol](https://modelcontextprotocol.io), through which an AI agent works with the [platform](glossary.md#platform).
 
-The platform’s MCP server offers the same operations as the [API](glossary.md#api). An agent signs in through your browser and acts on your behalf, with the permissions of your roles.
+The platform’s MCP server offers the same operations as the [API](glossary.md#api). You sign an agent in through your browser, and it acts on your behalf, with the permissions of your roles.
 
 * [Connect to Tenzir](../guides/connect-to-tenzir.md)
 * [MCP](../reference/mcp.md)
@@ -258,9 +267,7 @@ Parsers appear as the `read_*` operators, and as `parse_*` [functions](glossary.
 
 A sequence of [operators](glossary.md#operator) that data flows through, written in [TQL](glossary.md#tql).
 
-A pipeline can run once and return a result, or run continuously until you stop it. Pipelines connect to each other through topics with [`publish`](../reference/operators/publish.md) and
-
-[`subscribe`](../reference/operators/subscribe.md), which is how a deployment ends up as many small pipelines rather than one large one.
+A pipeline can run once and return a result, or run continuously until you stop it. Package reusable logic as user-defined operators and compose them inside pipelines, using [`fork`](../reference/operators/fork.md), [`fork_merge`](../reference/operators/fork_merge.md), and [`merge`](../reference/operators/merge.md) when a flow branches or combines sources.
 
 * Learn more about [pipelines](pipeline.md)
 * [Where pipelines run](pipeline.md#where-pipelines-run)
@@ -321,11 +328,9 @@ A sink is the dual to a [source](glossary.md#source). It consumes events or byte
 
 ## Source
 
-An [operator](glossary.md#operator) that reads from an external resource, or a [pipeline](glossary.md#pipeline) that starts with an [input](glossary.md#input) operator and ends in
+An [operator](glossary.md#operator) that reads from an external resource and emits events or bytes into a [pipeline](glossary.md#pipeline).
 
-[`publish`](../reference/operators/publish.md).
-
-The operator sense is the dual to a [sink](glossary.md#sink): it has no input and emits events or bytes into the pipeline. The pipeline sense is the counterpart to a [destination](glossary.md#destination).
+A source is the dual to a [sink](glossary.md#sink): it has no input and produces the stream that downstream operators process.
 
 * Learn more about [pipelines](pipeline.md)
 

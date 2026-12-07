@@ -132,15 +132,15 @@ A package with a lock runs in its own workspace, which loads no package director
 package.yaml
 
 ```yaml
-id: acme
-name: Acme
+id: soc
+name: SOC
 dependencies:
   stix: ^0.0.1
 ```
 
 A package that lists `dependencies` without a `package.lock` runs in no workspace, so its dependencies load from package directories. This suits a repository that holds several packages, where a package’s tests use the sibling packages in their current state. Name the siblings in `package-dirs`:
 
-acme/tests/test.yaml
+soc/tests/test.yaml
 
 ```yaml
 package-dirs:

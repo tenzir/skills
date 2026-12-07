@@ -7,9 +7,9 @@ section: "Docs"
 
 # MCP
 
-> The platform’s MCP server lets an AI agent do what you do in the app, with your permissions: run pipelines, read diagnostics, change the configuration, and manage deployments. It speaks the Model Context Protocol, so any agent that supports remote MCP servers can connect. This page lists the endpoint, how an agent signs in, and the tools it gets. Our guide on connecting to Tenzir sets up a client.
+> The platform’s MCP server lets an AI agent do what you do in the app, with your permissions: run pipelines, read diagnostics, change the configuration, and manage deployments. It speaks the Model Context Protocol, so any agent that supports remote MCP servers can connect. This page lists the endpoint, how an agent connects, and the tools it gets. Our guide on connecting to Tenzir sets up a client.
 
-The [platform](../explanations/platform.md)’s MCP server lets an AI agent do what you do in the app, with your permissions: run pipelines, read diagnostics, change the configuration, and manage deployments. It speaks the [Model Context Protocol](https://modelcontextprotocol.io), so any agent that supports remote MCP servers can connect. This page lists the endpoint, how an agent signs in, and the tools it gets. Our guide on [connecting to Tenzir](../guides/connect-to-tenzir.md) sets up a client.
+The [platform](../explanations/platform.md)’s MCP server lets an AI agent do what you do in the app, with your permissions: run pipelines, read diagnostics, change the configuration, and manage deployments. It speaks the [Model Context Protocol](https://modelcontextprotocol.io), so any agent that supports remote MCP servers can connect. This page lists the endpoint, how an agent connects, and the tools it gets. Our guide on [connecting to Tenzir](../guides/connect-to-tenzir.md) sets up a client.
 
 ## Endpoint
 
@@ -24,13 +24,15 @@ The server uses the streamable HTTP transport at `https://platform.tenzir.com/mc
 
 The server signs agents in with OAuth. The first time an agent connects, it opens your browser, you sign in to the platform as usual, and the agent receives a token that acts on your behalf.
 
+An agent can also sign up for the platform by itself through `https://platform.tenzir.com/auth.md`, without a person who signs in first, and request a token for the resource `https://platform.tenzir.com/mcp`. Our guide on [setting up your agent](../guides/set-up-your-agent.md#let-your-agent-sign-up-by-itself) shows how.
+
 The server accepts only these tokens. API keys work with the [API](api.md) and the [CLI](cli.md), not with MCP.
 
 ## Permissions
 
-An agent acts as you, with exactly the permissions of your roles in each organization. What you may not do, the agent may not do either, and a tool that needs a permission you lack fails with a message that names it. Each tool’s description names the action it requires, and our [IAM reference](iam.md#permissions-in-the-app) lists which permission of a role grants that action.
+An agent acts as you, with exactly the permissions of your roles in each organization. What you may not do, the agent may not do either, and a tool that needs a permission you lack fails with a message that names it. An agent that signed up by itself acts as you once you claimed it, and stays in its [sandbox](iam.md#agent-sandboxes) until then. Each tool’s description names the action it requires, and our [IAM reference](iam.md#permissions-in-the-app) lists which permission of a role grants that action.
 
-Every agent you connect appears in the app under **Settings** → **Sessions** → **Agent sessions**, with its client’s name, when it connected, and when it was last active. Disconnect one there to revoke its token, or select **Disconnect all**.
+Every agent you connect appears in the app under **Settings** → **Sessions** → **Agent sessions**, with its client’s name, when it connected, and when it was last active. A **Sign in** badge marks an agent that you signed in via MCP, and a **Claim** badge one that you claimed, which shows up once it made a request as you. An agent that reports neither a client name nor a user agent shows as **Unnamed agent**. Disconnect one there to refuse its next request, or select **Disconnect all**. Disconnecting a claimed agent is permanent: to come back, it has to sign up and be claimed again.
 
 ## Confirmations
 

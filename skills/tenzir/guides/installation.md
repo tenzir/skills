@@ -20,15 +20,15 @@ Tenzir runs on macOS 26 or newer on Apple Silicon, and on Linux for x86\_64 and 
 
 Each method suits a different situation:
 
-| Situation                                             | Method                                                                                                                                                                            |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| You work on a Mac                                     | [Install the Homebrew cask](installation.md#install-a-system-package)                                                                              |
-| You run Debian, Ubuntu, RHEL, or Fedora               | [Install a Debian or RPM package](installation.md#install-a-system-package)                                                                        |
-| You have no package manager or no root access         | [Unpack a static tarball](installation.md#unpack-a-static-tarball)                                                                                 |
-| You work in containers or on Windows                  | [Run the Docker image](installation.md#run-tenzir-in-docker)                                                                                       |
-| A server only runs a deployment in Docker             | [Use the install command from the app](add-a-deployment.md#run-a-deployment-on-a-server)                                                           |
-| You want a quick try, a CI job, or an agent’s sandbox | [Install with uv](installation.md#install-with-uv), or [run it with uvx](installation.md#run-it-without-installing) |
-| You want to change the engine itself                  | [Build from source](installation.md#build-from-source)                                                                                             |
+| Situation                                                          | Method                                                                                                                                                                            |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| You work on a Mac                                                  | [Install the Homebrew cask](installation.md#install-a-system-package)                                                                              |
+| You run Debian, Ubuntu, RHEL, or Fedora                            | [Install a Debian or RPM package](installation.md#install-a-system-package)                                                                        |
+| You have no package manager or no root access                      | [Unpack a static tarball](installation.md#unpack-a-static-tarball)                                                                                 |
+| You work in containers or on Windows                               | [Run the Docker image](installation.md#run-tenzir-in-docker)                                                                                       |
+| A server only runs a deployment in Docker                          | [Use the install command from the app](add-a-deployment.md#run-a-deployment-on-a-server)                                                           |
+| You want a quick try, a CI job, or an agent’s isolated environment | [Install with uv](installation.md#install-with-uv), or [run it with uvx](installation.md#run-it-without-installing) |
+| You want to change the engine itself                               | [Build from source](installation.md#build-from-source)                                                                                             |
 
 When in doubt, use the package manager of your system: Homebrew on macOS, and apt or dnf on Linux. It keeps Tenzir up to date with the rest of your software.
 
@@ -138,7 +138,7 @@ To keep a deployment running in a container on a server, use the install command
 
 ## Install with uv
 
-For ad-hoc use, such as a quick try, a CI job, or an AI agent’s sandbox, the [uv](https://docs.astral.sh/uv/) package manager installs the `tenzir` command from PyPI into an environment of its own and puts it on your `PATH`, without root access. Our package on PyPI bundles the engine, and uv fetches a Python interpreter when your machine lacks one, so you need nothing else.
+For ad-hoc use, such as a quick try, a CI job, or an AI agent’s isolated environment, the [uv](https://docs.astral.sh/uv/) package manager installs the `tenzir` command from PyPI into an environment of its own and puts it on your `PATH`, without root access. Our package on PyPI bundles the engine, and uv fetches a Python interpreter when your machine lacks one, so you need nothing else.
 
 If you don’t have uv yet, install it first:
 

@@ -242,7 +242,7 @@ A package’s tests call its operators the way your users do, so they catch a br
 
 Place the tests in the `tests` folder of your package:
 
-* vendor/
+* soc/
 
   * package.yaml
 
@@ -288,7 +288,7 @@ tests/parse.tql
 from_file env("TENZIR_INPUT") {
   read_lines
 }
-vendor::parse line, event
+soc::parse line, event
 this = move event
 ```
 
@@ -310,7 +310,7 @@ tests/ocsf/01-auth.tql
 from_file f"{env("TENZIR_INPUTS")}/auth.ndjson" {
   read_ndjson
 }
-vendor::ocsf::normalize
+soc::ocsf::normalize
 this = ocsf_cast(this)
 drop_null_fields
 ```
@@ -325,7 +325,7 @@ tests/tag-defaults.tql
 
 ```tql
 from {hash: "abc123"}
-vendor::tag indicator
+soc::tag indicator
 ```
 
 With a custom prefix:
@@ -334,7 +334,7 @@ tests/tag-with-prefix.tql
 
 ```tql
 from {hash: "abc123"}
-vendor::tag indicator, prefix="IOC: "
+soc::tag indicator, prefix="IOC: "
 ```
 
 ### Test error conditions
@@ -350,7 +350,7 @@ error: true
 
 
 from {invalid: null}
-vendor::strict_parse
+soc::strict_parse
 ```
 
 ### Test a package that uses other packages
@@ -589,7 +589,7 @@ tests/network/tcp/analysis.tql
 from_file f"{env("TENZIR_INPUTS")}/packets.pcap" {
   read_pcap
 }
-vendor::analyze
+soc::analyze
 ```
 
 Place `inputs/` directories as close to the tests that use them as possible. This keeps related data together and makes clear which tests depend on which files. Our reference lists the full [resolution order](../reference/test-framework.md#local-inputs-directories).

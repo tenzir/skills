@@ -24,6 +24,8 @@ The fastest way to understand Tenzir is to watch it work on real data. In a few 
 
      Start Claude Code and run `/mcp`, which opens your browser to sign in.
 
+     No account yet? Your agent can sign up by itself and try Tenzir in a sandbox first, as our guide on [setting up your agent](set-up-your-agent.md#let-your-agent-sign-up-by-itself) shows.
+
    * App
 
      Sign in. The app needs no further setup.
@@ -98,19 +100,20 @@ The fastest way to understand Tenzir is to watch it work on real data. In a few 
      tenzir run -r 'demo::zeek | head 10'
      ```
 
-5. Keep a pipeline running that publishes the Suricata events to a topic:
+5. Keep a pipeline running that filters the Suricata stream down to alerts. The `discard` sink drops events after filtering so the pipeline runs without external credentials; in production, replace it with a destination such as `to_splunk`, `to_s3`, or `to_clickhouse`:
 
    pipelines/suricata.tql
 
    ```tql
    demo::suricata
-   publish "suricata"
+   where @name == "suricata.alert"
+   discard
    ```
 
    * MCP
 
      ```prompt
-     Add a pipeline pipelines/suricata.tql to my configuration that publishes demo::suricata to the topic "suricata", commit it, and deploy it to quickstart.
+     Add a pipeline pipelines/suricata.tql to my configuration that reads demo::suricata, keeps events where @name == "suricata.alert", and ends with discard. Commit it and deploy it to quickstart.
      ```
 
    * App
@@ -122,40 +125,39 @@ The fastest way to understand Tenzir is to watch it work on real data. In a few 
      Save the pipeline as `pipelines/suricata.tql` in your clone, then commit and push it:
 
      ```sh
-     tenzir config apply -m 'Publish the Suricata demo feed'
+     tenzir config apply -m 'Add the Suricata alert pipeline'
      ```
 
-6. Watch the alerts flow through it.
+6. Check that the pipeline is running and watch alerts flow through it.
 
    * MCP
 
      ```prompt
-     Show me five alerts from the topic "suricata" on quickstart.
+     Check that pipelines/suricata.tql is running on quickstart and show its metrics.
      ```
 
    * App
 
-     Run this in the **Explorer**:
-
-     ```tql
-     subscribe "suricata"
-     where @name == "suricata.alert"
-     head 5
-     ```
+     Open **Pipelines** and select `pipelines/suricata.tql` to watch its live **Metrics**. To sample live alerts without stopping the pipeline, open the **Inspect** tab, select **Inspect**, and click between `where` and `discard`.
 
    * CLI
 
+     Check the pipeline’s state and metrics, then inspect live alerts flowing into `discard` using the channel from `inspect channels`:
+
      ```sh
-     tenzir run -r 'subscribe "suricata" | where @name == "suricata.alert" | head 5'
+     tenzir pipeline list
+     tenzir pipeline metrics pipelines/suricata.tql
+     tenzir pipeline inspect channels pipelines/suricata.tql
+     tenzir pipeline inspect events pipelines/suricata.tql <channel> --limit 5
      ```
 
-You’re in business: a deployment runs a pipeline continuously, and you can look at any data it sees.
+You’re in business: a deployment runs a pipeline continuously, and you can inspect its metrics and live events without stopping it.
 
 What just happened
 
 * The [deployment](../explanations/deployment.md) connected to the platform and follows the `main` branch of your configuration. Every commit there reaches it automatically, which is how the package and the pipeline arrived without a separate deploy step.
 * Looking at `demo::zeek` ran an **ad-hoc pipeline**: it ran once, showed you its events, and is gone.
-* The pipeline in `pipelines/suricata.tql` is a **deployed pipeline**: it keeps running, also after a restart, and feeds the topic `suricata` that other pipelines subscribe to.
+* The pipeline in `pipelines/suricata.tql` is a **deployed pipeline**: it keeps running, also after a restart, and exposes live metrics and inspectable event channels. Replace `discard` with a real destination when you are ready to send events onward.
 
 Our explanation of [where pipelines run](../explanations/pipeline.md#where-pipelines-run) compares both kinds.
 

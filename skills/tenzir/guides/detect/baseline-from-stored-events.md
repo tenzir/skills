@@ -1,6 +1,6 @@
 ---
 title: "Baseline behavior from stored events"
-description: "Learn per-entity baselines from stored events on a schedule, publish them as lookup tables, and judge live streams with robust scores"
+description: "Learn per-entity baselines from stored events on a schedule, store them in lookup tables, and judge live streams with robust scores"
 canonical: https://tenzir.com/docs/guides/detect/baseline-from-stored-events
 source: https://tenzir.com/docs/guides/detect/baseline-from-stored-events.md
 section: "Docs"
@@ -8,11 +8,11 @@ section: "Docs"
 
 # Baseline behavior from stored events
 
-> Learn per-entity baselines from stored events on a schedule, publish them as lookup tables, and judge live streams with robust scores
+> Learn per-entity baselines from stored events on a schedule, store them in lookup tables, and judge live streams with robust scores
 
-This guide shows you how to learn what is normal for each entity from events that your data lake already stores, publish that knowledge as a lookup table, and judge a live stream against it. Use this pattern when the learning horizon spans days or weeks and should not live inside a streaming window.
+This guide shows you how to learn what is normal for each entity from events that your data lake already stores, store that knowledge in a lookup table, and judge a live stream against it. Use this pattern when the learning horizon spans days or weeks and should not live inside a streaming window.
 
-The solution uses one opinionated execution boundary: ClickHouse reduces raw events to the same 15-minute buckets that the detector observes, while TQL computes median and MAD, owns the daily schedule, and publishes the result. This keeps the statistical policy in the pipeline without moving raw events out of the lake.
+The solution uses one opinionated execution boundary: ClickHouse reduces raw events to the same 15-minute buckets that the detector observes, while TQL computes median and MAD, owns the daily schedule, and writes the result to a lookup table. This keeps the statistical policy in the pipeline without moving raw events out of the lake.
 
 ## Declare the baseline context
 
@@ -64,7 +64,8 @@ Because the learner queries retained events, its first run can use the full lear
 Aggregate outbound traffic over the same 15-minute window, enrich each result with its stored baseline, and calculate a modified z-score. Branch immediately after enrichment so missing and stale baselines do not disappear silently:
 
 ```tql
-subscribe "ocsf"
+from_kafka "ocsf-network", options={"group.id": "egress-baseline-detector"}
+this = message.parse_json(infer_types=true)
 where class_uid == 4001 and activity_id == 6
 where src_endpoint.network_scope_id == 1 and
       dst_endpoint.network_scope_id == 2

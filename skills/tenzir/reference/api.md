@@ -27,10 +27,10 @@ Requests and responses carry JSON. A path names an organization, a workspace, or
 
 A request authenticates with one of two credentials:
 
-| Credential   | Header                          | Use                                                 |
-| ------------ | ------------------------------- | --------------------------------------------------- |
-| API key      | `x-tenzir-api-key: <key>`       | Scripts, CI jobs, and services that run unattended. |
-| Bearer token | `Authorization: Bearer <token>` | Tools that sign you in with your identity provider. |
+| Credential   | Header                          | Use                                                                                          |
+| ------------ | ------------------------------- | -------------------------------------------------------------------------------------------- |
+| API key      | `x-tenzir-api-key: <key>`       | Scripts, CI jobs, and services that run unattended.                                          |
+| Bearer token | `Authorization: Bearer <token>` | Tools that sign you in with your identity provider, and agents that signed up by themselves. |
 
 ```sh
 curl -H "x-tenzir-api-key: $TENZIR_API_KEY" \
@@ -38,6 +38,8 @@ curl -H "x-tenzir-api-key: $TENZIR_API_KEY" \
 ```
 
 You create an API key in the app under **Settings** → **API keys**, or with `tenzir platform api-key create`. The platform shows its secret once, and nothing reads it back. A lost key must be revoked and replaced.
+
+An AI agent can get a bearer token without a person who signs in first: it signs up through `https://platform.tenzir.com/auth.md` and requests a token for the resource `https://platform.tenzir.com/api`. The token lasts about five minutes, and the `tenzir` command takes it in `TENZIR_TOKEN`. Our guide on [setting up your agent](../guides/set-up-your-agent.md#let-your-agent-sign-up-by-itself) shows how.
 
 ## Permissions
 

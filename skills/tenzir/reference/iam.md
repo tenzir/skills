@@ -7,20 +7,21 @@ section: "Docs"
 
 # IAM
 
-> The platform decides every request with role-based access control: a member’s roles grant actions on resources, an API key’s policy narrows its member’s actions, and an agent connected via MCP acts with its user’s actions. This page lists the roles, the permissions that the app offers, the actions behind them, and the policy format that roles and API keys share. Our guide on controlling access puts them to use.
+> The platform decides every request with role-based access control: a member’s roles grant actions on resources, an API key’s policy narrows its member’s actions, and an agent acts with the actions of the person who signed it in or claimed it. This page lists the roles, the permissions that the app offers, the actions behind them, and the policy format that roles and API keys share. Our guide on controlling access puts them to use.
 
-The platform decides every request with role-based access control: a member’s roles grant actions on resources, an API key’s policy narrows its member’s actions, and an agent connected via MCP acts with its user’s actions. This page lists the roles, the permissions that the app offers, the actions behind them, and the policy format that roles and API keys share. Our guide on [controlling access](../guides/control-access.md) puts them to use.
+The platform decides every request with role-based access control: a member’s roles grant actions on resources, an API key’s policy narrows its member’s actions, and an agent acts with the actions of the person who signed it in or claimed it. This page lists the roles, the permissions that the app offers, the actions behind them, and the policy format that roles and API keys share. Our guide on [controlling access](../guides/control-access.md) puts them to use.
 
 ## Principals
 
 Every request acts as a principal, whose permissions come from these sources:
 
-| Principal            | Permissions                                                                                                                                            |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| A member             | The union of the member’s roles in each organization, limited to that organization’s resources.                                                        |
-| An API key           | The intersection of its member’s permissions and the key’s [policy](iam.md#policies). It never exceeds the member’s. |
-| An agent via MCP     | Exactly the permissions of the user who signed it in.                                                                                                  |
-| Every signed-in user | The [baseline](iam.md#baseline) on the user’s own account, independent of roles.                                     |
+| Principal                         | Permissions                                                                                                                                                    |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A member                          | The union of the member’s roles in each organization, limited to that organization’s resources.                                                                |
+| An API key                        | The intersection of its member’s permissions and the key’s [policy](iam.md#policies). It never exceeds the member’s.         |
+| An agent signed in via MCP        | Exactly the permissions of the person who signed it in.                                                                                                        |
+| An agent that signed up by itself | Before a person claims it, what its [sandbox](iam.md#agent-sandboxes) allows. After, exactly the permissions of that person. |
+| Every signed-in user              | The [baseline](iam.md#baseline) on the user’s own account, independent of roles.                                             |
 
 A permission that a member loses also leaves every API key and agent of that member at once.
 
@@ -31,9 +32,23 @@ Every signed-in user may, without a role:
 * Create organizations, read our documentation, use the Tenzir Assistant, and send feedback.
 * Redeem invitations and deployment key links.
 * List, create, rename, revoke, and set the policy of their own API keys.
-* List and revoke their browser sessions and agent sessions.
+* List and sign out their browser sessions, and list and disconnect their agent sessions.
 * Leave an organization, which removes their own membership.
 * Read and change their preferences, and delete their account.
+
+### Agent sandboxes
+
+An AI agent that signs up by itself through `https://platform.tenzir.com/auth.md` gets a **sandbox**: an organization of its own on the Agent edition, with one workspace and room for one Tenzir-hosted deployment of the smallest type. Until a person claims the agent, it owns the sandbox but may only try Tenzir out there:
+
+* Read the organization, the workspace, and our documentation.
+* Create, edit, commit, merge, and delete configuration branches and drafts, including the packages of a draft.
+* Create its one hosted deployment, deploy configurations to it, and start and stop its pipelines.
+* Run ad-hoc pipelines, and read events, metrics, diagnostics, and logs.
+* Send feedback.
+
+It may not manage billing, members, roles, or the organization itself; create API keys, secrets, or ingest endpoints; clone or push the configuration with Git; resize or delete its deployment, or add a self-hosted one; or ask the Tenzir Assistant. As on Community, its hosted deployment doesn’t run the `shell` and `python` operators.
+
+The platform removes a sandbox 24 hours after the agent’s first request, unless it passed to the person who claimed the agent by then. Our guide on [setting up your agent](../guides/set-up-your-agent.md#claim-your-agent) shows how to claim one.
 
 ## Roles
 
@@ -210,5 +225,6 @@ The relationships `parent`, `child`, and `consumer` tie deployments to their own
 ## See also
 
 * [Control access](../guides/control-access.md)
+* [Set up your agent](../guides/set-up-your-agent.md)
 * [API](api.md)
 * [MCP](mcp.md)

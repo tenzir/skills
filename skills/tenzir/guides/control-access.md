@@ -190,9 +190,9 @@ Give each script its own key with the smallest policy that works. A request that
 
 Agents act as you
 
-An agent that you connect via MCP acts as you, with exactly your permissions. Every connected agent appears under **Settings** → **Sessions** → **Agent sessions**, with when it connected and when it was last active.
+An agent that you sign in via MCP or claim acts as you, with exactly your permissions. Every connected agent appears under **Settings** → **Sessions** → **Agent sessions**, with when it connected and when it was last active.
 
-Two safeguards apply to every agent. Before an agent deploys a configuration, the platform asks you to confirm, as a form in your client or in the conversation if your client can’t show forms. And secrets never pass through an agent: create them in the app or with `tenzir platform secret set`.
+Two safeguards apply to every agent that works through MCP. Before an agent deploys a configuration, the platform asks you to confirm, as a form in your client or in the conversation if your client can’t show forms. And secrets never pass through an agent: create them in the app or with `tenzir platform secret set`. An agent that you [claimed](set-up-your-agent.md#claim-your-agent) and that uses the API or the `tenzir` command instead acts like you in a terminal, without these safeguards.
 
 ## Protect production branches
 
@@ -259,16 +259,16 @@ The same recovery rule applies: the platform refuses to remove the last member w
 
 Revoke access as soon as you no longer trust it:
 
-| To revoke…           | Do this                                                                                                                                            |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A member             | [Remove the member](control-access.md#remove-a-member) from the organization.                                       |
-| A member’s role      | Remove the role on the member’s page under **Settings** → **IAM** → **People**, or run `tenzir platform organization role revoke <role> <member>`. |
-| An agent             | Select **Disconnect** under **Settings** → **Sessions** → **Agent sessions**.                                                                      |
-| Every agent of yours | Select **Disconnect all** in the same place.                                                                                                       |
-| An API key           | Select **Revoke** on the key’s page under **Settings** → **API keys**, or run `tenzir platform api-key revoke <key>`.                              |
-| A browser session    | Sign it out under **Settings** → **Sessions** → **User sessions**.                                                                                 |
+| To revoke…           | Do this                                                                                                                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A member             | [Remove the member](control-access.md#remove-a-member) from the organization.                                                                                          |
+| A member’s role      | Remove the role on the member’s page under **Settings** → **IAM** → **People**, or run `tenzir platform organization role revoke <role> <member>`.                                                    |
+| An agent             | Select **Disconnect** under **Settings** → **Sessions** → **Agent sessions**, whether you signed it in via MCP or [claimed it](set-up-your-agent.md#claim-your-agent). |
+| Every agent of yours | Select **Disconnect all** in the same place.                                                                                                                                                          |
+| An API key           | Select **Revoke** on the key’s page under **Settings** → **API keys**, or run `tenzir platform api-key revoke <key>`.                                                                                 |
+| A browser session    | Sign it out under **Settings** → **Sessions** → **User sessions**.                                                                                                                                    |
 
-A revoked agent or key fails on its next request.
+A disconnected agent or a revoked key fails on its next request.
 
 ## Next steps
 

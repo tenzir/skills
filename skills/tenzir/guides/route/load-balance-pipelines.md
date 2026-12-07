@@ -17,13 +17,14 @@ The `load_balance` operator spawns a nested pipeline for each element in a confi
 
 ```tql
 let $endpoints = ["host1:8080", "host2:8080", "host3:8080"]
-subscribe "events"
+from_kafka "events", options={"group.id": "tcp-forwarders"}
+this = message.parse_json()
 load_balance $endpoint=$endpoints {
   to_tcp $endpoint { write_json }
 }
 ```
 
-Each event goes to exactly one endpoint. The operator may reorder the event stream to optimize throughput.
+Each event goes to exactly one endpoint. Setting an explicit Kafka `group.id` also lets you run multiple pipeline replicas that share the same group so Kafka splits topic partitions across them. The operator may reorder the event stream to optimize throughput.
 
 ## Basic patterns
 
@@ -35,7 +36,9 @@ Distribute events across multiple TCP receivers:
 let $endpoints = ["192.168.0.30:8080", "192.168.0.31:8080"]
 
 
-subscribe "input"
+from_file "/var/log/events/*.ndjson", watch=10s {
+  read_ndjson
+}
 load_balance $endpoint=$endpoints {
   to_tcp $endpoint { write_json }
 }
@@ -52,7 +55,7 @@ let $brokers = [
 ]
 
 
-subscribe "events"
+accept_tcp "0.0.0.0:5140" { read_ndjson }
 load_balance $broker=$brokers {
   to_kafka $broker.topic, options={"bootstrap.servers": $broker.host}
 }
@@ -71,7 +74,8 @@ let $targets = [
 ]
 
 
-subscribe "input"
+from_kafka "events", options={"group.id": "splunk-forwarders"}
+this = message.parse_json()
 load_balance $target=$targets {
   let $endpoint = f"{$target.ip}:8088"
   to_splunk $endpoint, hec_token=$target.token
@@ -89,7 +93,8 @@ let $clusters = [
 ]
 
 
-subscribe "logs"
+from_kafka "logs", options={"group.id": "opensearch-forwarders"}
+this = message.parse_json()
 load_balance $cluster=$clusters {
   to_opensearch $cluster.url, action="index", index=$cluster.index
 }
@@ -105,11 +110,11 @@ Use `load_balance` when you need to:
 
 ### Comparison with other operators
 
-| Operator                                                                      | Behavior                        | Use case                       |
-| ----------------------------------------------------------------------------- | ------------------------------- | ------------------------------ |
-| [`load_balance`](../../reference/operators/load_balance.md) | Events go to exactly one target | Throughput scaling, HA         |
-| [`fork`](../../reference/operators/fork.md)                 | Events copied to all targets    | Parallel processing, archiving |
-| [`publish`](../../reference/operators/publish.md)           | Events go to all subscribers    | Fan-out to pipelines           |
+| Operator                                                                      | Behavior                               | Use case                             |
+| ----------------------------------------------------------------------------- | -------------------------------------- | ------------------------------------ |
+| [`load_balance`](../../reference/operators/load_balance.md) | Events go to exactly one target        | Throughput scaling, HA               |
+| [`fork`](../../reference/operators/fork.md)                 | Events copied to all sinks             | Archiving, multi-destination routing |
+| [`fork_merge`](../../reference/operators/fork_merge.md)     | Events copied to branches, merged back | Parallel analytics in one pipeline   |
 
 ## Requirements
 
@@ -119,5 +124,4 @@ The nested pipeline inside `load_balance` must end with a sink operator. The con
 
 * [Send to destinations](send-to-destinations.md)
 * [Split and merge streams](split-and-merge-streams.md)
-* [`load_balance`](../../reference/operators/load_balance.md)
-* [`fork`](../../reference/operators/fork.md)
+* [Fan out with subpipelines](fan-out-with-subpipelines.md)

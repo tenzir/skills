@@ -17,7 +17,7 @@ Tenzir has several operators that send events into subpipelines. Choose the oper
 
 | Operator                                                                      | Subpipelines                          | Event flow                                                            | Use case                                                      |
 | ----------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------- |
-| [`fork`](../../reference/operators/fork.md)                 | One fixed side branch                 | Every event goes to the main pipeline and the side branch             | Archive or publish a copy while continuing processing         |
+| [`fork`](../../reference/operators/fork.md)                 | One fixed side branch                 | Every event goes to the main pipeline and the side branch             | Archive or forward a copy while continuing processing         |
 | [`merge`](../../reference/operators/merge.md)               | One fixed side source                 | The side branch produces events that join the main stream             | Pull a second input into the pipeline                         |
 | [`load_balance`](../../reference/operators/load_balance.md) | One branch per configured target      | Each event goes to one target                                         | Distribute load across equivalent sinks                       |
 | [`each`](../../reference/operators/each.md)                 | One fresh subpipeline per input event | Per-event values are bound to `$` variables; input is not streamed in | Run a per-event job, such as a lookup or export               |
@@ -118,16 +118,7 @@ This creates one subpipeline per tenant and writes matching events to that subpi
 * Remember that `each` subpipelines must start with a source, while `group` subpipelines receive the grouped input stream.
 * Neither `each` nor `group` can use subpipelines that produce bytes as output.
 
-## See Also
+## See also
 
-* [`each`](../../reference/operators/each.md)
-* [`group`](../../reference/operators/group.md)
-* [`fork`](../../reference/operators/fork.md)
-* [`merge`](../../reference/operators/merge.md)
-* [`parallel`](../../reference/operators/parallel.md)
-* [`load_balance`](../../reference/operators/load_balance.md)
-* [`publish`](../../reference/operators/publish.md)
-* [`subscribe`](../../reference/operators/subscribe.md)
-* [`summarize`](../../reference/operators/summarize.md)
 * [Split and merge streams](split-and-merge-streams.md)
 * [Load-balance pipelines](load-balance-pipelines.md)

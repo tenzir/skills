@@ -338,7 +338,8 @@ each $event=this {
 This sends three independent `POST` requests, each carrying one event as JSON. Use `parallel` to control how many requests run concurrently:
 
 ```tql
-subscribe "alerts"
+from_kafka "alerts", options={"group.id": "alerts-webhook"}
+this = message.parse_json()
 each $event=this, parallel=4 {
   from $event
   to_http "https://example.com/webhook" {
@@ -352,9 +353,10 @@ Getting responses back
 When sending a single event and either using JSON or form encoding, [`from_http`](../../reference/operators/from_http.md) can be used. This makes code more concise, but also allows response processing.
 
 ```tql
-subscribe "alerts"
+from_kafka "alerts", options={"group.id": "alerts-webhook-responses"}
+this = message.parse_json()
 each $event=this {
-  from_http f"https://example.com/webhook", body=$event {
+  from_http "https://example.com/webhook", body=$event {
     read_json
   }
 }
@@ -367,8 +369,9 @@ Per-event delivery is ideal for webhooks that expect one payload per call or whe
 Wrap `to_http` in [`every`](../../reference/operators/every.md) to accumulate events over a time window and then flush them as one request:
 
 ```tql
-subscribe "stream-of-events"
-every 5m {
+from_kafka "events", options={"group.id": "events-batch-ingest"}
+this = message.parse_json()
+every 5min {
   to_http "https://example.com/ingest" {
     write_parquet
   }
