@@ -6,6 +6,12 @@ record, which fields it needs beyond the
 record. Every record also carries the common fields; the examples show them
 once in full under [Sign-in](#sign-in) and shorten them to `...` afterwards.
 
+Some events happen partly in another system: an identity provider, a
+gateway, a queue, the orchestrator. Those entries have a line starting
+**When ... handles it**. The app then records its own part and the reference
+that joins it to the other system's record, following
+[Facts supplied from outside the app](../SKILL.md#facts-supplied-from-outside-the-app).
+
 **Identity**: [Sign-in](#sign-in) · [Sign-out and session end](#sign-out-and-session-end) · [Rejected session](#rejected-session) · [MFA challenge](#mfa-challenge) · [Password and credential change](#password-and-credential-change)
 
 **Accounts and permissions**: [Account lifecycle](#account-lifecycle) · [Role or permission change](#role-or-permission-change) · [Impersonation and delegated access](#impersonation-and-delegated-access)
@@ -32,9 +38,15 @@ whether it succeeded or not.
 - **On failure**: `reason` (`invalid_credentials`, `account_disabled`,
   `account_locked`). `target_id` when the submitted name resolved to an
   existing account. No `actor_id`, no `session_id`.
-- **Keep out**: the password, the issued token, the submitted login name. The
-  public response stays the same for every failure reason; the record carries
-  the precise one.
+- **When an identity provider handles it**: the provider records the
+  credential check and its failures. Write `auth.login` when the app accepts
+  or refuses the assertion and creates its session, with `method: "sso"`,
+  `idp` (the configured provider name) and `idp_session_id` when the
+  assertion carries a session reference. A refused assertion has `reason`
+  such as `assertion_invalid` or `account_not_provisioned`.
+- **Keep out**: the password, the issued token, the submitted login name,
+  the assertion and ID token. The public response stays the same for every
+  failure reason; the record carries the precise one.
 - **Check**: a failed sign-in creates no session; the token never appears in
   the log.
 
@@ -69,6 +81,9 @@ expired or revoked token.
 - **When the app still knows the ended session**: its `session_id` and
   `target_id` (the account it belonged to). No `actor_id`; nobody was
   verified.
+- **When a gateway handles it**: requests the gateway turns away never reach
+  the app, and the gateway's log is their only record. Write this event for
+  every token the app itself checks and refuses.
 - **Keep out**: the presented token and any part of it.
 
 ```json
@@ -83,6 +98,9 @@ challenge is issued and one when it is answered, expires or is abandoned.
 - **Always**: `target_id` (the account), `factor` (`totp`, `webauthn`,
   `sms`), `outcome`, `challenge_id` (a non-secret reference linking both
   records).
+- **When an identity provider handles it**: the provider records the
+  challenge. Record on `auth.login` what the assertion states about it, as
+  `mfa: true` or the factor names.
 - **Keep out**: codes, secrets, recovery codes.
 - **Check**: `actor_id` and `session_id` appear only on the sign-in record
   written after verification succeeded.
@@ -99,6 +117,9 @@ Events `credential.change`, `credential.reset`, `apikey.create`,
   (`invalid_credentials`) from a new value that violates policy
   (`validation_failed` with `field: "new_password"`, `rule: "length"`).
 - **When it ends sessions**: `sessions_revoked`.
+- **When an identity provider handles it**: the provider records the change.
+  Write `session.revoke` with `reason: "password_changed"` when the app ends
+  its own sessions on the provider's notice.
 - **Keep out**: old and new values, key material. Refer to a key by a
   separate key ID.
 
@@ -225,8 +246,10 @@ transition is refused.
 
 - **Always**: `actor_id`, `tenant_id`, `target_type`, `target_id`,
   `old_state`, `new_state`, `effect`.
-- **On refusal**: `old_state` only when the caller may see the object;
-  `reason` such as `role_required`, `self_approval`, `invalid_state`.
+- **On refusal**: `reason` such as `role_required`, `self_approval`,
+  `invalid_state`. `old_state` when the caller may see the object, and on
+  every `invalid_state` refusal, where the answer itself tells the caller
+  the state is wrong.
 - **Check**: a successful rejection of a claim is `outcome: "success"` with
   `new_state: "rejected"`; a refused approval is `outcome: "denied"`.
 
@@ -276,8 +299,11 @@ external system answers or the call gives up.
   `reason: "dependency_timeout"`, `effect: "unknown"`. The charge may or may
   not have happened.
 - **When an approval preceded it**: `approved_by` with the approver's ID.
-- **On a repeat of a completed action**: `outcome: "rejected"`,
-  `reason: "invalid_state"` or `already_completed`, `effect: "none"`.
+- **What the provider holds**: its ledger is the second record of the same
+  effect. `receipt_id` is the join, so record it exactly as returned.
+- **On a repeat of a completed action, or an object in the wrong state**:
+  `outcome: "rejected"`, `reason: "invalid_state"` or `already_completed`,
+  `old_state` with the current state, `effect: "none"`.
 - **Keep out**: card data, provider credentials, raw provider responses.
 - **Check**: count the calls the provider actually received and compare.
 
@@ -315,6 +341,9 @@ stored and `job.attempt` each time a worker finishes or abandons a run.
 - **On failure**: `error_code`, `retryable` (true or false).
 - **On a run that finds the job already done**: `effect: "none"`,
   `reason: "already_completed"`, the earlier `receipt_id`.
+- **When a queue or scheduler handles it**: keep the app's own `job_id` and
+  `attempt_id`, and add the platform's references, such as
+  `queue_message_id` and the delivery count it reports as `attempt`.
 - **Keep out**: job payloads, caller-supplied idempotency keys, links and
   secrets handed to the worker.
 
@@ -386,7 +415,15 @@ the service is ready to serve, as the first record of the run. Write
 termination signal.
 
 - **Always**: all common fields of the first table, in particular `version`,
-  `environment` and `instance_id`.
+  `environment` and `instance_id`, written by the app on these two records
+  in every deployment.
+- **On start**: where the process runs, as far as the app can read it:
+  `host`, and `region`, `cluster`, `namespace`, `pod`, `node` where they
+  exist. The configuration revision or image digest when the deployment
+  passes one in.
+- **What the orchestrator holds**: kills, out-of-memory exits and restarts
+  leave no `service.stop`. A `service.start` with a new `instance_id` and no
+  earlier stop marks such an exit; the orchestrator's events say why.
 - **On stop**: `reason` (`end_of_input`, `signal`, `shutdown_requested`,
   `fatal_error`).
 - **Keep out**: environment variables, configuration values, secrets.
@@ -406,6 +443,10 @@ record when a setting that affects security or behavior changes at runtime.
 - **Always**: `actor_id` (person or deploy identity), `setting` (the key
   name), `old_revision` and `new_revision` or non-sensitive old and new
   values, `effect`.
+- **When a deploy pipeline or secret manager handles it**: the change
+  reaches the app as a restart or a reload. Record the revision the app now
+  runs with on `service.start`, or write `config.change` on reload with
+  `actor_id` left out and `source` naming the system that delivered it.
 - **Keep out**: secret values and key material. Refer to a key by ID and
   version.
 
@@ -419,6 +460,9 @@ when a protective control acts.
   (`blocked`, `locked`, `challenged`).
 - **Volume**: after the first record of a block, write one summary record
   per window with `suppressed_count`.
+- **When a gateway or WAF handles it**: its log is the record of what it
+  blocked. Write these events for the controls the app enforces itself, and
+  record `upstream_request_id` on the requests that pass, so both logs join.
 
 ## Audit log access and log failure
 
@@ -429,6 +473,9 @@ app cannot write a record.
 - **On access**: `actor_id`, `scope`, `record_count`.
 - **On write failure**: report through a second channel, such as the exit
   code or a health signal, because the log itself is unavailable.
+- **What the log store holds**: reads and exports made in the store, and
+  losses after the record left the process. The app covers its own audit
+  views and its own write errors.
 
 ## Any other event
 
@@ -436,6 +483,8 @@ For an action the catalog lacks, write one record with:
 
 - `event`: `<object>.<action>` in the product's own words.
 - Who: `actor_id`, `tenant_id`, `session_id`.
+- Joins: the reference another system uses for the same occurrence, when
+  one took part.
 - To what: `target_type`, `target_id`.
 - How it ended: `decision` when a permission check ran, `outcome`, `reason`
   when it is anything other than success, `effect` when it tries to change

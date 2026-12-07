@@ -15,7 +15,9 @@ facts.
 1. Pick the class from the event name with the first table.
 2. Pick `activity_id` from the action and compute `type_uid` as
    `class_uid * 100 + activity_id`.
-3. Map the common fields with the second table.
+3. Map the common fields with the second table. For a fact the logging
+   setup notes as supplied by the platform, take the value from the stored
+   field named there.
 4. Look up the class in `tenzir-ocsf` and fill its required attributes from
    the event-specific fields.
 5. Put native fields without an OCSF attribute into `unmapped`.
@@ -54,18 +56,24 @@ A refused or failed action maps to the same class as its success, with
 | `event_id` | `metadata.original_event_uid`; `metadata.uid` for the mapped event |
 | `event` | `metadata.event_code`; drives `class_uid` and `activity_id` |
 | `service`, `version` | `metadata.product.name`, `metadata.product.version` |
+| `host` | `device.hostname` |
+| `region` and other cloud facts | `cloud.region`, `cloud.provider`, `cloud.account.uid`, with the Cloud profile |
+| `pod`, container and image facts | `device.container` (`pod_uuid`, `name`, `image`, `orchestrator`), with the Container profile |
 | `level` | `severity_id` (`info` 1, `warning` 2 or 3, `error` 4, by documented rule) |
 | `request_id` | `metadata.correlation_uid`; `api.request.uid` in API Activity |
+| `trace_id`, `span_id` | `trace.uid`, `trace.span.uid`, with the Trace profile in API Activity |
 | `tenant_id` | `metadata.tenant_uid` |
 | `actor_id` | `actor.user.uid` |
 | `session_id` | `actor.session.uid`; `session.uid` in Authentication |
 | `peer_address` | `src_endpoint.ip` |
+| `client_address` | `src_endpoint.ip`; `peer_address` then goes to `src_endpoint.intermediate_ips` |
 | `target_type: "user"`, `target_id` | `user.uid` in the identity classes |
 | other `target_type`, `target_id` | `resources[].type`, `resources[].uid` in API Activity; `web_resources[]` in Web Resources Activity |
 | `outcome` | `status_id`: `success` 1, `denied`, `rejected` and `failed` 2, `unknown` 0 |
 | `reason`, `error_code` | `status_detail`, `status_code` |
 | `status` | `http_response.code` only when the app speaks HTTP |
-| `schema_version`, `environment`, `instance_id`, `effect`, `decision`, `changed_fields`, `job_id`, `attempt_id`, `receipt_id` | `unmapped`, unless the target class has a matching attribute |
+| `schema_version`, `environment`, `instance_id`, `cluster`, `namespace`, `node`, `upstream_request_id`, `effect`, `decision`, `changed_fields`, `job_id`, `attempt_id`, `receipt_id` | `unmapped`, unless the target class has a matching attribute |
+| Time the transport or collector stamped | `metadata.logged_time`, or an entry in `metadata.loggers[]` per hop; the app's `time` stays `time` |
 
 ## Requirements to check first
 
@@ -96,5 +104,10 @@ These decide whether a native record can be mapped at all. Confirm them in
   `none` or `unknown`.
 - Map a job attempt and the request that created the job as separate events
   and join them through `metadata.correlation_uid`.
+- Fill `metadata.product`, `device` and `cloud` for this application's
+  events from this application's record or from the stored fields its
+  platform attached. Records of a proxy, identity provider or orchestrator
+  about the same request are events of their own product; join them through
+  the shared IDs and keep them separate.
 - Validate the mapped events against the target schema, then compare a
   sample with the native records field by field.

@@ -33,7 +33,7 @@ stay exactly as the product specifies them.
 4. **To what?** The account, record or object the action was aimed at, and the
    tenant it ran in.
 5. **From where?** The network peer the app observed, and the service,
-   version and running instance that wrote the record.
+   release, environment, host and running instance that wrote the record.
 6. **Did it take effect?** What the app decided, what actually changed, and
    which request, session or job the record belongs to.
 
@@ -59,6 +59,11 @@ first group once, in the logger, so that no call site can forget it.
 | `version` | Release of that service, from build or deployment configuration. |
 | `environment` | Deployment environment, such as `production` or `staging`. |
 | `instance_id` | Random ID generated once at process start. It tells runs and replicas apart. |
+
+Write all nine in the app. They tie a record to a release, an environment
+and a run wherever it is stored. For a deployment that stamps some of them
+itself, see
+[Facts supplied from outside the app](#facts-supplied-from-outside-the-app).
 
 **On every record written while handling a request or job**
 
@@ -86,9 +91,67 @@ first group once, in the logger, so that no call site can forget it.
 | `job_id`, `attempt_id`, `origin_request_id` | For background work: the job, this execution attempt, and the request that created the job. |
 | `receipt_id` | Reference an external system returned when it confirmed an effect. |
 | `error_code` | Fixed code and error class for a failure, such as `db_write_failed`. |
+| `client_address` | The caller a trusted proxy resolved. `peer_address` then holds the proxy. |
+| `upstream_request_id`, `trace_id`, `span_id` | Join keys to other systems' records: the request ID a trusted proxy or gateway assigned, and the IDs of the app's active trace. |
+| `host`, `region`, `cluster`, `namespace`, `pod`, `node` | Where the process runs, read once at start from the operating system or the environment. On every record when nothing else stamps them. |
 
 Add event-specific fields from the catalog, such as `old_role` and `new_role`.
 Keep to flat `snake_case` names.
+
+## Facts supplied from outside the app
+
+The app is rarely the only thing that knows about a record. The transport
+stamps a time and a host, the orchestrator knows the workload, a proxy has
+seen the client, a tracing library holds the trace, an identity provider has
+checked the password. Settle for each fact who supplies it:
+
+1. **Find out what arrives.** Read what the repository and the task say about
+   the deployment: manifests, unit files, logger, collector and proxy
+   configuration. Where a log store exists, read one stored record of this
+   app and list the fields the app did not write.
+2. **Write every fact that is missing or unconfirmed.** A fact counts as
+   supplied only when a stored record shows it, on every record, under a
+   field an investigator can query. Everything else the app writes itself.
+   With no deployment to inspect, such as a new app, a local run or a test
+   harness, the app writes every field of this skill.
+3. **Note the split.** Beside the logger setup, list each fact the platform
+   supplies and the stored field that carries it. A fact noted there may
+   leave the app's record; the note is what the next reader, the tests and
+   the OCSF mapping go by.
+
+| Fact | Who else may hold it | What the app does |
+|---|---|---|
+| `service`, `environment`, `instance_id` | Syslog and journald name the program and process; a Kubernetes collector adds namespace, pod and labels; a cloud agent adds the resource; an OpenTelemetry resource carries all three | Write them, unless step 2 confirmed a stored field for the same fact. A pod name tells replicas apart and survives a container restart, so `instance_id` stays the field that tells runs apart. |
+| `version` | Rarely anyone. An image tag or revision name arrives only where a collector keeps it, and a tag such as `latest` names no release | Write it. The build knows the release. |
+| Host, node, pod, region | Syslog and journald add the host; collectors and cloud agents add node, pod, zone and account | Add `host`, and the others where they exist, when nothing stamps them. |
+| `time`, `level`, `event_id` | Every transport adds the time it received the line, often a priority, sometimes a record ID of its own | Always write all three. `time` is the moment of the action, and `event_id` is the one ID that survives re-delivery. Keep the transport's time as a second fact; the gap shows delay. |
+| `request_id` | A proxy, gateway or tracing library has its own ID for the same request | Always write your own `request_id`. Add `upstream_request_id`, `trace_id` and `span_id` so the records join. |
+| `peer_address` | The proxy's access log has the client address | Write what the app observed, and `client_address` when a trusted proxy resolved the caller. |
+| `actor_id`, `tenant_id`, `session_id` | A gateway or identity provider verified the token and logged the sign-in | Write them on every record from the verified token. The app's records are the only ones that tie the identity to the action. |
+
+The same split applies to whole events. An identity provider records the
+credential check, a gateway the rate limit, the orchestrator a crash, a
+payment provider the charge. The app records its own part and the reference
+that joins both sides; the [event catalog](references/event-catalog.md) says
+which for each event.
+
+**What common platforms attach.** Use this to know what to look for; the
+stored record decides.
+
+| Platform | Attaches to each record | Still missing |
+|---|---|---|
+| Syslog (RFC 5424) | Timestamp, hostname, app name, process ID, severity | Release, environment, a per-run instance. Receivers may truncate messages over 2048 bytes. |
+| journald | `_HOSTNAME`, `_MACHINE_ID`, `_BOOT_ID`, `_SYSTEMD_UNIT`, `_SYSTEMD_INVOCATION_ID` (one per run of the unit), `_PID`, receive time | Release, environment. Lines over 48 KB are split and a burst above the rate limit is dropped, by default. |
+| Container runtime alone | Timestamp and stream (`stdout` or `stderr`) | Everything else. The container is known only from the file path or a configured log tag. |
+| Kubernetes with a collector | Namespace, pod name and UID, container name, node, pod labels, image. The OpenTelemetry Collector adds `k8s.deployment.name` by default | Release, unless the image tag or an `app.kubernetes.io/version` label is kept. Environment, unless a namespace or label names it. Without a collector nothing leaves the node. |
+| OpenTelemetry SDK | Resource attributes `service.name`, `service.version`, `service.instance.id`, `deployment.environment.name`; trace and span ID | Whatever the resource was not configured with. Only `service.name` has a default. |
+| Cloud logging | AWS CloudWatch: log group and stream. Google Cloud: resource labels such as `service_name`, `revision_name` and `location`, or cluster, namespace, pod and container. Azure Container Apps: app, revision, replica, environment and location | Release and environment, unless a name encodes them. |
+| Reverse proxy, gateway, mesh | Client address, its own request ID, status and timing, in its own access log | The join: the app's record needs the proxy's request ID. |
+
+Collectors also change records on the way. Some keep the JSON line as a
+string inside a wrapper field until a parser is configured. Some lift fields
+such as `time`, `severity` or `message` out of the payload into their own
+envelope. Read a stored record to see which names survived.
 
 ## Events worth logging
 
@@ -131,7 +194,10 @@ lacks, use its [template](references/event-catalog.md#any-other-event).
 - **Separate verified from claimed identity.** `actor_id` comes from a
   verified session or token only. A failed sign-in has no `actor_id`. The
   account it was aimed at is the `target_id`, and only when the app resolved
-  the submitted name to an existing account.
+  the submitted name to an existing account. An identity that a gateway or
+  identity provider established counts as verified once the app has checked
+  the signature, or received it over the channel the deployment names as
+  trusted.
 - **On a refusal, record what was asked for.** Every refused, rejected or
   failed action names its requested target, including when a role check or
   the validation of another field stopped the request before the target was
@@ -155,6 +221,9 @@ lacks, use its [template](references/event-catalog.md#any-other-event).
 - **Generate identifiers on the server.** Create `request_id`, `event_id` and
   `session_id` yourself. Request IDs, trace IDs and tenant headers sent by the
   caller are untrusted input. Request data never overrides a common field.
+  An ID assigned by a proxy the deployment names as trusted, or by the app's
+  own tracing library, goes into `upstream_request_id`, `trace_id` and
+  `span_id`, beside the `request_id` the app made.
 - **Give every job attempt its own `attempt_id`.** Keep `job_id` stable across
   retries and carry `origin_request_id` from the request that created the job.
   A repeated call that returns an earlier result without doing the work again
@@ -162,9 +231,14 @@ lacks, use its [template](references/event-catalog.md#any-other-event).
 - **Record startup and shutdown.** Emit `service.start` once the service is
   ready to serve and `service.stop` on every orderly exit, including end of
   input and termination signals. Both carry the common fields, so every later
-  record can be tied to a release and a run.
+  record can be tied to a release and a run. `service.start` also carries
+  everything the app knows about where it runs, such as `host` and `region`,
+  whoever else stamps them.
 - **Keep security events independent of debug settings and sampling.** They
-  are written at every log level configuration the app supports.
+  are written at every log level configuration the app supports. Hold the
+  path to the log store to the same standard: level filters, sampling, rate
+  limits and line-length limits in the transport and the collector let these
+  records through whole.
 
 ## What stays out of every record
 
@@ -214,7 +288,8 @@ Add tests that capture the log output and parse each line.
    empty.
 3. Assert every record has all nine fields of the first table, that
    `event_id` values are unique, and that all records of one request share a
-   `request_id`.
+   `request_id`. For a field the logging setup notes as supplied by the
+   platform, assert it on a stored record instead.
 4. Start and stop the process and assert `service.start` is the first record
    and `service.stop` the last.
 5. Send marker values as password, token, free text, forwarding header and
@@ -225,12 +300,18 @@ Add tests that capture the log output and parse each line.
    assert it is absent from the log.
 7. Have a caller without the needed role act on a valid target. Assert the
    refusal record carries that `target_id`.
+8. Where a log store exists, send one record through the real path and read
+   it back. Assert that it arrives as one parsed record, that `time`,
+   `level` and `event_id` hold what the app wrote, and that service, release,
+   environment and instance can each be read from it.
 
 ## Review an existing app
 
 List the app's entry points: routes, jobs, admin tools, callbacks. For each,
-check the table of events above, then read one real emitted record against the
-six questions and the catalog entry. Report each gap with the entry point, the
+check the table of events above, then read one real record against the six
+questions and the catalog entry. Take the record from the log store where one
+exists, so that the review covers what the platform added, renamed or lost
+on the way. Report each gap with the entry point, the
 missing event or field, and the record or code line that shows it. Run the
 tests above where the app can be run; mark the rest as not verified.
 
