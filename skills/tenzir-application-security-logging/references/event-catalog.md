@@ -1,0 +1,445 @@
+# Event catalog
+
+Look up the event you are about to log. Each entry says when to write the
+record, which fields it needs beyond the
+[common fields](../SKILL.md#common-fields), what to leave out, and shows one
+record. Every record also carries the common fields; the examples show them
+once in full under [Sign-in](#sign-in) and shorten them to `...` afterwards.
+
+**Identity**: [Sign-in](#sign-in) · [Sign-out and session end](#sign-out-and-session-end) · [Rejected session](#rejected-session) · [MFA challenge](#mfa-challenge) · [Password and credential change](#password-and-credential-change)
+
+**Accounts and permissions**: [Account lifecycle](#account-lifecycle) · [Role or permission change](#role-or-permission-change) · [Impersonation and delegated access](#impersonation-and-delegated-access)
+
+**Data**: [Refused access](#refused-access) · [Sensitive read](#sensitive-read) · [Create, update, delete](#create-update-delete) · [Approval or state change](#approval-or-state-change) · [Export, download, bulk read](#export-download-bulk-read) · [Sharing](#sharing)
+
+**External effects and background work**: [Payment or other external effect](#payment-or-other-external-effect) · [Outbound message or webhook](#outbound-message-or-webhook) · [Background job](#background-job) · [Agent or tool call](#agent-or-tool-call)
+
+**Input and errors**: [Rejected input](#rejected-input) · [Unexpected error](#unexpected-error)
+
+**Service operation**: [Service start and stop](#service-start-and-stop) · [Configuration change](#configuration-change) · [Rate limit or lockout](#rate-limit-or-lockout) · [Audit log access and log failure](#audit-log-access-and-log-failure)
+
+[Any other event](#any-other-event)
+
+## Sign-in
+
+Event `auth.login`. Write one record when credential verification ends,
+whether it succeeded or not.
+
+- **Always**: `outcome`, `peer_address`, `method` (`password`, `sso`,
+  `api_key`, ...), `target_type: "user"`.
+- **On success**: `actor_id` and `target_id` (the account), `tenant_id`,
+  `session_id` of the new session.
+- **On failure**: `reason` (`invalid_credentials`, `account_disabled`,
+  `account_locked`). `target_id` when the submitted name resolved to an
+  existing account. No `actor_id`, no `session_id`.
+- **Keep out**: the password, the issued token, the submitted login name. The
+  public response stays the same for every failure reason; the record carries
+  the precise one.
+- **Check**: a failed sign-in creates no session; the token never appears in
+  the log.
+
+```json
+{"time":"2026-03-01T09:30:00.120Z","event_id":"0f3c9a52-7d1e-4a55-9a0b-5a1f0a6f2c11","event":"auth.login","schema_version":1,"level":"warning","service":"billing-portal","version":"2.4.1","environment":"production","instance_id":"7b1d4e0a-93c5-4f0e-8a3e-2f6f3f1c9d20","request_id":"c1a2e0f4-5b7d-4c3a-9e1f-8d2b6a4c0e9f","peer_address":"198.51.100.24","method":"password","target_type":"user","target_id":"u42","outcome":"denied","reason":"invalid_credentials","status":401,"duration_ms":38}
+```
+
+## Sign-out and session end
+
+Events `auth.logout`, `session.expire`, `session.revoke`. Write the record
+when the session stops being valid.
+
+- **Always**: `session_id` of the ended session, `actor_id` (who ended it),
+  `target_id` (whose session, when an administrator or a password change ended
+  it), `reason` for revocation (`password_changed`, `account_disabled`,
+  `admin_revoked`).
+- **When several sessions end at once**: `sessions_revoked` with the count.
+- **Keep out**: the token.
+
+```json
+{"...":"...","event":"session.revoke","actor_id":"u42","tenant_id":"t1","target_type":"user","target_id":"u42","reason":"password_changed","sessions_revoked":2,"outcome":"success","effect":"committed"}
+```
+
+## Rejected session
+
+Event: the name of the action that was attempted when it is known, otherwise
+`auth.session`. Write it when a request arrives with a missing, unknown,
+expired or revoked token.
+
+- **Always**: `outcome: "denied"`, `reason` (`session_missing`,
+  `session_invalid`, `session_expired`, `session_revoked`), `peer_address`.
+- **When the app still knows the ended session**: its `session_id` and
+  `target_id` (the account it belonged to). No `actor_id`; nobody was
+  verified.
+- **Keep out**: the presented token and any part of it.
+
+```json
+{"...":"...","event":"report.read","peer_address":"198.51.100.24","outcome":"denied","reason":"session_expired","session_id":"5d0c7a8e-1b2f-4c6d-9e3a-7f8b9c0d1e2f","status":401}
+```
+
+## MFA challenge
+
+Events `auth.mfa_challenge`, `auth.mfa_verify`. Write one record when the
+challenge is issued and one when it is answered, expires or is abandoned.
+
+- **Always**: `target_id` (the account), `factor` (`totp`, `webauthn`,
+  `sms`), `outcome`, `challenge_id` (a non-secret reference linking both
+  records).
+- **Keep out**: codes, secrets, recovery codes.
+- **Check**: `actor_id` and `session_id` appear only on the sign-in record
+  written after verification succeeded.
+
+## Password and credential change
+
+Events `credential.change`, `credential.reset`, `apikey.create`,
+`apikey.revoke`. Write the record when the change is stored.
+
+- **Always**: `actor_id`, `target_type`, `target_id` (the account or key
+  reference), `credential_type` (`password`, `api_key`, `mfa_factor`),
+  `effect`.
+- **On refusal**: `reason` distinguishing a wrong current credential
+  (`invalid_credentials`) from a new value that violates policy
+  (`validation_failed` with `field: "new_password"`, `rule: "length"`).
+- **When it ends sessions**: `sessions_revoked`.
+- **Keep out**: old and new values, key material. Refer to a key by a
+  separate key ID.
+
+```json
+{"...":"...","event":"credential.change","actor_id":"u42","tenant_id":"t1","target_type":"user","target_id":"u42","credential_type":"password","outcome":"success","effect":"committed","sessions_revoked":2,"status":200}
+```
+
+## Account lifecycle
+
+Events `account.create`, `account.disable`, `account.enable`,
+`account.delete`. Write the record when the change is stored.
+
+- **Always**: `actor_id` (the administrator), `target_type: "user"`,
+  `target_id` (the affected account), `effect`, and the resulting state as
+  `new_status` (`active`, `disabled`).
+- **When it ends sessions**: `sessions_revoked`.
+- **On refusal**: the requested `target_id`, `reason` (`role_required`,
+  `not_found`).
+
+```json
+{"...":"...","event":"account.disable","actor_id":"u7","tenant_id":"t1","target_type":"user","target_id":"u42","decision":"allow","outcome":"success","effect":"committed","new_status":"disabled","sessions_revoked":1,"status":200}
+```
+
+## Role or permission change
+
+Events `role.change`, `group.member_add`, `group.member_remove`,
+`permission.grant`, `permission.revoke`. Write the record after the write is
+confirmed, or when the change is refused or fails.
+
+- **Always**: `actor_id` (who made the change), `target_type: "user"`,
+  `target_id` (whose permissions change), `old_role` and `new_role` (or the
+  permission and scope granted or revoked), `decision`, `effect`.
+- **On refusal**: the requested `target_id` (see
+  [Refused access](#refused-access)) on every refusal, including a missing
+  role and an invalid role value; the requested `new_role` when it is one of
+  the known roles; `reason` (`role_required`, `not_found`,
+  `validation_failed` with `field: "role"`, `rule: "allowed_values"`).
+- **When nothing changes**: `effect: "none"`, `reason: "unchanged"`.
+- **When the write fails**: `outcome: "failed"`, `error_code`,
+  `effect: "none"` after a confirmed rollback or `effect: "unknown"`.
+- **Check**: read the role back after each case and compare it with `effect`.
+
+```json
+{"...":"...","event":"role.change","actor_id":"u7","tenant_id":"t1","session_id":"9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d","target_type":"user","target_id":"u42","old_role":"member","new_role":"reviewer","decision":"allow","outcome":"success","effect":"committed","status":200}
+```
+
+## Impersonation and delegated access
+
+Events `impersonation.start`, `impersonation.stop`. Write them when an
+administrator, support user or service begins and stops acting as someone
+else.
+
+- **Always**: `actor_id` (the real identity), `target_id` (the identity being
+  assumed), `approval_id` or ticket reference when one exists, `expires_at`.
+- **On every record written while impersonating**: `actor_id` stays the real
+  identity and `on_behalf_of` names the assumed one.
+
+## Refused access
+
+Event: the name of the action that was attempted, such as `report.read` or
+`claim.update`. Write the record when an authenticated caller is refused.
+
+- **Always**: `actor_id`, `tenant_id`, `decision: "deny"`,
+  `outcome: "denied"`, `effect: "none"`, `target_type`, the requested
+  `target_id`, `reason`. A refusal by role check carries the requested
+  `target_id` too, even though the object was never looked up.
+- **Requested `target_id`**: record it when it has the exact format the app
+  generates (a UUID, an integer, a fixed prefix plus digits) or names an
+  existing object. Leave any other caller-supplied string out.
+- **Reasons**: `role_required` when the role is insufficient; `not_found`
+  for both a missing object and an object the caller may not see, wherever
+  the public answer is the same for both; a rule name such as
+  `self_approval` when a business rule refuses the action.
+- **Keep out**: the owner, tenant and state of the object, and whether it
+  exists, when the caller may not see it.
+- **Check**: request another tenant's object and a random ID. Both records
+  carry the requested ID and the same reason. Request an ID made of
+  arbitrary text; the record has no `target_id`.
+
+```json
+{"...":"...","event":"report.read","actor_id":"u42","tenant_id":"t1","session_id":"9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d","target_type":"report","target_id":"3f2b8c1e-6a4d-4e7f-9b0a-2c5d8e1f4a7b","decision":"deny","outcome":"denied","reason":"not_found","effect":"none","status":404}
+```
+
+## Sensitive read
+
+Event `<object>.read`, such as `report.read`. Write the record when the app
+releases personal, financial, confidential or security-relevant data.
+
+- **Always**: `actor_id`, `tenant_id`, `target_type`, `target_id`,
+  `decision`, `outcome`.
+- **For lists and searches**: `result_count` in place of `target_id`.
+- **Keep out**: the content that was read and the search text.
+
+```json
+{"...":"...","event":"report.read","actor_id":"u42","tenant_id":"t1","target_type":"report","target_id":"r7","decision":"allow","outcome":"success","status":200}
+```
+
+## Create, update, delete
+
+Events `<object>.create`, `<object>.update`, `<object>.delete`. Write the
+record after the write is confirmed, or when it is refused or fails.
+
+- **Always**: `actor_id`, `tenant_id`, `target_type`, `target_id` (for a
+  create, the ID the app assigned), `effect`.
+- **On update**: `changed_fields` with the names of the fields whose values
+  differ from before. When none differ: `effect: "none"`,
+  `reason: "unchanged"`, `changed_fields: []`.
+- **When the object has a state**: `new_state` on create, `state` otherwise.
+- **When the write fails**: `outcome: "failed"`, `error_code`,
+  `effect: "none"` when nothing was stored, `effect: "unknown"` otherwise.
+- **When the object is in the wrong state**: `outcome: "rejected"`,
+  `reason: "invalid_state"`, `state` with the current state.
+- **Keep out**: old and new values of free-text and sensitive fields.
+
+```json
+{"...":"...","event":"claim.update","actor_id":"u42","tenant_id":"t1","target_type":"claim","target_id":"c81","changed_fields":["amount"],"state":"draft","outcome":"success","effect":"committed","status":200}
+```
+
+## Approval or state change
+
+Events named after the transition, such as `claim.submit`, `claim.approve`,
+`claim.reject`. Write the record when the new state is stored, or when the
+transition is refused.
+
+- **Always**: `actor_id`, `tenant_id`, `target_type`, `target_id`,
+  `old_state`, `new_state`, `effect`.
+- **On refusal**: `old_state` only when the caller may see the object;
+  `reason` such as `role_required`, `self_approval`, `invalid_state`.
+- **Check**: a successful rejection of a claim is `outcome: "success"` with
+  `new_state: "rejected"`; a refused approval is `outcome: "denied"`.
+
+```json
+{"...":"...","event":"claim.approve","actor_id":"u9","tenant_id":"t1","target_type":"claim","target_id":"c81","old_state":"submitted","new_state":"approved","decision":"allow","outcome":"success","effect":"committed","status":200}
+```
+
+## Export, download, bulk read
+
+Event `<object>.export` or `data.export`. Write the record when the data is
+produced, and again when it is handed over if that happens later.
+
+- **Always**: `actor_id`, `tenant_id`, `scope` (what was selected, such as
+  `tenant` or a filter name), `record_count`, `format`, `decision`,
+  `outcome`.
+- **When a destination exists**: a destination reference such as a recipient
+  ID or bucket name.
+- **Keep out**: exported rows, file contents, download links.
+- **Check**: `record_count` equals the number of rows actually returned.
+
+```json
+{"...":"...","event":"claim.export","actor_id":"u7","tenant_id":"t1","scope":"tenant","format":"csv","record_count":3,"decision":"allow","outcome":"success","status":200}
+```
+
+## Sharing
+
+Events `share.create`, `share.revoke`, `share.access`. Write a record when
+access is opened to another user, group or the public, when it is withdrawn,
+and when a shared link is used.
+
+- **Always**: `actor_id`, `target_type`, `target_id`, `audience` (`user`,
+  `group`, `public`), `share_id`, `expires_at` when set.
+- **Keep out**: the link and its token.
+
+## Payment or other external effect
+
+Events such as `payment.charge`, `payment.refund`. Write the record when the
+external system answers or the call gives up.
+
+- **Always**: `actor_id`, `tenant_id`, `target_type`, `target_id`,
+  `provider`, `outcome`, `effect`.
+- **On confirmation**: `outcome: "success"`, `effect: "committed"`,
+  `receipt_id`, `old_state`, `new_state`.
+- **On decline**: `outcome: "rejected"`, `reason: "declined"`,
+  `effect: "none"`.
+- **On timeout or lost answer**: `outcome: "unknown"`,
+  `reason: "dependency_timeout"`, `effect: "unknown"`. The charge may or may
+  not have happened.
+- **When an approval preceded it**: `approved_by` with the approver's ID.
+- **On a repeat of a completed action**: `outcome: "rejected"`,
+  `reason: "invalid_state"` or `already_completed`, `effect: "none"`.
+- **Keep out**: card data, provider credentials, raw provider responses.
+- **Check**: count the calls the provider actually received and compare.
+
+```json
+{"...":"...","event":"payment.charge","actor_id":"u7","tenant_id":"t1","target_type":"claim","target_id":"c81","provider":"gateway","outcome":"unknown","reason":"dependency_timeout","effect":"unknown","level":"error","status":504}
+```
+
+## Outbound message or webhook
+
+Events such as `email.submit`, `webhook.send`. Write the record when the
+provider accepts or refuses the message, and a separate record when a
+delivery confirmation or bounce arrives.
+
+- **Always**: `provider`, `message_type`, `outcome`, `effect`, the `job_id`
+  or `request_id` that caused it.
+- **On acceptance**: `receipt_id`, `delivery: "accepted"`. Acceptance is the
+  only fact known at this point.
+- **On failure**: `outcome: "failed"`, `error_code`, `effect: "none"` when
+  the provider refused before accepting, `effect: "unknown"` on timeout.
+- **Keep out**: message bodies, recipient addresses unless policy allows
+  them, links and tokens inside the message.
+
+## Background job
+
+Events `job.create`, `job.attempt`. Write `job.create` when the job is
+stored and `job.attempt` each time a worker finishes or abandons a run.
+
+- **On `job.create`**: `actor_id`, `tenant_id`, `job_id`, `job_type`,
+  `target_type`, `target_id`. When an existing job is returned for a repeated
+  request: `effect: "none"`, `reason: "duplicate_request"` and the existing
+  `job_id`.
+- **On `job.attempt`**: `job_id`, a fresh `attempt_id`, `attempt` (1, 2,
+  ...), `origin_request_id`, `actor_id` of whoever triggered this run,
+  `outcome`, `effect`, and `receipt_id` when an external system confirmed.
+- **On failure**: `error_code`, `retryable` (true or false).
+- **On a run that finds the job already done**: `effect: "none"`,
+  `reason: "already_completed"`, the earlier `receipt_id`.
+- **Keep out**: job payloads, caller-supplied idempotency keys, links and
+  secrets handed to the worker.
+
+```json
+{"...":"...","event":"job.attempt","request_id":"e4d3c2b1-0a9f-4e8d-b7c6-a5f4e3d2c1b0","origin_request_id":"c1a2e0f4-5b7d-4c3a-9e1f-8d2b6a4c0e9f","actor_id":"u7","tenant_id":"t1","job_id":"j-5521","attempt_id":"6c5b4a39-2817-4f6e-9d0c-b1a2f3e4d5c6","attempt":2,"job_type":"report_export","outcome":"success","effect":"committed","receipt_id":"rcpt-8841","delivery":"accepted","status":200}
+```
+
+## Agent or tool call
+
+Events `tool.call`, `agent.action`. Write the record when an AI agent or
+automation invokes a tool that reads sensitive data or changes something.
+
+- **Always**: `actor_id` (the agent or service identity), `on_behalf_of`
+  (the user who delegated), `tool`, `tool_version`, `target_type`,
+  `target_id`, `decision`, `outcome`, `effect`.
+- **When approval was required**: `approval_id`.
+- **Keep out**: prompts, model output, raw tool arguments and results.
+
+## Rejected input
+
+Event: the name of the attempted action when it is known, such as
+`claim.create`; `request.reject` when it is not. Write the record when
+input fails parsing or validation.
+
+- **Always**: `outcome: "rejected"`, `effect: "none"`, `reason`
+  (`validation_failed`, `malformed_request`, `unknown_operation`).
+- **For a validation failure**: `field` with the known field name and `rule`
+  with one of `required`, `type`, `range`, `length`, `format`,
+  `allowed_values`. For a property the app does not know: `rule:
+  "unknown_field"` and no `field`.
+- **For a body that cannot be parsed**: `reason: "malformed_request"` and
+  nothing derived from the body: no actor, no target, no operation name. Add
+  `peer_address` only when the transport supplied it apart from the body.
+- **When the request names a target**: `target_type` and `target_id` under
+  the rule in [Refused access](#refused-access), so a rejected attempt on an
+  object stays linked to it.
+- **Keep out**: the rejected value, the unknown property name, any fragment
+  of the body.
+- **Check**: a wrong type and an out-of-range value on the same field
+  produce different `rule` values.
+
+```json
+{"...":"...","event":"claim.create","actor_id":"u42","tenant_id":"t1","outcome":"rejected","reason":"validation_failed","field":"amount","rule":"range","effect":"none","status":400}
+```
+
+## Unexpected error
+
+Event `app.error`, or the action's own event with `outcome: "failed"` when
+the failing action is known. Write it at the boundary that catches the error.
+
+- **Always**: `outcome: "failed"`, `error_code` (a fixed code such as
+  `db_write_failed`), `error_class` (the exception type name), `stage`
+  (`validate`, `authorize`, `write`, `dependency`), `effect`.
+- **For a dependency**: `dependency` with its configured name, `retryable`.
+- **Keep out**: the exception message, stack trace, SQL, connection strings
+  and anything the dependency returned as text.
+- **Check**: inject an error whose message contains a marker and assert the
+  marker is absent from the log and from the response.
+
+```json
+{"...":"...","event":"claim.update","actor_id":"u42","tenant_id":"t1","target_type":"claim","target_id":"c81","outcome":"failed","error_code":"db_write_failed","error_class":"WriteError","stage":"write","effect":"none","level":"error","status":500}
+```
+
+## Service start and stop
+
+Events `service.start`, `service.stop`. Write `service.start` once, when
+the service is ready to serve, as the first record of the run. Write
+`service.stop` on every orderly exit: end of input, shutdown request,
+termination signal.
+
+- **Always**: all common fields of the first table, in particular `version`,
+  `environment` and `instance_id`.
+- **On stop**: `reason` (`end_of_input`, `signal`, `shutdown_requested`,
+  `fatal_error`).
+- **Keep out**: environment variables, configuration values, secrets.
+- **Check**: run the process to a normal end and assert the first record is
+  `service.start` and the last is `service.stop`.
+
+```json
+{"time":"2026-03-01T09:00:00.000Z","event_id":"a7c4e1b8-2d5f-4a9c-8e3b-6f0d1c2e3a4b","event":"service.start","schema_version":1,"level":"info","service":"billing-portal","version":"2.4.1","environment":"production","instance_id":"7b1d4e0a-93c5-4f0e-8a3e-2f6f3f1c9d20"}
+{"time":"2026-03-01T17:45:10.310Z","event_id":"d2b9f6a3-8c1e-4b7d-a5f0-9e8d7c6b5a40","event":"service.stop","schema_version":1,"level":"info","service":"billing-portal","version":"2.4.1","environment":"production","instance_id":"7b1d4e0a-93c5-4f0e-8a3e-2f6f3f1c9d20","reason":"end_of_input"}
+```
+
+## Configuration change
+
+Events `config.change`, `feature_flag.change`, `secret.rotate`. Write the
+record when a setting that affects security or behavior changes at runtime.
+
+- **Always**: `actor_id` (person or deploy identity), `setting` (the key
+  name), `old_revision` and `new_revision` or non-sensitive old and new
+  values, `effect`.
+- **Keep out**: secret values and key material. Refer to a key by ID and
+  version.
+
+## Rate limit or lockout
+
+Events `ratelimit.block`, `account.lock`, `account.unlock`. Write the record
+when a protective control acts.
+
+- **Always**: `rule` (the control's name), `threshold`, `window_s`,
+  `peer_address`, `target_id` when an account is affected, `action_taken`
+  (`blocked`, `locked`, `challenged`).
+- **Volume**: after the first record of a block, write one summary record
+  per window with `suppressed_count`.
+
+## Audit log access and log failure
+
+Events `audit.read`, `audit.export`, `log.write_failed`. Write a record when
+someone reads or exports the audit trail, changes its settings, or when the
+app cannot write a record.
+
+- **On access**: `actor_id`, `scope`, `record_count`.
+- **On write failure**: report through a second channel, such as the exit
+  code or a health signal, because the log itself is unavailable.
+
+## Any other event
+
+For an action the catalog lacks, write one record with:
+
+- `event`: `<object>.<action>` in the product's own words.
+- Who: `actor_id`, `tenant_id`, `session_id`.
+- To what: `target_type`, `target_id`.
+- How it ended: `decision` when a permission check ran, `outcome`, `reason`
+  when it is anything other than success, `effect` when it tries to change
+  something.
+- Enough event-specific fields to tell this occurrence from a similar one:
+  counts, state before and after, names of changed fields, references
+  returned by other systems.

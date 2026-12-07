@@ -1,53 +1,241 @@
 ---
 name: tenzir-application-security-logging
-description: Use when writing an app or feature with secure structured logging, choosing which events and fields to capture, or reviewing an existing app’s logging. Includes optional OCSF mapping.
+description: Use when building or changing an application feature that should leave a security or audit trail, when adding logging to sign-in, permissions, sensitive data access, payments, background jobs or service startup, when deciding which events and fields an app should log or what must stay out of logs, or when reviewing an existing app's logging. Includes an optional OCSF mapping.
 metadata:
   uses:
     skills:
       - name: tenzir-ocsf
-        when: The task asks for OCSF mapping or schema coverage.
+        when: The task asks to map the events to OCSF or to check OCSF schema coverage.
 ---
 
 # Application Security Logging
 
-Build logging alongside the feature or use the same guidance to review an existing app. A useful event tells you **what happened, when, who acted, where the action originated and what took effect**.
+Write the log records an investigator will need, while you build the feature.
+During an incident, someone who has never seen this code reads the records to
+reconstruct who did what, to what, from where, and whether it took effect. The
+records are the only evidence left, so each one has to stand on its own.
 
-## Choose the events
+This file is enough for most work. Look up the fields for a specific event,
+such as a sign-in or a role change, in the
+[event catalog](references/event-catalog.md). The guidance uses plain field
+names and works with any logger, product or pipeline. Map to OCSF only when
+asked, with the [OCSF mapping](references/ocsf-mapping.md).
 
-Start with the feature you’re working on. The entry page is enough for routine changes. Follow a link for specific fields or tests.
+The skill shapes the records only. Responses, status codes and business rules
+stay exactly as the product specifies them.
 
-| If the app handles… | Consider logging… |
+## Six questions every record answers
+
+1. **What happened?** A stable event name and how it ended.
+2. **When?** The time it occurred, in UTC.
+3. **Who did it?** The identity the app verified. An identity the caller only
+   claimed is recorded separately, as the target of the attempt.
+4. **To what?** The account, record or object the action was aimed at, and the
+   tenant it ran in.
+5. **From where?** The network peer the app observed, and the service,
+   version and running instance that wrote the record.
+6. **Did it take effect?** What the app decided, what actually changed, and
+   which request, session or job the record belongs to.
+
+When a fact is unknown, leave its field out. When the effect of an action is
+unknown, say so explicitly with `effect: "unknown"`.
+
+## Common fields
+
+Use these names in every app so that records from different apps line up.
+Write one JSON object per line through the app's structured logger. Set the
+first group once, in the logger, so that no call site can forget it.
+
+**On every record**
+
+| Field | Content |
 |---|---|
-| [Requests and identity](references/feature-guide.md#requests-and-identity) | API outcomes, sign-in and session changes, access decisions, role grants and revocations |
-| [Data and business actions](references/feature-guide.md#data-and-business-effects) | Sensitive reads, exports, changes, approvals, payments and reversals |
-| [Integrations and workers](references/feature-guide.md#integrations-and-automated-work) | Email submission, webhook calls, job attempts, tool execution and confirmed results |
-| [Service operation and security controls](references/feature-guide.md#operation-and-defense) | Startup, errors, configuration changes, blocks, alerts and logging failures |
+| `time` | When it occurred. UTC, RFC 3339, such as `2026-03-01T09:30:00.120Z`. |
+| `event_id` | Fresh random ID for this record, such as a UUID. Unique per record. |
+| `event` | Stable name, `<object>.<action>`, such as `auth.login`, `role.change`, `report.read`, `service.start`. The same name for success and refusal. |
+| `schema_version` | Version of the app's log format. Start at `1` and raise it when a field changes meaning. |
+| `level` | `info` for expected activity, `warning` for refusals and rejected input, `error` for failures and unknown effects. |
+| `service` | Name of the service that wrote the record. |
+| `version` | Release of that service, from build or deployment configuration. |
+| `environment` | Deployment environment, such as `production` or `staging`. |
+| `instance_id` | Random ID generated once at process start. It tells runs and replicas apart. |
 
-Use the [security scenarios](references/security-scenarios.md) for example tests and evidence. Add product-specific actions that could expose data, change permissions, spend money or interrupt service.
+**On every record written while handling a request or job**
 
-## Write the logs alongside the feature
+| Field | Content |
+|---|---|
+| `request_id` | ID the server generates when a request or job run begins. Every record written for that request carries the same value. |
+| `peer_address` | Address of the caller as the trusted network layer observed it. |
+| `actor_id` | The verified identity performing the action, taken from the session or token. Present only after verification succeeds. |
+| `tenant_id` | The verified actor's tenant or workspace. |
+| `session_id` | A random reference created with the session and stored beside it. It links sign-in, use and sign-out. It is a different value from the session token or cookie and grants no access. |
+| `outcome` | `success`, `denied` (identity or permission check refused it), `rejected` (invalid input or wrong state), `failed` (an error stopped it) or `unknown`. |
+| `reason` | Stable lowercase code for refusals, rejections and failures, such as `invalid_credentials`, `role_required`, `not_found`, `validation_failed`, `dependency_timeout`. |
+| `status` | The status code returned to the caller, when the protocol has one. |
+| `duration_ms` | Time spent handling the request. |
 
-1. Use the app’s structured logger. Bind service, release, environment and running instance once. Give each event a name, ID, contract version and UTC time.
-2. At each step identify the verified actor, affected account or resource, tenant and trustworthy source where applicable. Separate a claimed identity from a verified one. Ignore untrusted forwarding headers.
-3. Record the decision, outcome and safe reason where the code knows them. Distinguish approval, commit and receipt. If an effect is unknown, say so. On rejection, [identify the failed rule and safely reference the requested target](references/event-fields.md#rejected-requests).
-4. Reuse a server-generated request ID or a safe workflow reference. If already using tracing such as OpenTelemetry, attach the active trace and local span. A standalone event needs no extra grouping ID.
-5. Allowlist fields. Exclude credentials, signed links, raw user content and exception text. Protect other tenants’ details. Handle unexpected errors safely and keep essential events independent of debug settings and sampling.
-6. Test success, refusal and failure. Compare logged claims with actual state or receipts. Inspect emitted records for missing fields, contradictions and secrets. Use authorized disposable fixtures for disruptive tests.
+**When the event has them**
 
-For a role grant, record the administrator, affected user, role, tenant and policy decision. Report the grant as effective only when commit is confirmed. If durable evidence is required, write it in the same transaction. A confirmed rollback means this attempt added no assignment. If confirmation is lost, record an unknown effect. Test the resulting permissions. See the [worked grant](references/workflows.md#role-change) for pseudocode.
+| Field | Content |
+|---|---|
+| `target_type`, `target_id` | The account, record or object acted on, such as `user`/`u42` or `report`/`r7`. On a refusal this is the identifier the caller asked for. |
+| `decision` | `allow` or `deny`, when a permission check ran. |
+| `effect` | `committed` (the change is stored), `none` (nothing changed), or `unknown` (the app cannot tell). Present on every event that tries to change something. |
+| `changed_fields` | Names of the fields whose values actually changed. Names only. |
+| `field`, `rule` | For rejected input: which known field failed and which rule (`required`, `type`, `range`, `length`, `format`, `allowed_values`, `unknown_field`). |
+| `job_id`, `attempt_id`, `origin_request_id` | For background work: the job, this execution attempt, and the request that created the job. |
+| `receipt_id` | Reference an external system returned when it confirmed an effect. |
+| `error_code` | Fixed code and error class for a failure, such as `db_write_failed`. |
 
-## When you need more detail
+Add event-specific fields from the catalog, such as `old_role` and `new_role`.
+Keep to flat `snake_case` names.
 
-- Choosing fields or untangling roles — [event glossary](references/naming.md) or [sign-in and error fields](references/event-fields.md).
-- Adding hooks or linking requests — [implementation patterns](references/implementation.md).
-- Configuring service metadata or interpreting a forwarded address — [shared context](references/context.md) or [network attribution](references/network.md).
-- Changing a transaction, retry or logging destination — [durability and failure tests](references/failure-checks.md).
-- Exposing audit history or sharing capacity — [tenant visibility and load](references/tenant-logging.md).
+## Events worth logging
 
-## Review or advise
+Log each of these whether it succeeds, is refused or fails. Refusals and
+failures are what an investigator searches for first. The catalog lists the
+fields for each one.
 
-For advice, propose events and recording points. For a [read-only review](references/review.md), apply the same practices to existing workflows. Cite evidence, distinguish code from observed logs and propose a fix and test for each gap. Leave the app unchanged.
+| Area | Events |
+|---|---|
+| Identity | Sign-in success and failure, sign-out, session expiry and revocation, use of an invalid or expired session, MFA challenges, password and credential changes |
+| Accounts and permissions | Account creation, disabling, enabling and deletion; role, group and permission changes; impersonation and delegated access |
+| Access to data | Reads of sensitive records, every refused access, exports, downloads and bulk reads, sharing and public links |
+| Changes to data | Create, update and delete of business records; approvals and other state changes |
+| Money and external effects | Payments, refunds, email, webhooks and other calls that act outside the app |
+| Background work | Job creation, every execution attempt, retries and completion; agent and tool calls |
+| Input and errors | Rejected input, malformed requests, unknown operations, unexpected errors and dependency failures |
+| Service operation | Service start and stop, configuration and feature-flag changes, secret and key rotation, rate limits and lockouts, reads of the audit log, log write failures |
 
-## Optional mapping
+Also log any action specific to this product that could expose data, change
+who can do what, spend money or interrupt service. For an event the catalog
+lacks, use its [template](references/event-catalog.md#any-other-event).
 
-Use native structured logs by default. For OCSF mapping or schema coverage, use `tenzir-ocsf` for the target version and the [mapping guide](references/ocsf-contract.md) to check what the app can supply.
+## Rules that make records trustworthy
+
+- **Write one record per action, at the point where the outcome is known**,
+  and give it its own `event_id`. When an action has stages that can end
+  differently, such as a permission check followed by a write, or a job
+  created now and executed later, write one record per stage and link them
+  with `request_id` or `job_id`.
+- **Report an effect only after it is confirmed.** Keep four facts apart: the
+  attempt, the decision, the stored change and the external confirmation. Set
+  `effect: "committed"` after the write succeeded. Set `effect: "none"` when a
+  refusal, rollback or error left state as it was. Set `effect: "unknown"` and
+  `outcome: "unknown"` when a call timed out or its confirmation was lost.
+  Accepted for delivery is a different fact from delivered. A prepared
+  response is a different fact from a received one.
+- **Treat a write that changes nothing as a non-change.** Compare old and new
+  values. Report `effect: "none"`, `reason: "unchanged"` and an empty
+  `changed_fields` when they are equal.
+- **Separate verified from claimed identity.** `actor_id` comes from a
+  verified session or token only. A failed sign-in has no `actor_id`. The
+  account it was aimed at is the `target_id`, and only when the app resolved
+  the submitted name to an existing account.
+- **On a refusal, record what was asked for.** Every refused, rejected or
+  failed action names its requested target, including when a role check or
+  the validation of another field stopped the request before the target was
+  looked up. Put the requested identifier in `target_id` when it has the
+  exact format the app generates, such as a UUID or `u` followed by digits,
+  or when it names an existing object. Any other caller-supplied string stays
+  out of the log; write the record without `target_id`. Use one `reason` for
+  "does not exist" and "exists but is not yours" wherever the caller gets one
+  answer for both. Leave the owner, tenant and state of an object the caller
+  may not see out of the record.
+- **Name the rule that failed.** For rejected input, set `field` to the known
+  field name and `rule` to the kind of failure. For a property the app does
+  not know, set `rule: "unknown_field"` and leave `field` out. For a body that
+  cannot be parsed, use `reason: "malformed_request"`; such a record has no
+  actor and no action beyond the parse failure.
+- **Take the peer from the trusted layer.** `peer_address` is the address the
+  server or a configured trusted proxy observed. Ignore `X-Forwarded-For` and
+  similar headers unless the deployment names the proxy as trusted. When it
+  does, record the resolved caller as `client_address` and keep
+  `peer_address` as observed.
+- **Generate identifiers on the server.** Create `request_id`, `event_id` and
+  `session_id` yourself. Request IDs, trace IDs and tenant headers sent by the
+  caller are untrusted input. Request data never overrides a common field.
+- **Give every job attempt its own `attempt_id`.** Keep `job_id` stable across
+  retries and carry `origin_request_id` from the request that created the job.
+  A repeated call that returns an earlier result without doing the work again
+  says so, such as `reason: "already_completed"` with `effect: "none"`.
+- **Record startup and shutdown.** Emit `service.start` once the service is
+  ready to serve and `service.stop` on every orderly exit, including end of
+  input and termination signals. Both carry the common fields, so every later
+  record can be tied to a release and a run.
+- **Keep security events independent of debug settings and sampling.** They
+  are written at every log level configuration the app supports.
+
+## What stays out of every record
+
+Build each record from an explicit list of named fields. Pass identifiers,
+codes, counts and names; leave content behind.
+
+- Passwords, tokens, session cookies, API keys, signed links, recovery codes,
+  private keys, and any fragment or hash of them.
+- Request bodies, headers and query strings as a whole.
+- User-written content: free text, memos, messages, file contents, exported
+  rows, prompts.
+- The raw login name on a failed sign-in. People type passwords into the
+  username field.
+- Exception messages, stack traces, SQL and dependency error text. Log a fixed
+  `error_code` and the error class.
+- Details of another tenant's data: its identifiers, owners and state.
+- Personal data beyond the stable internal IDs needed to name actor and
+  target.
+- Values that failed validation, and property names the app does not know.
+- Caller-supplied identifiers that neither have the app's ID format nor name
+  an existing object.
+
+Let the JSON encoder serialize every value so that line breaks and quotes in
+input cannot forge a second record.
+
+## When something goes wrong while logging or handling
+
+Catch unexpected errors at the outer request or job boundary. Write one
+`app.error` record with `outcome: "failed"`, a fixed `error_code`, the error
+class, and `effect` set to what is known, then return a generic error.
+
+Decide per event whether the action may proceed without its record. For
+permission changes, credential changes and payments, write the record before
+confirming the action to the caller. When the log cannot be written, stop with
+a non-zero exit code or refuse the action, so that a silent gap cannot hide a
+change.
+
+## Test the records
+
+Add tests that capture the log output and parse each line.
+
+1. For each event, exercise a success, a refusal and a failure. Assert the
+   event name, `outcome`, `reason`, `actor_id`, `target_id` and `effect`.
+2. Compare each record with the actual state. After a refused or failed
+   change, read the state back and assert it is unchanged and the record says
+   `effect: "none"`. After an unchanged write, assert `changed_fields` is
+   empty.
+3. Assert every record has all nine fields of the first table, that
+   `event_id` values are unique, and that all records of one request share a
+   `request_id`.
+4. Start and stop the process and assert `service.start` is the first record
+   and `service.stop` the last.
+5. Send marker values as password, token, free text, forwarding header and
+   error message. Assert that none appears anywhere in the log output.
+6. Request an object of another tenant and an object that does not exist.
+   Assert both records carry the requested ID and the same `reason`, and
+   neither names the other tenant. Send a marker string as an identifier and
+   assert it is absent from the log.
+7. Have a caller without the needed role act on a valid target. Assert the
+   refusal record carries that `target_id`.
+
+## Review an existing app
+
+List the app's entry points: routes, jobs, admin tools, callbacks. For each,
+check the table of events above, then read one real emitted record against the
+six questions and the catalog entry. Report each gap with the entry point, the
+missing event or field, and the record or code line that shows it. Run the
+tests above where the app can be run; mark the rest as not verified.
+
+## Optional OCSF mapping
+
+Keep the native records as the source. When the task asks for OCSF, follow the
+[OCSF mapping](references/ocsf-mapping.md) and use the `tenzir-ocsf` skill to
+look up classes and attributes for the target version.
