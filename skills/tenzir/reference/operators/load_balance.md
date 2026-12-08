@@ -78,3 +78,5 @@ load_balance $target=$targets {
 * [`publish`](publish.md)
 * [Fan out with subpipelines](../../guides/route/fan-out-with-subpipelines.md)
 * [Load-balance pipelines](../../guides/route/load-balance-pipelines.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

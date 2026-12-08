@@ -389,3 +389,5 @@ The platform enforces these limits on every package that it fetches, and on ever
 | Length of a path | as in the archive           | 1,024 bytes of UTF-8      |
 
 The archive counts what the `tar` format adds: a 512-byte header per file, and each file’s content rounded up to a multiple of 512 bytes. A path in the archive includes its folder, such as `packages/suricata/operators/ocsf/normalize.tql`. The platform checks the archive again after adding each package, so many small packages can exceed the limit together.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

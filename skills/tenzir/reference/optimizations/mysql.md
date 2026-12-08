@@ -164,3 +164,5 @@ The operators that MySQL takes over run as MySQL runs them, which can differ fro
 * The `match_regex` function becomes `REGEXP_LIKE`, which matches with ICU rather than RE2.
 * A [`select`](../operators/select.md) of a column that the table lacks fails the query, where Tenzir would warn and fill in `null`.
 * A query that MySQL rejects fails the pipeline with the error of MySQL, as our explanation of [plan-time diagnostics](../../explanations/transpilation.md#plan-time-decisions-and-diagnostics) describes.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

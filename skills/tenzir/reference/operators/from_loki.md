@@ -313,3 +313,5 @@ head 50
 * [LogQL](../optimizations/logql.md)
 * [Push queries to data stores](../../guides/search/push-queries-to-data-stores.md)
 * [Transpilation](../../explanations/transpilation.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

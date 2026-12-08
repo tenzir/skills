@@ -75,3 +75,5 @@ Import an existing object with [`terraform import`](https://developer.hashicorp.
 # slug. The first colon ends the branch, which may contain slashes.
 terraform import tenzir_configuration_file.ingest acme/soc/main:pipelines/ingest.tql
 ```
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

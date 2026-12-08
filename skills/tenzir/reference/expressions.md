@@ -1233,3 +1233,5 @@ score = impact * likelihood
 is_recent = timestamp > now() - 5min
 formatted = f"Alert: {severity} at {timestamp}"
 ```
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

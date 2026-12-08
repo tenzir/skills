@@ -182,3 +182,5 @@ publish "splunk"
 ## See also
 
 * [Splunk](https://tenzir.com/product/integrations/splunk.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

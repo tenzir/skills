@@ -58,3 +58,5 @@ to_udp "127.0.0.1:514"
 
 * [`accept_udp`](accept_udp.md)
 * [UDP](https://tenzir.com/product/integrations/udp.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

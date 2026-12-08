@@ -192,4 +192,6 @@ to_hydrolix "https://acme.hydrolix.live",
 * [`from_hydrolix`](from_hydrolix.md)
 * [Hydrolix](https://tenzir.com/product/integrations/hydrolix.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

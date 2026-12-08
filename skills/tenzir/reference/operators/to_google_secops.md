@@ -317,4 +317,6 @@ to_google_secops \
 * [Map to UDM](../../guides/normalize/map-to-udm.md)
 * [Google SecOps](https://tenzir.com/product/integrations/google/secops.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

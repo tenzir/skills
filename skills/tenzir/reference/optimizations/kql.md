@@ -179,3 +179,5 @@ Log Analytics returns at most 500,000 rows and about 100 MiB of data, and report
 ### Time window
 
 The operator never narrows the `start` and `end` window based on an operator. A time field in your query’s output, such as `Timestamp` or `TimeGenerated`, may stem from an aggregation, a rename, or a computation, so a filter on it doesn’t reliably refer to the time that the window selects. Such filters still run in the service. Use `start` and `end`, or a time filter in your query, to bound the request.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

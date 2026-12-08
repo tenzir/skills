@@ -133,3 +133,5 @@ Use this mode when you migrate clients from plaintext TCP to TLS and need to kee
 * [`serve_tcp`](serve_tcp.md)
 * [`accept_unix_socket`](accept_unix_socket.md)
 * [TCP](https://tenzir.com/product/integrations/tcp.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

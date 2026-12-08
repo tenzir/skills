@@ -90,3 +90,5 @@ from_tcp "example.org:4443", tls={cacert: "ca.pem"} {
 * [`serve_tcp`](serve_tcp.md)
 * [`from_unix_socket`](from_unix_socket.md)
 * [TCP](https://tenzir.com/product/integrations/tcp.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

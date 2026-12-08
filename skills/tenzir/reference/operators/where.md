@@ -51,4 +51,6 @@ where src_ip in 10.10.5.0/25 and (orig_bytes > 1Mi or duration > 30min)
 * [Filter and select data](../../guides/optimize/filter-and-select-data.md)
 * [Learn idiomatic TQL](../../tutorials/learn-idiomatic-tql.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

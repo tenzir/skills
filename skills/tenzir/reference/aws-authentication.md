@@ -177,3 +177,5 @@ The role’s trust policy must allow your active principal (for example an EC2 i
 * [Amazon S3](https://tenzir.com/product/integrations/amazon/s3.md)
 * [Amazon Security Lake](https://tenzir.com/product/integrations/amazon/security-lake.md)
 * [Amazon SQS](https://tenzir.com/product/integrations/amazon/sqs.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

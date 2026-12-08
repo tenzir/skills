@@ -214,3 +214,5 @@ read_csv header="message,count,ip"
 * [`read_xsv`](read_xsv.md)
 * [`write_csv`](write_csv.md)
 * [Convert data formats](../../guides/shape/convert-data-formats.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

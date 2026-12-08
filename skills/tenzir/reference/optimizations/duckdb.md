@@ -160,3 +160,5 @@ The operators that DuckDB takes over run as DuckDB runs them, which can differ f
 * A query that DuckDB rejects fails the pipeline with the error of DuckDB, as our explanation of [plan-time diagnostics](../../explanations/transpilation.md#plan-time-decisions-and-diagnostics) describes.
 
 When DuckDB computes a summary or a [`select`](../operators/select.md), Tenzir does not see the individual rows, so it does not warn about values that it reads as `null`, such as a field of a `NULL` struct.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

@@ -186,3 +186,5 @@ output = input.parse_tsv(header=["a","b","c"])
 * [`parse_csv`](parse_csv.md)
 * [`parse_ssv`](parse_ssv.md)
 * [`parse_xsv`](parse_xsv.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

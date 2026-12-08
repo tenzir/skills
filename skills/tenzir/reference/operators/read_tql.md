@@ -199,3 +199,5 @@ Output
 * [`write_tql`](write_tql.md)
 * [`read_json`](read_json.md)
 * [`read_ndjson`](read_ndjson.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

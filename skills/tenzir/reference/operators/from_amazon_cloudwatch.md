@@ -185,3 +185,5 @@ from_amazon_cloudwatch "/aws/lambda/api",
 
 * [`to_amazon_cloudwatch`](to_amazon_cloudwatch.md)
 * [Amazon CloudWatch Logs](https://tenzir.com/product/integrations/amazon/cloudwatch.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

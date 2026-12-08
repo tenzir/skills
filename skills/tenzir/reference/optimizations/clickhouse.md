@@ -178,3 +178,5 @@ The read fails before it runs a query, with the error `ClickHouse cannot compute
 * A field holds a whole `JSON` value, such as the catch-all column itself.
 
 Use `pushdown=false` to compute these operators in Tenzir on the reconstructed events.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

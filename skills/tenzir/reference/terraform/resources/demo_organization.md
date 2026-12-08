@@ -76,3 +76,5 @@ Import an existing object with [`terraform import`](https://developer.hashicorp.
 # The platform has at most one demo organization, so any ID imports it.
 terraform import tenzir_demo_organization.this demo
 ```
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

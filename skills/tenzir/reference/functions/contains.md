@@ -19,3 +19,5 @@ This function is a deprecated alias for [`search`](search.md) and emits a warnin
 from {user: {name: "Alice"}}
 found = search(user, "alice", ignore_case=true)
 ```
+
+Stability: Deprecated. Scheduled for removal. The page names a replacement if there is one.

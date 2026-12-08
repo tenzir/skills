@@ -39,3 +39,5 @@ Read-only:
 * `reference` (String) The full image reference.
 * `tag` (String) The image tag.
 * `title` (String) A human-readable title.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

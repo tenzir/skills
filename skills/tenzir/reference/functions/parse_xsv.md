@@ -195,3 +195,5 @@ output = input.parse_xsv(
 * [`parse_csv`](parse_csv.md)
 * [`parse_ssv`](parse_ssv.md)
 * [`parse_tsv`](parse_tsv.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

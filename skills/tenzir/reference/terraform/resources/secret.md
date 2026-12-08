@@ -88,3 +88,5 @@ Import an existing object with [`terraform import`](https://developer.hashicorp.
 terraform import tenzir_secret.splunk acme/splunk_token
 terraform import tenzir_secret.soc_splunk acme/soc/splunk_token
 ```
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

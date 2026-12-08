@@ -45,3 +45,5 @@ Read-only:
 * `color` (String) The display color.
 * `id` (String) The role ID, such as `org.owner` for a built-in role.
 * `label` (String) The display name.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

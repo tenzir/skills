@@ -55,3 +55,5 @@ to_unix_socket "/run/collector.sock" { write_json }
 * [`to_tcp`](to_tcp.md)
 * [`write_delimited`](write_delimited.md)
 * [File](https://tenzir.com/product/integrations/file.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

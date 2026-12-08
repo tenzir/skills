@@ -199,3 +199,5 @@ The operator emits one `tenzir.yara` event for every matched rule:
 
 * [`sigma`](sigma.md)
 * [Scan bytes with YARA](../../guides/detect/scan-bytes-with-yara.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

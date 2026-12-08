@@ -200,4 +200,6 @@ from_kafka "^tenant-.*\\.alerts$", offset="beginning"
 * [`to_kafka`](to_kafka.md)
 * [Kafka](https://tenzir.com/product/integrations/kafka.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

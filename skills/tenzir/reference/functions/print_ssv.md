@@ -59,3 +59,5 @@ output = this.print_ssv()
 
 * [`write_ssv`](../operators/write_ssv.md)
 * [`parse_ssv`](parse_ssv.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

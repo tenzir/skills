@@ -192,3 +192,5 @@ read_tsv
 * [`read_ssv`](read_ssv.md)
 * [`read_xsv`](read_xsv.md)
 * [`parse_tsv`](../functions/parse_tsv.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

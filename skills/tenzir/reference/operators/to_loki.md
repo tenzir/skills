@@ -263,3 +263,5 @@ to_loki "https://loki-ir.example.com",
 * [Grafana Loki](https://tenzir.com/product/integrations/grafana-loki.md)
 * [Send to destinations](../../guides/route/send-to-destinations.md)
 * [Secrets](../../explanations/secrets.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

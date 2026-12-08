@@ -152,3 +152,5 @@ To avoid silent divergence between pushed and local execution, `from_loki` keeps
 * **Effect of `direction` on `head`.** Pushing `head N` caps the entries Loki returns in the query’s `direction`: `"forward"` (the default) returns the earliest `N` matching entries, and `"backward"` returns the latest `N`.
 
 * **Plan-time diagnostics.** If Loki rejects a query containing pushed stages, `from_loki` reports Loki’s error with a note that Loki evaluates pushed stages with its own semantics and a hint to pass `query=` with `pushdown=false` to run them in Tenzir.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

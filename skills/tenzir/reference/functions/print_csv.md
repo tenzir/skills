@@ -61,3 +61,5 @@ output = this.print_csv()
 
 * [`write_csv`](../operators/write_csv.md)
 * [`parse_csv`](parse_csv.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

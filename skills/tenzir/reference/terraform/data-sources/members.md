@@ -47,3 +47,5 @@ Read-only:
 * `name` (String) The user’s name, if known.
 * `role_ids` (List of String) The IDs of the assigned roles.
 * `user_id` (String) The user ID, unless the member is an invitation nobody redeemed yet.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

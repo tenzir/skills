@@ -155,3 +155,5 @@ x = x.parse_yaml()
 
 * [`read_yaml`](../operators/read_yaml.md)
 * [`print_yaml`](print_yaml.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

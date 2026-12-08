@@ -172,3 +172,5 @@ The platform address and the key of a deployment come from the command that star
 | `TENZIR_PLUGINS__COMPACTION__*`        | A deployment keeps no database to compact.               |
 
 With the settings in place, our guide on [changing configurations](../guides/change-configurations.md) covers what a deployment runs.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

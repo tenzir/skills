@@ -166,3 +166,5 @@ from_file "versions.json" {
 ## See Also
 
 * [`read_json`](read_json.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

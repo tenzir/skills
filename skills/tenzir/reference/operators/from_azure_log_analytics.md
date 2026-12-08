@@ -151,3 +151,5 @@ from_azure_log_analytics "MyLogs_CL | summarize Count=count() by Computer",
 
 * [Azure Log Analytics](https://tenzir.com/product/integrations/microsoft/azure-log-analytics.md)
 * [Azure Authentication](../azure-authentication.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

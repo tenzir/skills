@@ -166,3 +166,5 @@ output = input.parse_json()
 
 * [`read_json`](../operators/read_json.md)
 * [Parse string fields](../../guides/parse/parse-string-fields.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

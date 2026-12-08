@@ -302,3 +302,5 @@ This creates the following table:
 * [Send to destinations](../../guides/route/send-to-destinations.md)
 * [ClickHouse](https://tenzir.com/product/integrations/clickhouse.md)
 * [nano](https://tenzir.com/product/integrations/nano.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

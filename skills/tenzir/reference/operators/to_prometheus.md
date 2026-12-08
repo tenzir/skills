@@ -268,3 +268,5 @@ The operator currently supports scalar samples only. It does not support native 
 * [`to_google_cloud_monitoring`](to_google_cloud_monitoring.md)
 * [`to_http`](to_http.md)
 * [Prometheus](https://tenzir.com/product/integrations/prometheus.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

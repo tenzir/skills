@@ -50,3 +50,5 @@ head 5
 * [`slice`](slice.md)
 * [`tail`](tail.md)
 * [Slice and sample data](../../guides/optimize/slice-and-sample-data.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

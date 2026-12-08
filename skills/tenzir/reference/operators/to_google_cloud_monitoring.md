@@ -299,3 +299,5 @@ to_google_cloud_monitoring project="my-project",
 
 * [`to_prometheus`](to_prometheus.md)
 * [Google Cloud Monitoring](https://tenzir.com/product/integrations/google/cloud-monitoring.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

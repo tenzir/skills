@@ -178,3 +178,5 @@ When you provide a `schema` or `selector`, the last value of a repeated key wins
 * [`read_ssv`](read_ssv.md)
 * [`read_tsv`](read_tsv.md)
 * [`parse_xsv`](../functions/parse_xsv.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

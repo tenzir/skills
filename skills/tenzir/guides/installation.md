@@ -178,7 +178,7 @@ The command is then available while the environment is active.
 
 ## Build from source
 
-Building from source gives you the open-source engine under the Apache License 2.0 (`Apache-2.0`), for when you want to change it or contribute to it. The resulting `tenzir` command runs pipelines with `tenzir run`, while official prebuilt packages also include the proprietary deployment service, platform commands (such as `tenzir up` and `tenzir auth login`), and proprietary plugins under our [Terms and Conditions](https://tenzir.com/legal/terms-and-conditions.md). Our guide on [building Tenzir from source](development/build-from-source.md) walks through the build.
+Building from source gives you the open-source pipeline engine core (TQL, the core runtime, and open plugins) under the Apache License 2.0 (`Apache-2.0`), for when you want to modify or contribute to it. That source build runs standalone pipelines locally with `tenzir run`. Official prebuilt `tenzir` binaries, packages, and container images are open-core builds governed by our [Terms and Conditions](https://tenzir.com/legal/terms-and-conditions.md): they add the proprietary deployment service, platform integration (such as `tenzir up` and `tenzir auth login`), and proprietary plugins. Our guide on [building Tenzir from source](development/build-from-source.md) walks through the build.
 
 ## Try a release candidate
 

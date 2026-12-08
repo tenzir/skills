@@ -267,4 +267,6 @@ to_splunk "https://localhost:8088",
 * [Map to CIM](../../guides/normalize/map-to-cim.md)
 * [Splunk](https://tenzir.com/product/integrations/splunk.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

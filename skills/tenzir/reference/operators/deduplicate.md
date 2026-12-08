@@ -198,4 +198,6 @@ The first event has a count of `0`. When the next event with `x: 1` is emitted a
 * [Detect over time windows](../../guides/detect/detect-over-time-windows.md)
 * [Deduplicate events](../../guides/optimize/deduplicate-events.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

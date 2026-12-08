@@ -49,3 +49,5 @@ Read-only:
 
 * `credits_per_hour` (String) What a running hour costs, as a decimal; null where usage has no price.
 * `size` (String) The size, such as `small`.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

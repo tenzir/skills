@@ -363,3 +363,5 @@ This retries transient transport failures and HTTP `429` and `5xx` responses up 
 * [Enrich with threat intel](../../guides/enrich/enrich-with-threat-intel.md)
 * [Use lookup tables](../../guides/enrich/use-lookup-tables.md)
 * [HTTP](https://tenzir.com/product/integrations/http.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

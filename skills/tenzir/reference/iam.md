@@ -86,6 +86,8 @@ In terms of the [permissions in the app](iam.md#permissions-in-the-app), the bui
 
 You can view or export an organization’s audit log on Enterprise, Sovereign, or Provisioned editions if you have the corresponding permission. Tenzir still records audit events on Community Edition, but you can’t view or export them until the organization upgrades to Enterprise.
 
+Tenzir deletes audit events 12 months after they occur on every edition, so organizations upgrading from Community Edition see the last 12 months. Export the log regularly to keep events longer.
+
 ### Recovery access
 
 The platform refuses a change to roles, assignments, or members that would leave no member able to recover the organization. At least one member with a user account must keep these actions:
@@ -228,3 +230,5 @@ The relationships `parent`, `child`, and `consumer` tie deployments to their own
 * [Set up your agent](../guides/set-up-your-agent.md)
 * [API](api.md)
 * [MCP](mcp.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

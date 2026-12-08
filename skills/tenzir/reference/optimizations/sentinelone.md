@@ -200,3 +200,5 @@ Without `query`, comparisons of `timestamp` with times in the filters before any
 ### Warnings
 
 SentinelOne’s warnings, such as the default cap of 1,000 rows, become warnings of the pipeline, as do results that SentinelOne reports as partial, with omitted events, or with discarded array items. The results still arrive.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

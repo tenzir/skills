@@ -122,4 +122,6 @@ to_nats "alerts",
 * [Send to destinations](../../guides/route/send-to-destinations.md)
 * [NATS](https://tenzir.com/product/integrations/nats.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

@@ -119,3 +119,5 @@ to_amazon_security_lake $s3_uri,
 * [`to_s3`](to_s3.md)
 * [Write partitioned files](../../guides/store/write-partitioned-files.md)
 * [Amazon Security Lake](https://tenzir.com/product/integrations/amazon/security-lake.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

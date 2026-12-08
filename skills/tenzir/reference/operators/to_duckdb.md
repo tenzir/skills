@@ -198,3 +198,5 @@ to_duckdb "ocsf.duckdb", table="network_activity", checkpoint_interval=1min
 * [`from_duckdb`](from_duckdb.md)
 * [`to_clickhouse`](to_clickhouse.md)
 * [DuckDB](https://tenzir.com/product/integrations/duckdb.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

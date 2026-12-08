@@ -68,3 +68,5 @@ The operators that Graph takes over run as Graph runs them, which can differ fro
 * Graph compares many directory strings without regard to case, so `displayName == "alice"` also matches `Alice`.
 * The `$top` parameter sets the size of a page, not the number of results. The operator counts the events itself and stops paging once the [`head`](../operators/head.md) has enough.
 * A request that Graph rejects fails the pipeline with the error of Graph, as our explanation of [plan-time diagnostics](../../explanations/transpilation.md#plan-time-decisions-and-diagnostics) describes.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

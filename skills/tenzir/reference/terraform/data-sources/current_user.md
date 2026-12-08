@@ -25,3 +25,5 @@ data "tenzir_current_user" "me" {}
 * `email` (String) The email address, if known.
 * `id` (String) The user ID.
 * `name` (String) The name, if known.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

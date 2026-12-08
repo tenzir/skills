@@ -143,4 +143,6 @@ to_opensearch "localhost:9200", action="create", index="main"
 * [Elasticsearch](https://tenzir.com/product/integrations/elasticsearch.md)
 * [VictoriaLogs](https://tenzir.com/product/integrations/victorialogs.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

@@ -136,4 +136,6 @@ from_google_cloud_storage "gs://security-logs/suricata/**.json" {
 * [`to_google_cloud_storage`](to_google_cloud_storage.md)
 * [Google Cloud Storage](https://tenzir.com/product/integrations/google/cloud-storage.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

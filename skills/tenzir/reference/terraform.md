@@ -166,3 +166,5 @@ The hosted deployment follows the `main` branch of the workspace’s configurati
 * [Add a deployment](../guides/add-a-deployment.md)
 * [IAM](iam.md)
 * [API](api.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

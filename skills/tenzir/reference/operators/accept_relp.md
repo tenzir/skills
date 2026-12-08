@@ -125,3 +125,5 @@ accept_relp "0.0.0.0:2514", tls={
 ```
 
 The [`tls` option](accept_relp.md#tls--record-optional) lists the other TLS fields, such as `min_version` and `ciphers`.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

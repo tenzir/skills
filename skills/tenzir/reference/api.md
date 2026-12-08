@@ -100,3 +100,5 @@ A failed request answers with an HTTP status and a JSON body that names the erro
 | `403`  | The credential is valid, but its permissions don’t allow the action.    |
 | `404`  | The resource doesn’t exist, or the credential may not see it.           |
 | `409`  | The request conflicts with the current state, such as a stale revision. |
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

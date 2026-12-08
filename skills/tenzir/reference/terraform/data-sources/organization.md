@@ -32,3 +32,5 @@ data "tenzir_organization" "acme" {
 * `icon_url` (String) The URL of the organization icon.
 * `member_count` (Number) How many users are members.
 * `name` (String) The display name.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

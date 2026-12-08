@@ -264,3 +264,5 @@ from_clickhouse sql="DESCRIBE TABLE events", tls=false
 * [Read from data stores](../../guides/collect/read-from-data-stores.md)
 * [ClickHouse](https://tenzir.com/product/integrations/clickhouse.md)
 * [nano](https://tenzir.com/product/integrations/nano.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

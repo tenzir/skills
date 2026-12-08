@@ -84,3 +84,5 @@ sort src_ip, -dest_ip
 * [`rare`](rare.md)
 * [`reverse`](reverse.md)
 * [`top`](top.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

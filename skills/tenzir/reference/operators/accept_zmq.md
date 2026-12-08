@@ -72,3 +72,5 @@ accept_zmq "tcp://0.0.0.0:5555", prefix="suricata/" {
 * [`serve_zmq`](serve_zmq.md)
 * [`from_zmq`](from_zmq.md)
 * [ZeroMQ](https://tenzir.com/product/integrations/zeromq.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

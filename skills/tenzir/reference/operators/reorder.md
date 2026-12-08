@@ -85,3 +85,5 @@ Trailing event-time windows already reorder events according to their own `toler
 
 * [Repair out-of-order events](../../guides/shape/repair-out-of-order-events.md)
 * [Replay historical events](../../guides/replay/replay-historical-events.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

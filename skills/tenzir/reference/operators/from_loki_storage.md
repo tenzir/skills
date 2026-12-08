@@ -284,3 +284,5 @@ select timestamp, tenant, labels, line
 * [Query open archives in place](../../guides/search/query-open-archives-in-place.md)
 * [Read from data stores](../../guides/collect/read-from-data-stores.md)
 * [Transpilation](../../explanations/transpilation.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

@@ -90,3 +90,5 @@ ab
 * [`write_lines`](write_lines.md)
 * [`print_ndjson`](../functions/print_ndjson.md)
 * [Graylog](https://tenzir.com/product/integrations/graylog.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

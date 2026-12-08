@@ -164,3 +164,5 @@ output = input.parse_leef()
 * [Parse string fields](../../guides/parse/parse-string-fields.md)
 * [IBM QRadar](https://tenzir.com/product/integrations/qradar.md)
 * [Syslog](https://tenzir.com/product/integrations/syslog.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

@@ -183,4 +183,6 @@ from_amqp "amqp://broker/vhost",
 * [Read from message brokers](../../guides/collect/read-from-message-brokers.md)
 * [AMQP](https://tenzir.com/product/integrations/amqp.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

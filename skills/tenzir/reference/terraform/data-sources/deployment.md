@@ -50,3 +50,5 @@ output "edge_connected" {
 * `source` (String) The source tag of the build it ran when it last connected, such as `src-<hash>`.
 * `upgrade_image` (String) The image the platform starts deployments on, when this deployment runs an older build; null when it runs that build or a later one, or the platform cannot tell.
 * `version` (String) The version it reported when it last connected.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

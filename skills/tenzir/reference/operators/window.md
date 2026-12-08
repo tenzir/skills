@@ -334,3 +334,5 @@ where failures >= 20
 * [Detect over time windows](../../guides/detect/detect-over-time-windows.md)
 * [Repair out-of-order events](../../guides/shape/repair-out-of-order-events.md)
 * [Learn idiomatic TQL](../../tutorials/learn-idiomatic-tql.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

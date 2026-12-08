@@ -26,10 +26,6 @@ from_iceberg table:string, catalog=string,
 
 The `from_iceberg` operator reads events from an [Apache Iceberg](https://iceberg.apache.org) table through a REST catalog. It reads Parquet and Avro data files directly from the table’s object store, matches columns by Iceberg field ID across schema evolution, and applies Iceberg v2 Merge-on-Read delete files. You can query the current snapshot, travel to an earlier snapshot or named reference, scan a bounded range of incremental appends, or tail newly committed snapshots continuously.
 
-Experimental
-
-This operator is experimental. Its arguments, type mappings, and incremental scan behavior may change in future releases.
-
 ### `table: string`
 
 The identifier of the table in the form `namespace.table_name`. Additional dots address nested namespaces, for example `prod.security.ocsf`.
@@ -320,3 +316,5 @@ where severity_id >= 4
 * [Apache Iceberg](https://tenzir.com/product/integrations/iceberg.md)
 * [AWS Glue](https://tenzir.com/product/integrations/amazon/glue.md)
 * [Cloud Lakehouse](https://tenzir.com/product/integrations/google/cloud-lakehouse.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

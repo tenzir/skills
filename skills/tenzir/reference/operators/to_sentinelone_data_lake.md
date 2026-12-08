@@ -136,4 +136,6 @@ If you already have structured data in Tenzir, prefer sending structured data, a
 * [`from_sentinelone_data_lake`](from_sentinelone_data_lake.md)
 * [SentinelOne Data Lake](https://tenzir.com/product/integrations/sentinelone-data-lake.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

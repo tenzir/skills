@@ -196,3 +196,5 @@ read_grok $pattern, infer_types=true
 ## See Also
 
 * [`parse_grok`](../functions/parse_grok.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

@@ -222,3 +222,5 @@ publish "windows"
 * [Microsoft Windows Event Forwarding](https://tenzir.com/product/integrations/microsoft/windows-event-forwarding.md)
 * [Microsoft Windows Event Collector](https://tenzir.com/product/integrations/microsoft/windows-event-collector.md)
 * [Microsoft Windows Event Logs](https://tenzir.com/product/integrations/microsoft/windows-event-logs.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

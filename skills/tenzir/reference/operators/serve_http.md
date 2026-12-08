@@ -106,3 +106,5 @@ serve_http "0.0.0.0:8443",
 * [`to_http`](to_http.md)
 * [Expose data as a server](../../guides/route/expose-data-as-server.md)
 * [HTTP](https://tenzir.com/product/integrations/http.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

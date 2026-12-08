@@ -47,3 +47,5 @@ from_unix_socket "/run/collector.sock" {
 * [`accept_unix_socket`](accept_unix_socket.md)
 * [`from_tcp`](from_tcp.md)
 * [File](https://tenzir.com/product/integrations/file.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

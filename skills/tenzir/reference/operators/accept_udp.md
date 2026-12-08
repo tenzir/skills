@@ -93,3 +93,5 @@ select data
 
 * [`to_udp`](to_udp.md)
 * [UDP](https://tenzir.com/product/integrations/udp.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

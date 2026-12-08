@@ -62,3 +62,5 @@ Import an existing object with [`terraform import`](https://developer.hashicorp.
 # An ID or a slug.
 terraform import tenzir_organization.demo demo
 ```
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

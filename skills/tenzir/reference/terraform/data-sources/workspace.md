@@ -36,3 +36,5 @@ data "tenzir_workspace" "default" {
 
 * `icon_url` (String) The URL of the workspace icon.
 * `name` (String) The display name.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

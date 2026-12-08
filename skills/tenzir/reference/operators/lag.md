@@ -142,3 +142,5 @@ The input deliberately places each host’s events out of timestamp order. The `
 
 * [Detect over time windows](../../guides/detect/detect-over-time-windows.md)
 * [`reorder`](reorder.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

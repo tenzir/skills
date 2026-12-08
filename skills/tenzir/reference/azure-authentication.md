@@ -158,7 +158,7 @@ The [`from_microsoft_graph`](operators/from_microsoft_graph.md) operator uses an
 
 ## Azure Log Analytics queries
 
-The experimental [`from_azure_log_analytics`](operators/from_azure_log_analytics.md) operator requires an `azure_auth` record with `tenant_id`, `client_id`, and `client_secret`. It also accepts `scope` and `authority`; the default scope is `https://api.loganalytics.io/.default`. This differs from the Logs Ingestion API scope used by [`to_azure_log_analytics`](operators/to_azure_log_analytics.md).
+The [`from_azure_log_analytics`](operators/from_azure_log_analytics.md) operator requires an `azure_auth` record with `tenant_id`, `client_id`, and `client_secret`. It also accepts `scope` and `authority`; the default scope is `https://api.loganalytics.io/.default`. This differs from the Logs Ingestion API scope used by [`to_azure_log_analytics`](operators/to_azure_log_analytics.md).
 
 Grant the application query access to the target workspace, for example with the **Log Analytics Reader** role. The query operator doesn’t support ambient credentials or `web_identity`. It uses the shared client-credentials token provider rather than the Azure SDK credential chain.
 
@@ -166,3 +166,5 @@ Grant the application query access to the target workspace, for example with the
 
 * [AWS Authentication](aws-authentication.md)
 * [Azure Blob Storage](https://tenzir.com/product/integrations/microsoft/azure-blob-storage.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

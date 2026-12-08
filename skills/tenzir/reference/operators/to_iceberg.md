@@ -24,9 +24,9 @@ to_iceberg table:string, catalog=string,
 
 The `to_iceberg` operator appends events to an [Apache Iceberg](https://iceberg.apache.org) table. It talks to an Iceberg REST catalog for table metadata and writes Zstandard-compressed Parquet data files with field IDs and per-column metrics directly to the table’s object store. Every data file carries the table schema used to open it. Missing columns are written as typed nulls, including nested structs. Batches with different sets of populated fields can share a file without causing an early rotation. Closed files become visible when a snapshot commits. Commits verify that they landed and retry on top of concurrent updates.
 
-Experimental
+Uncommitted events
 
-This operator is experimental. Without a replayable source and checkpoint recovery, a crash can lose events that have not yet been committed. The rotation timeout is not a strict bound on that exposure window. See [Commits and visibility](to_iceberg.md#commits-and-visibility).
+Without a replayable source and checkpoint recovery, a crash can lose events that have not yet been committed. The rotation timeout is not a strict bound on that exposure window. See [Commits and visibility](to_iceberg.md#commits-and-visibility).
 
 ### `table: string`
 
@@ -284,3 +284,5 @@ to_iceberg "lake.events",
 * [Apache Iceberg](https://tenzir.com/product/integrations/iceberg.md)
 * [AWS Glue](https://tenzir.com/product/integrations/amazon/glue.md)
 * [Cloud Lakehouse](https://tenzir.com/product/integrations/google/cloud-lakehouse.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

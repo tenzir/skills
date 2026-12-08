@@ -160,3 +160,5 @@ to_redis "user:" + user, command="hset", field=attribute, message=value
 * [Send to destinations](../../guides/route/send-to-destinations.md)
 * [Redis](https://tenzir.com/product/integrations/redis.md)
 * [D4 Project](https://tenzir.com/product/integrations/d4.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

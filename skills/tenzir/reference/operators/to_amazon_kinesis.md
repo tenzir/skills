@@ -170,4 +170,6 @@ to_amazon_kinesis "security-events",
 * [Send to destinations](../../guides/route/send-to-destinations.md)
 * [Amazon Kinesis](https://tenzir.com/product/integrations/amazon/kinesis.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

@@ -86,3 +86,5 @@ The operators that CloudWatch takes over run as CloudWatch runs them, which can 
 * A limit counts the events that CloudWatch returns for the request.
 * Live Tail may sample the matching events when they arrive too fast, which the operator reports as a warning.
 * A request that CloudWatch rejects fails the pipeline with the error of CloudWatch, as our explanation of [plan-time diagnostics](../../explanations/transpilation.md#plan-time-decisions-and-diagnostics) describes.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

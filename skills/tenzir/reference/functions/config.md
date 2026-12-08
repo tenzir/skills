@@ -52,3 +52,5 @@ select flag = $flags.get(country, "unknown")
 * [`env`](env.md)
 * [`secret`](secret.md)
 * [`version`](version.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

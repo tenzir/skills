@@ -86,3 +86,5 @@ serve_tcp "0.0.0.0:8443", tls={certfile: "cert.pem", keyfile: "key.pem"} {
 * [`from_tcp`](from_tcp.md)
 * [`to_tcp`](to_tcp.md)
 * [TCP](https://tenzir.com/product/integrations/tcp.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

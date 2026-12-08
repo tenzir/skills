@@ -160,3 +160,5 @@ head 20
 * [`to_axiom`](to_axiom.md)
 * [Axiom](https://tenzir.com/product/integrations/axiom.md)
 * [Axiom](../optimizations/axiom.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

@@ -160,3 +160,5 @@ this = decapsulate(this)
 * [Read from message brokers](../../guides/collect/read-from-message-brokers.md)
 * [Redis](https://tenzir.com/product/integrations/redis.md)
 * [D4 Project](https://tenzir.com/product/integrations/d4.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

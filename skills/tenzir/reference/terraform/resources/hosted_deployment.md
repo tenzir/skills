@@ -75,3 +75,5 @@ Import an existing object with [`terraform import`](https://developer.hashicorp.
 # <organization>/<workspace>/<deployment>, the first two each an ID or a slug.
 terraform import tenzir_hosted_deployment.cloud acme/soc/0b3c5d1e-7f8a-4b2c-9d0e-1f2a3b4c5d6e
 ```
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

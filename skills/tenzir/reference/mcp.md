@@ -98,3 +98,5 @@ An agent connected via MCP therefore needs no skills installed.
 ### Feedback
 
 The `send_feedback` tool sends the Tenzir team an anonymous report about what worked and what didn’t. Your client shows you the report to edit or decline before it goes out.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

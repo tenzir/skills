@@ -63,4 +63,6 @@ to_google_cloud_pubsub project_id="amazing-project-123456", topic_id="alerts-top
 * [`from_google_cloud_pubsub`](from_google_cloud_pubsub.md)
 * [Google Cloud Pub/Sub](https://tenzir.com/product/integrations/google/cloud-pubsub.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

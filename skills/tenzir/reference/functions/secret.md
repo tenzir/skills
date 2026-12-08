@@ -61,3 +61,5 @@ Tenzir stores the string `"***"` instead of the secret and emits a warning. Pass
 
 * [`config`](config.md)
 * [`env`](env.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

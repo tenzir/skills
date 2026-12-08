@@ -128,6 +128,10 @@ Write and run tests for your pipelines and packages, with fixtures, custom runne
 
 Invite members and give them the roles they need, limit what scripts and AI agents may do, protect production branches, and remove access you no longer trust.
 
+#### [Manage billing](guides/manage-billing.md)
+
+Switch plans, manage your payment method and billing details, buy credit packs, set a monthly budget, download invoices, and resolve failed payments in the Tenzir Platform.
+
 ### Collect
 
 #### [Overview](guides/collect.md)
@@ -350,7 +354,7 @@ Install TQL language extensions for syntax highlighting in your editor
 
 #### [Build from source](guides/development/build-from-source.md)
 
-Tenzir uses CMake as build system with a C++23 compiler.
+Building from GitHub compiles the open-source pipeline execution engine core (TQL, the core runtime, and open plugins) under the Apache License 2.0 (Apache-2.0) for running standalone local pipelines with tenzir run.
 
 ### Other
 
@@ -551,6 +555,10 @@ The platform’s MCP server lets an AI agent do what you do in the app, with you
 #### [CLI](reference/cli.md)
 
 The tenzir command runs pipelines on your machine and on your deployments, runs a deployment on your machine, and does everything the platform offers from a terminal, under the same permissions as the app, the API, and the MCP server.
+
+#### [Stability](reference/stability.md)
+
+Every reference page states how far you can rely on what it describes, so you know before you build on an operator, a command, or an API whether its interface may still change.
 
 ### API
 

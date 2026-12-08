@@ -66,3 +66,5 @@ to_zmq "tcp://collector.example.com:5555", encoding="ndjson", prefix=f"{source}/
 * [`accept_zmq`](accept_zmq.md)
 * [`to_zmq`](to_zmq.md)
 * [ZeroMQ](https://tenzir.com/product/integrations/zeromq.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

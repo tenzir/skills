@@ -482,3 +482,5 @@ tenzir package search --rev main
 ### Packages in the app
 
 The **Packages** page of the app makes the same changes as `package add`, `package update`, `package remove`, and `package lock`, in your draft of the selected branch, which you then review and commit. Picking a package’s latest version writes a caret requirement, and picking an older one writes an exact requirement with `=`. Our guide on [installing a package](../guides/manage-packages.md#add-a-package) shows the page.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

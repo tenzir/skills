@@ -195,3 +195,5 @@ from_hydrolix "https://acme.hydrolix.live",
 
 * [`to_hydrolix`](to_hydrolix.md)
 * [Hydrolix](https://tenzir.com/product/integrations/hydrolix.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

@@ -67,3 +67,5 @@ Import an existing object with [`terraform import`](https://developer.hashicorp.
 # <organization ID or slug>/<endpoint ID>
 terraform import tenzir_ingest_endpoint.webhooks acme/01a1a206-0623-7ac3-b6c8-7cbce7b57de2
 ```
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

@@ -107,4 +107,6 @@ each $tenant=tenant {
 * [Fetch via HTTP and APIs](../../guides/collect/fetch-via-http-and-apis.md)
 * [Fan out with subpipelines](../../guides/route/fan-out-with-subpipelines.md)
 
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
+
 Parallelizable: a parallel pipeline may run this operator on several cores at once.

@@ -172,3 +172,5 @@ from_file "input.yaml" {
 * [`write_yaml`](write_yaml.md)
 * [`parse_yaml`](../functions/parse_yaml.md)
 * [`print_yaml`](../functions/print_yaml.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

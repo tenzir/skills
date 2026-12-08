@@ -200,3 +200,5 @@ output.dur = output.dur * 1s
 
 * [`read_grok`](../operators/read_grok.md)
 * [Parse string fields](../../guides/parse/parse-string-fields.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

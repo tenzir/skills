@@ -32,12 +32,12 @@ Pick where your deployment runs:
 
 Tenzir runs hosted deployments in Google Cloud or AWS, in these regions:
 
-| Cloud        | Regions                                               |
-| ------------ | ----------------------------------------------------- |
-| Google Cloud | `europe-west3` (Frankfurt), `us-central1` (Iowa)      |
-| AWS          | `eu-central-1` (Frankfurt), `us-east-1` (N. Virginia) |
+| Cloud        | Regions                                                                  |
+| ------------ | ------------------------------------------------------------------------ |
+| Google Cloud | `europe-west3` (Frankfurt), `us-central1` (Iowa), `asia-south1` (Mumbai) |
+| AWS          | `eu-central-1` (Frankfurt), `us-east-1` (N. Virginia)                    |
 
-A type costs the same credits per hour in both clouds. AWS requires Enterprise, and offers no Tiny type, because its smallest suitable machine is larger than Tiny. The app, `tenzir deployment types`, and your agent list the clouds, regions, and types that your organization can use.
+A type costs the same credits per hour in every cloud and region. AWS requires Enterprise, and offers no Tiny type, because its smallest suitable machine is larger than Tiny. The app, `tenzir deployment types`, and your agent list the clouds, regions, and types that your organization can use.
 
 Place a Tenzir-hosted deployment in the cloud and region where your data is emitted or stored, such as the region of the bucket or message broker it reads from. Your cloud provider bills egress fees for data that leaves its region, so a deployment next to its data avoids those fees and reads it with lower latency. The same applies to [ingest endpoints](collect/receive-events-with-ingest-endpoints.md): a deployment reads only the endpoints in its own cloud and region.
 
@@ -295,7 +295,9 @@ Change the type of a Tenzir-hosted deployment when it needs more or less capacit
 
   The `update` command follows the restart until the deployment is back. Add `-d` to return right away.
 
-The deployment accrues the rate of its new type from the change (Community supports sizes up to Medium; Large and X-Large require Enterprise). A deployment that the organization’s usage limit suspended resumes only when you resume it, with **Resume deployment** on its page or `tenzir deployment resume edge-1`.
+The deployment accrues the rate of its new type from the change (Community supports sizes up to Medium; Large and X-Large require Enterprise).
+
+Some usage suspensions clear automatically once the underlying condition ends: a self-hosted deployment paused at the daily Community ingress allowance resumes at the next UTC day, an Enterprise Tenzir-hosted deployment paused by the hosted fair-use egress limit currently resumes automatically at the next UTC day, and a Tenzir-hosted deployment paused solely for an overdue invoice resumes once payment succeeds. Suspensions caused by exhausted or expired Community credits, the Community hosted fair-use egress limit, an Enterprise monthly budget, or resources above plan limits after a downgrade remain paused until you resolve the restriction and select **Resume deployment** on the deployment’s page or run `tenzir deployment resume edge-1`. See our guide on [managing billing](manage-billing.md) for details.
 
 ## Set environment variables of a Tenzir-hosted deployment
 

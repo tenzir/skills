@@ -115,3 +115,5 @@ An empty file, an empty `dependencies:`, or no `package.yaml` at all lists no pa
 Tenzir tells the two manifests apart by one key: a `package.yaml` with a `name` is a package’s, and one without is a configuration’s. A package’s manifest therefore needs a `name`, and a configuration’s must not have one.
 
 Where the manifest sits decides what it belongs to. The [package commands](cli.md#where-the-package-commands-work) and `tenzir run` start at the current directory and take the nearest `package.yaml` at or above it. A package’s manifest directly under the `packages/` folder of a configuration belongs to that configuration. Any other package’s manifest is a root of its own, with a lock of its own.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

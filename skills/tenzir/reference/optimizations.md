@@ -254,3 +254,5 @@ Supported bucket widths and server version requirements
 * Fractions of a second, such as `250ms` (KQL): whole multiples of 100 nanoseconds that divide the time from 0001-01-01 to the epoch.
 
 Time buckets align to the epoch in UTC, including before 1970. Calendar widths (multiples of a week or a month) always run in Tenzir.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

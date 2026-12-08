@@ -158,3 +158,5 @@ Every query sends `defaultLimit: 50000` (Axiom’s base single-query row cap). T
 ### Time window
 
 The `start` and `end` options are sent in the request body as `startTime` and `endTime`. A pushed `where _time` filter that is disjoint with `start` and `end` fails with Axiom’s HTTP `400` error.
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

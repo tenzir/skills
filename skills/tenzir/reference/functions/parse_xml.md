@@ -377,3 +377,5 @@ output = xml.parse_xml(xpath="/record", key_attr="name")
 * [`parse_json`](parse_json.md)
 * [`parse_yaml`](parse_yaml.md)
 * [Microsoft Windows Event Logs](https://tenzir.com/product/integrations/microsoft/windows-event-logs.md)
+
+Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
