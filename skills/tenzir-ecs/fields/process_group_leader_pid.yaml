@@ -10,5 +10,5 @@ name: pid
 original_fieldset: process
 otel:
 - relation: match
-  stability: development
+  stability: release_candidate
 type: long

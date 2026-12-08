@@ -4486,6 +4486,12 @@ fields:
   type: keyword
   description: Human-readable name of the GenAI agent provided by the application.
   beta: This field is beta and subject to change.
+- name: gen_ai.conversation.id
+  path: fields/gen_ai_conversation_id.yaml
+  fieldset: gen_ai
+  type: keyword
+  description: The unique identifier for a conversation.
+  beta: This field is beta and subject to change.
 - name: gen_ai.input.messages
   path: fields/gen_ai_input_messages.yaml
   fieldset: gen_ai
@@ -4642,11 +4648,41 @@ fields:
   type: keyword
   description: Name of the tool utilized by the agent.
   beta: This field is beta and subject to change.
+- name: gen_ai.tool.source.address
+  path: fields/gen_ai_tool_source_address.yaml
+  fieldset: gen_ai
+  type: keyword
+  description: The address of the source the tool came from, when the source is addressable, such as the URL of an MCP server.
+  beta: This field is beta and subject to change.
+- name: gen_ai.tool.source.name
+  path: fields/gen_ai_tool_source_name.yaml
+  fieldset: gen_ai
+  type: keyword
+  description: The name of the source the tool came from, such as an MCP server name.
+  beta: This field is beta and subject to change.
+- name: gen_ai.tool.source.type
+  path: fields/gen_ai_tool_source_type.yaml
+  fieldset: gen_ai
+  type: keyword
+  description: The type of the source the tool came from, such as an MCP server or a gateway target.
+  beta: This field is beta and subject to change.
 - name: gen_ai.tool.type
   path: fields/gen_ai_tool_type.yaml
   fieldset: gen_ai
   type: keyword
   description: Type of the tool utilized by the agent
+  beta: This field is beta and subject to change.
+- name: gen_ai.usage.cache_read.input_tokens
+  path: fields/gen_ai_usage_cache_read_input_tokens.yaml
+  fieldset: gen_ai
+  type: long
+  description: The number of input tokens served from a provider-managed cache.
+  beta: This field is beta and subject to change.
+- name: gen_ai.usage.cache_write.input_tokens
+  path: fields/gen_ai_usage_cache_write_input_tokens.yaml
+  fieldset: gen_ai
+  type: long
+  description: The number of input tokens written to a provider-managed cache.
   beta: This field is beta and subject to change.
 - name: gen_ai.usage.input_tokens
   path: fields/gen_ai_usage_input_tokens.yaml
@@ -10692,6 +10728,13 @@ fields:
   type: keyword
   description: Name of the service.
   original_fieldset: service
+- name: service.origin.namespace
+  path: fields/service_origin_namespace.yaml
+  fieldset: service
+  type: keyword
+  description: Namespace grouping service.name values by team, product, or business unit.
+  original_fieldset: service
+  beta: This field is beta and subject to change.
 - name: service.origin.node.name
   path: fields/service_origin_node_name.yaml
   fieldset: service
@@ -11185,6 +11228,13 @@ fields:
   type: keyword
   description: Name of the service.
   original_fieldset: service
+- name: service.target.namespace
+  path: fields/service_target_namespace.yaml
+  fieldset: service
+  type: keyword
+  description: Namespace grouping service.name values by team, product, or business unit.
+  original_fieldset: service
+  beta: This field is beta and subject to change.
 - name: service.target.node.name
   path: fields/service_target_node_name.yaml
   fieldset: service

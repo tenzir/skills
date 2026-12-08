@@ -1,0 +1,16 @@
+field: gen_ai.tool.source.type
+fieldset: gen_ai
+beta: This field is beta and subject to change.
+dashed_name: gen-ai-tool-source-type
+description: 'The type of the source the tool came from. This describes where the tool was offered from, not how it executes (see `gen_ai.tool.type`). `mcp_server`: an MCP server. `gateway_target`: a target behind a tool gateway. `registry`: an entry in a tool registry. `inline`: the tool definition was sent in the request itself (for example a function tool declared in the request''s tool list), so no external source offered it. `gen_ai.tool.source.type` and `gen_ai.tool.type` vary independently: for example, `fetch_order_details` is a `function` tool (`gen_ai.tool.type`) offered by a `gateway_target` (`gen_ai.tool.source.type`), and `Slack` is an `extension` tool offered by an `mcp_server`.'
+example: mcp_server
+expected_values:
+- mcp_server
+- gateway_target
+- registry
+- inline
+flat_name: gen_ai.tool.source.type
+ignore_above: 1024
+level: extended
+name: tool.source.type
+type: keyword

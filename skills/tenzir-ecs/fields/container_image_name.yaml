@@ -8,5 +8,5 @@ level: extended
 name: image.name
 otel:
 - relation: match
-  stability: development
+  stability: stable
 type: keyword

@@ -127,7 +127,7 @@ Network events are not only limited to using `related.ip`. If hostnames or other
 
 ### Categorization using event fields [_categorization_using_event_fields]
 
-When considering the [event categorization fields](https://github.com/elastic/ecs/blob/401807e0547301525acd28c4fb667203fec66d59/docs/reference/ecs-category-field-values-reference.md), the `category` and `type` fields are populated using their respective allowed values which best classify the source network event.
+When considering the [event categorization fields](https://github.com/elastic/ecs/blob/275f65aabcd2c9ffbb6d6fd47b4e8f60d3145662/docs/reference/ecs-category-field-values-reference.md), the `category` and `type` fields are populated using their respective allowed values which best classify the source network event.
 
 ```json
   "event": {

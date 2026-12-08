@@ -14,5 +14,5 @@ name: node.name
 otel:
 - attribute: service.instance.id
   relation: equivalent
-  stability: development
+  stability: stable
 type: keyword

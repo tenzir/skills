@@ -6,4 +6,8 @@ example: '2016-05-23T08:05:34.853Z'
 flat_name: process.start
 level: extended
 name: start
+otel:
+- attribute: process.creation.time
+  relation: equivalent
+  stability: release_candidate
 type: date

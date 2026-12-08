@@ -708,6 +708,11 @@ fields:
   type: keyword
   description: Name of the service.
   original_fieldset: service
+- name: service.origin.namespace
+  type: keyword
+  description: Namespace grouping service.name values by team, product, or business unit.
+  original_fieldset: service
+  beta: This field is beta and subject to change.
 - name: service.origin.node.name
   type: keyword
   description: Name of the service node.
@@ -1069,6 +1074,11 @@ fields:
   type: keyword
   description: Name of the service.
   original_fieldset: service
+- name: service.target.namespace
+  type: keyword
+  description: Namespace grouping service.name values by team, product, or business unit.
+  original_fieldset: service
+  beta: This field is beta and subject to change.
 - name: service.target.node.name
   type: keyword
   description: Name of the service node.

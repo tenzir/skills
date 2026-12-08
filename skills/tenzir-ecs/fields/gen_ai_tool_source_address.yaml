@@ -1,0 +1,11 @@
+field: gen_ai.tool.source.address
+fieldset: gen_ai
+beta: This field is beta and subject to change.
+dashed_name: gen-ai-tool-source-address
+description: The address of the source the tool came from, when the source is addressable, such as the URL of an MCP server.
+example: https://api.githubcopilot.com/mcp/; https://mcp.snag.ac/mcp
+flat_name: gen_ai.tool.source.address
+ignore_above: 1024
+level: extended
+name: tool.source.address
+type: keyword

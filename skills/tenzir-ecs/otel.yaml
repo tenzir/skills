@@ -26,17 +26,17 @@ fields:
       name: container.cpu.usage
       stability: development
   container.id:
-    match: development
+    match: stable
   container.image.hash.all:
     equivalent:
       attribute: container.image.repo_digests
-      stability: development
+      stability: stable
   container.image.name:
-    match: development
+    match: stable
   container.image.tag:
     equivalent:
       attribute: container.image.tags
-      stability: development
+      stability: stable
   container.labels:
     related:
       attribute: container.label
@@ -44,7 +44,7 @@ fields:
   container.memory.usage:
     metric:
       name: container.memory.usage
-      stability: development
+      stability: release_candidate
   container.name:
     match: development
   container.runtime:
@@ -87,6 +87,10 @@ fields:
       stability: stable
   error.type:
     match: stable
+  event.original:
+    equivalent:
+      attribute: log.record.original
+      stability: development
   faas.coldstart:
     match: development
   faas.execution:
@@ -157,6 +161,8 @@ fields:
     match: development
   gen_ai.agent.name:
     match: development
+  gen_ai.conversation.id:
+    match: development
   gen_ai.input.messages:
     match: development
   gen_ai.operation.name:
@@ -197,8 +203,6 @@ fields:
     match: development
   gen_ai.system_instructions:
     match: development
-  gen_ai.token.type:
-    match: development
   gen_ai.tool.call.arguments:
     match: development
   gen_ai.tool.call.id:
@@ -210,6 +214,10 @@ fields:
   gen_ai.tool.name:
     match: development
   gen_ai.tool.type:
+    match: development
+  gen_ai.usage.cache_read.input_tokens:
+    match: development
+  gen_ai.usage.cache_write.input_tokens:
     match: development
   gen_ai.usage.input_tokens:
     match: development
@@ -297,7 +305,7 @@ fields:
   labels:
     related:
     - attribute: k8s.pod.label
-      stability: development
+      stability: stable
     - attribute: container.label
       stability: development
   log.file.path:
@@ -320,45 +328,65 @@ fields:
   process.args:
     equivalent:
       attribute: process.command_args
-      stability: development
+      stability: release_candidate
   process.args_count:
-    match: development
+    match: release_candidate
   process.command_line:
-    match: development
+    match: release_candidate
+  process.end:
+    equivalent:
+      attribute: process.exit.time
+      stability: release_candidate
   process.executable:
     equivalent:
       attribute: process.executable.path
-      stability: development
+      stability: release_candidate
+  process.exit_code:
+    equivalent:
+      attribute: process.exit.code
+      stability: release_candidate
   process.group_leader.pid:
-    match: development
+    match: release_candidate
   process.interactive:
-    match: development
+    match: release_candidate
+  process.name:
+    related:
+      attribute: process.executable.name
+      stability: release_candidate
+  process.parent.pid:
+    equivalent:
+      attribute: process.parent_pid
+      stability: release_candidate
   process.pid:
-    match: development
+    match: release_candidate
   process.real_user.id:
-    match: development
+    match: release_candidate
   process.real_user.name:
-    match: development
+    match: release_candidate
   process.saved_user.id:
-    match: development
+    match: release_candidate
   process.saved_user.name:
-    match: development
+    match: release_candidate
   process.session_leader.pid:
-    match: development
+    match: release_candidate
+  process.start:
+    equivalent:
+      attribute: process.creation.time
+      stability: release_candidate
   process.title:
-    match: development
+    match: release_candidate
   process.uptime:
     metric:
       name: process.uptime
-      stability: development
+      stability: release_candidate
   process.user.id:
-    match: development
+    match: release_candidate
   process.user.name:
-    match: development
+    match: release_candidate
   process.vpid:
-    match: development
+    match: release_candidate
   process.working_directory:
-    match: development
+    match: release_candidate
   related.hash:
     not_applicable: true
   related.hosts:
@@ -374,13 +402,13 @@ fields:
   service.environment:
     equivalent:
       attribute: deployment.environment.name
-      stability: development
+      stability: stable
   service.name:
     match: stable
   service.node.name:
     equivalent:
       attribute: service.instance.id
-      stability: development
+      stability: stable
   service.version:
     match: stable
   source.address:
@@ -487,5 +515,9 @@ fields:
     match: development
   user_agent.original:
     match: stable
+  user_agent.os.name:
+    match: development
+  user_agent.os.version:
+    match: development
   user_agent.version:
     match: development

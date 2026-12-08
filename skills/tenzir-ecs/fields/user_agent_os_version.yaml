@@ -8,4 +8,7 @@ ignore_above: 1024
 level: extended
 name: version
 original_fieldset: os
+otel:
+- relation: match
+  stability: development
 type: keyword

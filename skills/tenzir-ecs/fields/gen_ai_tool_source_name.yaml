@@ -1,0 +1,11 @@
+field: gen_ai.tool.source.name
+fieldset: gen_ai
+beta: This field is beta and subject to change.
+dashed_name: gen-ai-tool-source-name
+description: The name of the source the tool came from, such as an MCP server name, a gateway target or a registry id. Identifies where a tool was offered from, as opposed to `gen_ai.tool.name`, which identifies the tool itself. Not set for `inline` tools, which have no external source.
+example: github; LambdaUsingSDK; ac.snag/snag
+flat_name: gen_ai.tool.source.name
+ignore_above: 1024
+level: extended
+name: tool.source.name
+type: keyword

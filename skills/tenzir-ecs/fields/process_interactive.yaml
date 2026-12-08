@@ -12,5 +12,5 @@ level: extended
 name: interactive
 otel:
 - relation: match
-  stability: development
+  stability: release_candidate
 type: boolean

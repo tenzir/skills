@@ -11,6 +11,6 @@ normalize:
 otel:
 - attribute: container.image.tags
   relation: equivalent
-  stability: development
+  stability: stable
 synthetic_source_keep: none
 type: keyword

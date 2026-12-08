@@ -13,4 +13,8 @@ multi_fields:
   name: text
   type: match_only_text
 name: name
+otel:
+- attribute: process.executable.name
+  relation: related
+  stability: release_candidate
 type: keyword

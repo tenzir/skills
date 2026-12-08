@@ -8,4 +8,8 @@ format: string
 level: core
 name: pid
 original_fieldset: process
+otel:
+- attribute: process.parent_pid
+  relation: equivalent
+  stability: release_candidate
 type: long

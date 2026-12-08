@@ -8,6 +8,6 @@ name: memory.usage
 otel:
 - metric: container.memory.usage
   relation: metric
-  stability: development
+  stability: release_candidate
 scaling_factor: 1000
 type: scaled_float

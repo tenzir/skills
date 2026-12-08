@@ -20,6 +20,10 @@ fields:
   type: keyword
   description: Human-readable name of the GenAI agent provided by the application.
   beta: This field is beta and subject to change.
+- name: gen_ai.conversation.id
+  type: keyword
+  description: The unique identifier for a conversation.
+  beta: This field is beta and subject to change.
 - name: gen_ai.input.messages
   type: flattened
   description: The chat history provided to the model as an input.
@@ -124,9 +128,29 @@ fields:
   type: keyword
   description: Name of the tool utilized by the agent.
   beta: This field is beta and subject to change.
+- name: gen_ai.tool.source.address
+  type: keyword
+  description: The address of the source the tool came from, when the source is addressable, such as the URL of an MCP server.
+  beta: This field is beta and subject to change.
+- name: gen_ai.tool.source.name
+  type: keyword
+  description: The name of the source the tool came from, such as an MCP server name.
+  beta: This field is beta and subject to change.
+- name: gen_ai.tool.source.type
+  type: keyword
+  description: The type of the source the tool came from, such as an MCP server or a gateway target.
+  beta: This field is beta and subject to change.
 - name: gen_ai.tool.type
   type: keyword
   description: Type of the tool utilized by the agent
+  beta: This field is beta and subject to change.
+- name: gen_ai.usage.cache_read.input_tokens
+  type: long
+  description: The number of input tokens served from a provider-managed cache.
+  beta: This field is beta and subject to change.
+- name: gen_ai.usage.cache_write.input_tokens
+  type: long
+  description: The number of input tokens written to a provider-managed cache.
   beta: This field is beta and subject to change.
 - name: gen_ai.usage.input_tokens
   type: long

@@ -8,7 +8,4 @@ flat_name: gen_ai.token.type
 ignore_above: 1024
 level: extended
 name: token.type
-otel:
-- relation: match
-  stability: development
 type: keyword

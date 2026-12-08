@@ -9,5 +9,5 @@ level: core
 name: pid
 otel:
 - relation: match
-  stability: development
+  stability: release_candidate
 type: long

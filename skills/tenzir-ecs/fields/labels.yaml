@@ -14,7 +14,7 @@ object_type: keyword
 otel:
 - attribute: k8s.pod.label
   relation: related
-  stability: development
+  stability: stable
 - attribute: container.label
   relation: related
   stability: development

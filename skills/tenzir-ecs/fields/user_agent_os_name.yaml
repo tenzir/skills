@@ -12,4 +12,7 @@ multi_fields:
   type: match_only_text
 name: name
 original_fieldset: os
+otel:
+- relation: match
+  stability: development
 type: keyword

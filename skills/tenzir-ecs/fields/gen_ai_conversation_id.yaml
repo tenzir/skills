@@ -1,0 +1,14 @@
+field: gen_ai.conversation.id
+fieldset: gen_ai
+beta: This field is beta and subject to change.
+dashed_name: gen-ai-conversation-id
+description: The unique identifier for a conversation (session, thread), used to store and correlate messages within this conversation.
+example: conv_5j66UpCpwteGg4YSxUnt7lPY
+flat_name: gen_ai.conversation.id
+ignore_above: 1024
+level: extended
+name: conversation.id
+otel:
+- relation: match
+  stability: development
+type: keyword

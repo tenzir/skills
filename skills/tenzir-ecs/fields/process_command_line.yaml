@@ -14,5 +14,5 @@ multi_fields:
 name: command_line
 otel:
 - relation: match
-  stability: development
+  stability: release_candidate
 type: wildcard

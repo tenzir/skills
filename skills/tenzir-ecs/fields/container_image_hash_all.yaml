@@ -12,5 +12,5 @@ normalize:
 otel:
 - attribute: container.image.repo_digests
   relation: equivalent
-  stability: development
+  stability: stable
 type: keyword

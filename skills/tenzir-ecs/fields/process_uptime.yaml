@@ -9,5 +9,5 @@ name: uptime
 otel:
 - metric: process.uptime
   relation: metric
-  stability: development
+  stability: release_candidate
 type: long

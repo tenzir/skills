@@ -124,7 +124,7 @@ fields:
   example: 2048
 - name: x509.serial_number
   type: keyword
-  description: Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.
+  description: Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.
   template_field: true
   example: 55FBB9C7DEBF09809D12CCAA
   ignore_above: 1024

@@ -8,4 +8,8 @@ example: 137
 flat_name: process.exit_code
 level: extended
 name: exit_code
+otel:
+- attribute: process.exit.code
+  relation: equivalent
+  stability: release_candidate
 type: long

@@ -8,5 +8,5 @@ level: core
 name: id
 otel:
 - relation: match
-  stability: development
+  stability: stable
 type: keyword
