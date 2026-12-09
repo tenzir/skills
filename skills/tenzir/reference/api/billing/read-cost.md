@@ -104,7 +104,7 @@ Any of:
 
     * `remaining` (`string`, required)
 
-    * `status` (`enum`, required): Derived from the dates and what is left, never stored. Allowed values: `active`, `upcoming`, `used`, `expired`.
+    * `status` (`enum`, required): Derived from the dates, what is left, and any revocation, never stored. A grant is `revoked` from the instant its revocation takes effect, and keeps its other status until then. Allowed values: `active`, `upcoming`, `used`, `expired`, `revoked`.
 
     * `purchase` (`Credit Grant Purchase Metadata | null`, optional): Linked prepaid Stripe purchase status and tax summary for a purchased credit grant; bearer invoice URLs are read separately via Organization.readCreditPurchase
 
@@ -250,7 +250,7 @@ Any of:
 
     * `remaining` (`string`, required)
 
-    * `status` (`enum`, required): Derived from the dates and what is left, never stored. Allowed values: `active`, `upcoming`, `used`, `expired`.
+    * `status` (`enum`, required): Derived from the dates, what is left, and any revocation, never stored. A grant is `revoked` from the instant its revocation takes effect, and keeps its other status until then. Allowed values: `active`, `upcoming`, `used`, `expired`, `revoked`.
 
     * `purchase` (`Credit Grant Purchase Metadata | null`, optional): Linked prepaid Stripe purchase status and tax summary for a purchased credit grant; bearer invoice URLs are read separately via Organization.readCreditPurchase
 

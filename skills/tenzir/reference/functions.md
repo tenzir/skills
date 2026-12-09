@@ -1657,14 +1657,6 @@ Searches for a value within data structures recursively.
 this.search("value")
 ```
 
-### [contains](functions/contains.md)
-
-Deprecated: An alias for `search`.
-
-```tql
-this.search("value")
-```
-
 ### [contains\_null](functions/contains_null.md)
 
 Checks whether the input contains any `null` values.
@@ -2085,14 +2077,6 @@ Retrieves the kind of the type of a value.
 
 ```tql
 type_kind(this)
-```
-
-### [type\_of](functions/type_of.md)
-
-Deprecated: Retrieves the type definition of an expression.
-
-```tql
-type_of(this)
 ```
 
 ### Transposition

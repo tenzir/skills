@@ -274,20 +274,9 @@ The length `50` has no brackets. The angle brackets around the priority value `1
 
 The length prefix can contain up to 10 digits and must not start with zero. The priority must contain 1–3 digits with a value from 0 through 191 and no leading zeros except for `<0>`. Detection waits for more input while this signature is incomplete. If the signature does not match, or input ends before it is complete, the reader uses non-transparent framing and preserves all buffered bytes. Legacy timestamps such as `2 18:` and `2026 Apr` therefore continue to use non-transparent framing.
 
-Counted messages can contain embedded newlines and do not require a trailing newline. Each counted message becomes an event of its own and never continues the previous one, even when it fails to parse. Use `octet_counting=true` for counted streams whose first message has no PRI header. This explicit setting preserves the existing permissive parsing behavior and emits a deprecation warning.
+Counted messages can contain embedded newlines and do not require a trailing newline. Each counted message becomes an event of its own and never continues the previous one, even when it fails to parse.
 
 The selected framing stays fixed for the lifetime of the stream. When used inside [`accept_tcp`](accept_tcp.md), detection runs independently for each connection. After selecting octet counting, malformed lengths remain errors; the reader does not switch to non-transparent framing.
-
-### `octet_counting = bool (deprecated)`
-
-Explicit values remain supported for compatibility. The reader emits a deprecation warning when it starts:
-
-* `octet_counting=false`: Split the stream at LF, CRLF, or CR delimiters and don’t interpret a leading length prefix.
-* `octet_counting=true`: Frame the stream using the declared message lengths. A missing or invalid length prefix stops the parser with an error.
-
-Omit the parameter to enable automatic detection without a deprecation warning.
-
-This deprecation applies only to `read_syslog`. The [`parse_syslog`](../functions/parse_syslog.md) function retains its `octet_counting` options for parsing individual strings.
 
 ### `raw_message = field (optional)`
 

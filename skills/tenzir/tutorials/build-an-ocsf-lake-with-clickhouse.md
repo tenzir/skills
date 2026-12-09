@@ -179,10 +179,10 @@ from_file "ocsf-events.json.zst" {
   decompress_zstd
   read_ndjson
 }
-to_clickhouse table="ocsf.events", mode="append", tls=false
+to_clickhouse table="ocsf.events", tls=false
 ```
 
-The `mode="append"` option makes the pipeline fail if the table does not exist, so that ClickHouse stays in charge of the schema. Look at one of the stored Authentication events:
+The [`to_clickhouse`](../reference/operators/to_clickhouse.md) operator only writes to existing tables, so the pipeline fails if the table does not exist and ClickHouse stays in charge of the schema. Look at one of the stored Authentication events:
 
 ```sql
 SELECT time, toString(event) AS event
@@ -392,7 +392,7 @@ if severity_id != 99 {
 if status_id? != 99 {
   drop status?
 }
-to_clickhouse table="ocsf.events", mode="append", tls=false
+to_clickhouse table="ocsf.events", tls=false
 ```
 
 Dropping captions saves less disk space than you might expect: ZSTD compresses repeated strings so well that the catch-all shrinks only from 4.0 to 3.7 MiB on our sample. The bigger effect is on the uncompressed size, which drops from 180 to 67 MiB. ClickHouse has to process that much data whenever it returns complete events, so the captions cost memory and time on every read. The [`ocsf_derive`](../reference/functions/ocsf_derive.md) function restores them when you read the events back.
@@ -568,7 +568,7 @@ dst_endpoint = {ip: 203.0.113.66, port: 4444}
 traffic = {bytes_in: 0, bytes_out: 0}
 unmapped = {conn_state: "S0", history: "S"}
 raw_data = f"{time}\tCq7RvX2\t10.0.2.17\t203.0.113.66\t4444\ttcp\t-\t0\t0\tS0\tS"
-to_clickhouse table="ocsf.events", mode="append", tls=false
+to_clickhouse table="ocsf.events", tls=false
 ```
 
 Searching for an indicator, such as the IP address of the server, is a typical lake query. Without an index, it reads every row:
@@ -778,7 +778,7 @@ The storage policy lives in the ClickHouse server configuration, and you assign 
 Instead of one table with per-class retention, you can create one table per class, each with its own columns, sort key, indexes, and TTL. The [`to_clickhouse`](../reference/operators/to_clickhouse.md) operator chooses the table per event:
 
 ```tql
-to_clickhouse table=f"ocsf.class_{class_uid}", mode="append", tls=false
+to_clickhouse table=f"ocsf.class_{class_uid}", tls=false
 ```
 
 For queries across classes, a table with the [`Merge`](https://clickhouse.com/docs/reference/engines/table-engines/special/merge) engine combines all class tables:

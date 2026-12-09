@@ -7,14 +7,13 @@ section: "Docs"
 
 # to_clickhouse
 
-> Sends events to a ClickHouse table.
+> Sends events to an existing ClickHouse table.
 
-Sends events to a ClickHouse table.
+Sends events to an existing ClickHouse table.
 
 ```tql
 to_clickhouse [table=string,
                uri=string, host=string, port=int, user=string, password=string,
-               mode=string, primary=field, json=field|[field], low_cardinality=field|[field],
                max_batch_rows=int, batch_timeout=duration, compress=bool,
                tls=bool|record]
 ```
@@ -35,6 +34,8 @@ This can be a dynamic expression, allowing you to automatically write to differe
 
 The `<database>.<table>` notation can be used to also specify a table. If no `<database>` is provided, Tenzir writes to the database selected by the URI, if any, or the server default.
 
+The table and its database must already exist. Create them in ClickHouse ahead of time, for example by running a `CREATE TABLE` statement with [`from_clickhouse`](from_clickhouse.md).
+
 ### `uri = string (optional)`
 
 A ClickHouse connection URI in the format:
@@ -45,7 +46,7 @@ clickhouse://[user[:password]@]host[:port][/database]
 
 When present, the URI supplies the connection endpoint and optionally the current database.
 
-If the URI includes `/database` and `table` is unqualified, Tenzir writes to that database. In the deprecated `mode="create"` and `mode="create_append"`, Tenzir also creates the selected database if it does not exist yet.
+If the URI includes `/database` and `table` is unqualified, Tenzir writes to that database.
 
 Use `tls` separately to control TLS.
 
@@ -80,43 +81,6 @@ The password for the given user.
 Defaults to `""`.
 
 Mutually exclusive with `uri`.
-
-### `mode = string (optional)`
-
-* `"append"` Appends to an existing table. Fails if the table or database do not exist.
-* `"create"` Creates a table and database. Fails if the table already exists.
-* `"create_append"` Creates a table and database if they do not exist. Appends if the table already exists.
-
-Defaults to `"append"`.
-
-Deprecated
-
-The `"create"` and `"create_append"` modes are deprecated. Create the table in ClickHouse ahead of time and use `mode="append"` instead.
-
-### `primary = field (optional)`
-
-The primary key to use when creating a table. Required for `mode = "create"` as well as for `mode = "create_append"` if the table does not yet exist.
-
-This option only applies to the deprecated create modes. With `mode = "append"`, it has no effect and the operator emits a warning.
-
-### `json = field|[field] (optional)`
-
-When using `mode = "create"` or `mode = "create_append"`, the operator creates the listed fields as the ClickHouse `JSON` type instead of inferring them from the first event. A listed top-level field is created as a `JSON` column even when the event omits it. Nested fields must be present in the first event. Because this option only affects table creation in the deprecated create modes, it has no effect with `mode = "append"` and the operator emits a warning.
-
-A listed field can be a top-level field or a nested field reached through records. This is useful when sending heterogeneous data, such as for OCSF `unmapped` or a nested, dynamically-shaped sub-object like `file.xattributes`:
-
-```tql
-to_clickhouse table="events", mode="create_append", primary=id,
-              json=file.xattributes
-```
-
-### `low_cardinality = field|[field] (optional)`
-
-When using `mode = "create"` or `mode = "create_append"`, the operator creates the string columns listed in `low_cardinality` with dictionary encoding. This reduces storage for columns with few distinct values. Non-primary columns use `LowCardinality(Nullable(String))`; primary columns use `LowCardinality(String)`.
-
-Unlike `json`, the inner type is inferred from the data, so every listed field must be present in the first event that creates the table; otherwise the operator raises an error. `low_cardinality` is only supported for `string` columns. Because it only affects table creation in the deprecated create modes, combining it with `mode = "append"` is an error.
-
-Like `json`, a listed field can be a top-level field or a nested field reached through records.
 
 ### `max_batch_rows = int (optional)`
 
@@ -159,9 +123,9 @@ A field that the record leaves out takes its value from the deployment’s `TENZ
 
 ## Types
 
-This section describes automatic table creation in the deprecated create modes and insertion into unmarked tables. Our ClickHouse integration guide describes the [type and JSON behavior of catch-all tables](https://tenzir.com/product/integrations/clickhouse.md#json-values-and-type-restrictions).
+This section describes how Tenzir writes to tables without a catch-all column. Our ClickHouse integration guide describes the [type and JSON behavior of catch-all tables](https://tenzir.com/product/integrations/clickhouse.md#json-values-and-type-restrictions).
 
-Tenzir uses ClickHouse’s [clickhouse-cpp](https://github.com/ClickHouse/clickhouse-cpp) client library to communicate with ClickHouse. The below table explains the translation from Tenzir’s types to ClickHouse:
+Tenzir uses ClickHouse’s [clickhouse-cpp](https://github.com/ClickHouse/clickhouse-cpp) client library to communicate with ClickHouse. The below table lists the ClickHouse column type that each Tenzir type writes to:
 
 | Tenzir     | ClickHouse                     | Comment                                                                                           |
 | ---------- | ------------------------------ | ------------------------------------------------------------------------------------------------- |
@@ -190,12 +154,12 @@ A `record` maps to a JSON object. A `string` is also accepted and written verbat
 
 ### Appending to existing columns
 
-When appending to existing tables, the operator supports `UInt16`, `UInt32`, `Int8`, `Int16`, `Int32`, and `Float32` columns in addition to the types it creates automatically. Values must fit the destination’s range and precision. Incompatible values for these typed columns produce a warning and drop the affected event, including in tables with a catch-all. In tables without a catch-all column, `UInt8` retains the legacy boolean mapping: `false` becomes `0` and `true` becomes `1`.
+When appending to existing tables, the operator supports `UInt16`, `UInt32`, `Int8`, `Int16`, `Int32`, and `Float32` columns in addition to the types listed above. Values must fit the destination’s range and precision. Incompatible values for these typed columns produce a warning and drop the affected event, including in tables with a catch-all. In tables without a catch-all column, `UInt8` retains the legacy boolean mapping: `false` becomes `0` and `true` becomes `1`.
 
 The operator also writes to:
 
 * `LowCardinality(String)` and `LowCardinality(Nullable(String))` columns by sending string values.
-* `DateTime64(N)` and `DateTime64(N, 'tz')` columns with precision `N` from 0 to 9 and an optional timezone. Tenzir rounds `time` values down to the column’s precision. Tenzir creates `time` columns as `DateTime64(9)`, but you can append to a coarser column such as `DateTime64(3, 'UTC')`.
+* `DateTime64(N)` and `DateTime64(N, 'tz')` columns with precision `N` from 0 to 9 and an optional timezone. Tenzir rounds `time` values down to the column’s precision, so you can write to a coarser column such as `DateTime64(3, 'UTC')`.
 
 Both also apply within nested `Tuple` and `Array` columns and in their `Nullable` forms, such as `LowCardinality(Nullable(String))`.
 
@@ -207,26 +171,6 @@ ClickHouse computes `MATERIALIZED` and `ALIAS` columns. In tables without a catc
 
 The operator buffers events per destination table and writes them in inserts, regardless of their schema. The `max_batch_rows` and `batch_timeout` options control when buffers are flushed.
 
-### Table Creation
-
-Deprecated
-
-Table creation only happens in the deprecated `"create"` and `"create_append"` modes. Create tables in ClickHouse ahead of time instead.
-
-When Tenzir creates a ClickHouse table, scalar columns other than the primary key are nullable. Arrays and tuples have nullable elements or fields rather than a nullable container. JSON columns use plain `JSON`. For example, an `ip` field becomes `Nullable(IPv6)`, while a `list<int64>` becomes `Array(Nullable(Int64))`.
-
-The operator infers the table’s columns from the first events it receives. Should these events contain unsupported types or values, an error is raised. The same applies to a field that holds values of different types across these events, because a ClickHouse column has a single type.
-
-#### Null-only columns
-
-A `null` value does not carry a type. If a field is `null` in all of the first events, the operator cannot infer a ClickHouse column type for it, and table creation fails. Fields selected as JSON with `json=` are an exception.
-
-To avoid the error, make sure that the first events have a value for every field, select the field with `json=`, or create the table ahead of time and use `mode="append"`.
-
-#### Empty records
-
-An empty record cannot define a ClickHouse `Tuple` column. It causes an error during table creation unless the field is selected as JSON. Empty records are valid inside JSON columns, including the catch-all.
-
 ## Examples
 
 ### Append a CSV file to an existing local table
@@ -235,7 +179,7 @@ Create `my_table` with columns matching the CSV fields before running:
 
 ```tql
 from_file "my_file.csv"
-to_clickhouse table="my_table", mode="append", tls=false
+to_clickhouse table="my_table", tls=false
 ```
 
 ### Use a connection URI
@@ -266,34 +210,10 @@ Alternatively, for a single high-volume landing table, serialize each event to a
 ```tql
 subscribe "ocsf"
 this = { event: this.print_json(), source_type: class_name }
-to_clickhouse table="ocsf_logs", mode="append"
+to_clickhouse table="ocsf_logs"
 ```
 
-Here `ocsf_logs` is pre-created on the server with an `event JSON` column, so `mode = "append"` writes the serialized events straight in.
-
-### Create a new table with multiple fields
-
-Deprecated
-
-This example uses the deprecated `"create_append"` mode. Prefer creating the table in ClickHouse ahead of time.
-
-```tql
-from { i: 42, d: 10.0, b: true, l: [42], r:{ s:"string" } }
-to_clickhouse table="example", mode="create_append", primary=i
-```
-
-This creates the following table:
-
-```plaintext
-   ┌─name─┬─type────────────────────┐
-1. │ i    │ Int64                   │
-2. │ d    │ Nullable(Float64)       │
-3. │ b    │ Nullable(Bool)          │
-4. │ l    │ Array(Nullable(Int64))  │
-5. │ r    │ Tuple(                 ↴│
-   │      │↳    s Nullable(String)) │
-   └──────┴─────────────────────────┘
-```
+Here `ocsf_logs` is pre-created on the server with an `event JSON` column, so the serialized events go straight in.
 
 ## See Also
 

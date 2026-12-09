@@ -70,7 +70,7 @@ Media type: `application/json`
           * `large` (`string`, optional)
           * `xlarge` (`string`, optional)
 
-        * `selfHostedDailyAllowanceBytes` (`integer`, optional): Free self-hosted ingress per UTC day, in decimal bytes. Ingress beyond it draws credits; hosted ingress never counts toward it. Range: `> 0, <= 9007199254740991`.
+        * `selfHostedDailyAllowanceBytes` (`integer`, optional): Free self-hosted ingress per UTC day, in decimal bytes. Ingress beyond it draws credits; hosted ingress never counts toward it. Range: `>= 0, <= 9007199254740991`.
 
         * `allowanceWarningPercent` (`integer`, optional): The share of the daily self-hosted allowance that warns when no credits remain, in percent. Range: `> 0, <= 100`.
 
@@ -114,7 +114,7 @@ Media type: `application/json`
           * `large` (`string`, optional)
           * `xlarge` (`string`, optional)
 
-        * `selfHostedDailyAllowanceBytes` (`integer`, optional): Free self-hosted ingress per UTC day, in decimal bytes. Ingress beyond it draws credits; hosted ingress never counts toward it. Range: `> 0, <= 9007199254740991`.
+        * `selfHostedDailyAllowanceBytes` (`integer`, optional): Free self-hosted ingress per UTC day, in decimal bytes. Ingress beyond it draws credits; hosted ingress never counts toward it. Range: `>= 0, <= 9007199254740991`.
 
         * `allowanceWarningPercent` (`integer`, optional): The share of the daily self-hosted allowance that warns when no credits remain, in percent. Range: `> 0, <= 100`.
 
@@ -229,7 +229,7 @@ Media type: `application/json`
       * `large` (`string`, optional)
       * `xlarge` (`string`, optional)
 
-    * `selfHostedDailyAllowanceBytes` (`integer`, optional): Free self-hosted ingress per UTC day, in decimal bytes. Ingress beyond it draws credits; hosted ingress never counts toward it. Range: `> 0, <= 9007199254740991`.
+    * `selfHostedDailyAllowanceBytes` (`integer`, optional): Free self-hosted ingress per UTC day, in decimal bytes. Ingress beyond it draws credits; hosted ingress never counts toward it. Range: `>= 0, <= 9007199254740991`.
 
     * `allowanceWarningPercent` (`integer`, optional): The share of the daily self-hosted allowance that warns when no credits remain, in percent. Range: `> 0, <= 100`.
 
@@ -279,7 +279,7 @@ Media type: `application/json`
         * `large` (`string`, optional)
         * `xlarge` (`string`, optional)
 
-      * `selfHostedDailyAllowanceBytes` (`integer`, optional): Free self-hosted ingress per UTC day, in decimal bytes. Ingress beyond it draws credits; hosted ingress never counts toward it. Range: `> 0, <= 9007199254740991`.
+      * `selfHostedDailyAllowanceBytes` (`integer`, optional): Free self-hosted ingress per UTC day, in decimal bytes. Ingress beyond it draws credits; hosted ingress never counts toward it. Range: `>= 0, <= 9007199254740991`.
 
       * `allowanceWarningPercent` (`integer`, optional): The share of the daily self-hosted allowance that warns when no credits remain, in percent. Range: `> 0, <= 100`.
 
@@ -323,7 +323,7 @@ Media type: `application/json`
         * `large` (`string`, optional)
         * `xlarge` (`string`, optional)
 
-      * `selfHostedDailyAllowanceBytes` (`integer`, optional): Free self-hosted ingress per UTC day, in decimal bytes. Ingress beyond it draws credits; hosted ingress never counts toward it. Range: `> 0, <= 9007199254740991`.
+      * `selfHostedDailyAllowanceBytes` (`integer`, optional): Free self-hosted ingress per UTC day, in decimal bytes. Ingress beyond it draws credits; hosted ingress never counts toward it. Range: `>= 0, <= 9007199254740991`.
 
       * `allowanceWarningPercent` (`integer`, optional): The share of the daily self-hosted allowance that warns when no credits remain, in percent. Range: `> 0, <= 100`.
 
@@ -410,8 +410,6 @@ Media type: `application/json`
 * `billingMode` (`enum`, optional): How an organization settles Enterprise charges: self-serve card billing through Stripe, invoiced contract, or partner contract. Allowed values: `self_serve`, `invoiced`, `partner`.
 
 * `paymentProvider` (`enum`, optional): Which payment backend this installation uses for self-serve billing. Allowed values: `stripe`, `fake`, `unavailable`.
-
-* `stripeTestMode` (`boolean`, optional)
 
 * `paymentMethod` (`Payment Method Summary`, optional): Cached summary of the organization’s Stripe customer default card
 

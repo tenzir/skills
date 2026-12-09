@@ -47,6 +47,16 @@ On Enterprise, you can pre-purchase 12-month credit packs for whole-order volume
 
 Buying credits requires an active Enterprise subscription with no overdue payment. Under **Credits**, **Purchased** credits and **Free** credits (such as free starting credits or additional free credits granted by Tenzir) are drawn earliest expiry first before pay-as-you-go billing. Purchased credits activate once payment is confirmed.
 
+### Refunds and payment disputes
+
+Credit purchases are nonrefundable, so buy what you expect to use within 12 months. Tenzir reviews refund requests individually; a discretionary refund covers a whole purchase and cancels all of its credits. Overcharge refunds never change your credits.
+
+An inquiry from your card issuer or bank isn’t a chargeback. To settle a billing question without a dispute, email <billing@tenzir.com> first. If your card issuer or bank opens a formal chargeback, Tenzir reviews the case individually, may suspend or cancel the disputed purchase’s credits, may suspend your services until the dispute is resolved, and may end your subscription. If Tenzir wins the dispute, it may reinstate the credits; if you win, they’re canceled and usage they already covered is billed at the pay-as-you-go rate.
+
+A good-faith chargeback over a stolen card, a duplicate charge, or a payment-processing error isn’t a breach, doesn’t end your subscription, and doesn’t affect credits from other purchases. Tenzir suspends or restricts affected services only while needed for a material payment or fraud risk during the dispute.
+
+Because usage is metered per UTC day, a cancellation or suspension takes effect at 00:00 UTC on the day Tenzir processes it. None of that day’s usage, including usage earlier that day, is covered by those credits; it draws on other credits or is billed at the pay-as-you-go rate. Under **Credits**, canceled and suspended credits show as **Revoked**. See our [Terms and Conditions](https://tenzir.com/legal/terms-and-conditions.md) for the full legal terms.
+
 ## Set a monthly budget
 
 On Enterprise, you can set an optional monthly spending budget on pay-as-you-go usage (excluding any monthly minimum shortfall, taxes, and credit pack purchases):

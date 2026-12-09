@@ -63,6 +63,8 @@ Media type: `application/json`
 
   * `pipelineId` (`string`, required): An identifier that may be a path
 
+  * `reportedUntil` (`string`, optional)
+
   * `connectors` (`array<Connector Meters>`, required): Totals over the range, per connector type and label set, by events from most to least. Of a connector with many label sets only the largest have an entry, and the rest count towards its entry without labels
 
     Array items:
@@ -199,7 +201,7 @@ Media type: `application/json`
       * **Option 1** (`number`)
       * **Option 2** (`enum`)
 
-  * `points` (`array<Spark Point>`, required)
+  * `points` (`array<Spark Point>`, required): What it moved per step, from `from` on, as far as it has arrived, which `reportedUntil` tells. `from` lies a step before the step that the range asked for starts in, so that a line through the points reaches the start of the range
 
     Array items:
 

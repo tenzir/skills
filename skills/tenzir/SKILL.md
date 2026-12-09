@@ -96,7 +96,7 @@ See live security events flow through Tenzir within minutes, from your AI agent,
 
 #### [Install Tenzir](guides/installation.md)
 
-Install the tenzir command on macOS or Linux with Homebrew, a Debian or RPM package, a static tarball, Docker, or uv, and run your first pipeline.
+Install the tenzir command on macOS or Linux with Homebrew, a Debian or RPM package, a static tarball, Docker, uv, or Nix, and run your first pipeline.
 
 #### [Connect to Tenzir](guides/connect-to-tenzir.md)
 

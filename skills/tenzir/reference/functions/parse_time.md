@@ -77,7 +77,7 @@ If the input contains no date fields, `parse_time` chooses the date that places 
 
 Other incomplete date formats, including dates built from week numbers such as `%G %V %u`, return null and emit a warning. ISO week fields next to a complete calendar date need no filling, so `parse_time` parses the date and ignores `reference`.
 
-If `reference` is null and a date field is missing, `parse_time` returns null and emits a warning. If `format` includes a complete date, `parse_time` emits a warning that it ignored `reference`. If `format` doesn’t include a year and you don’t set `reference`, `parse_time` uses 1970 and emits a deprecation warning because this will become an error in a future release.
+If `reference` is null and a date field is missing, `parse_time` returns null and emits a warning. If `format` includes a complete date, `parse_time` emits a warning that it ignored `reference`. If `format` doesn’t include a year and you don’t set `reference`, `parse_time` also returns null and emits a warning.
 
 ### `timezone = string (optional)`
 

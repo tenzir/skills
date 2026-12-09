@@ -126,7 +126,7 @@ To avoid silent divergence between pushed and local execution, `from_loki` keeps
 
 * **Structured metadata stays local.** Loki’s unqualified LogQL filter `| key="value"` matches both structured metadata and stream labels sharing the same key name. Keeping `structured_metadata.<k>` predicates local in Tenzir prevents stream-label collisions.
 
-* **Case-insensitive `search` and `contains` stay local.** TQL’s [`search`](../functions/search.md) and [`contains`](../functions/contains.md) with `ignore_case=true` perform full Unicode case folding (for example matching `"ß"` with `"ss"`), which Go RE2’s `(?i)` flag does not match. Case-insensitive searches run locally for exact parity.
+* **Case-insensitive `search` stays local.** TQL’s [`search`](../functions/search.md) with `ignore_case=true` performs full Unicode case folding (for example matching `"ß"` with `"ss"`), which Go RE2’s `(?i)` flag does not match. Case-insensitive searches run locally for exact parity.
 
 * **Regex anchoring and Go RE2.** Loki stream label regexes are anchored and enable `DotNL=true`, whereas TQL’s [`match_regex`](../functions/match_regex.md) is unanchored with `DotNL=false`. Tenzir wraps label patterns as `.*(?-s:<pattern>).*` and line patterns as `(?-s:<pattern>)`, which Loki evaluates with Go’s RE2 engine.
 

@@ -121,29 +121,7 @@ docker build -t tenzir/tenzir-dev --target development .
 
 ## Nix
 
-We use [Nix](https://nixos.org) for reproducible builds on Linux and macOS. The flake provides all [dependencies](build-from-source.md#dependencies):
-
-```sh
-nix develop
-cmake --preset nix-clang-release
-cmake --build --preset nix-clang-release
-```
-
-For pre-built dependencies, configure the Tenzir binary cache:
-
-```sh
-nix run nixpkgs#cachix -- use tenzir
-```
-
-You can also delegate the entire build to Nix with `nix build .#tenzir-de`, but this doesn’t support incremental builds.
-
-To build static binaries on Linux:
-
-```sh
-nix develop .#tenzir-static.unchecked
-cmake --preset nix-static-release
-cmake --build --preset nix-static-release
-```
+The flake in the repository installs our release binaries rather than providing a build environment, as our [installation guide](../installation.md#install-with-nix) shows. To build from source on a system with Nix, provide the [dependencies](build-from-source.md#dependencies) yourself.
 
 ## Dependencies
 

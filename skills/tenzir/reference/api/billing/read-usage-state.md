@@ -33,6 +33,8 @@ Media type: `application/json`
 
 * `asOf` (`string`, required)
 
+* `edition` (`enum | null`, required): What an organization can do: Community is free with a daily self-hosted ingress allowance and credits (signup and carried-over grants) for Tenzir-hosted deployments and overflow usage, Enterprise adds everything else and is billed by usage, Sovereign has everything Enterprise has on a licensed installation of its own, Provisioned has everything Enterprise has for one organization that Tenzir sets up, such as its demo, with nothing billed, and Agent is Community on a plan of its own for the sandbox of an agent, which stays on it once a person claims it. Allowed values: `community`, `enterprise`, `sovereign`, `provisioned`, `agent`.
+
 * `limit` (`enum`, required): What limits the usage: nothing, the credits and daily self-hosted allowance of Community, or the monthly budget of Enterprise. Allowed values: `none`, `credits`, `budget`.
 
 * `state` (`enum`, required): The state of its limit, or of its most restricted deployment if that is more restricted: for display, never for enforcement. Allowed values: `ok`, `warning`, `exceeded`, `locked`, `suspended`.

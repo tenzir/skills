@@ -25,14 +25,6 @@ See [Secrets](../../explanations/secrets.md) for more details.
 
 The name of the secret to use. This must be a constant.
 
-## Legacy Model
-
-The configuration option `tenzir.legacy-secret-model` changes the behavior of the `secret` function to return a `string` instead of a `secret`.
-
-The legacy model only allows using secrets from local configuration. No secrets from the Tenzir Platform’s secret store will be available.
-
-We do not recommend enabling this option.
-
 ## Examples
 
 ### Using secrets in an operator

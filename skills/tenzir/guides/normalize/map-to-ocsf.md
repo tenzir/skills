@@ -84,11 +84,9 @@ vendor::ocsf::map input, ocsf
 ocsf = ocsf_derive(ocsf)
 ```
 
-### Migrate existing operator calls
+### Quarantine unresolved events
 
-The `ocsf_derive`, `ocsf_cast`, and `ocsf_trim` operators are deprecated and emit warnings. Replace each call with an assignment to `this` using the function of the same name. Pass existing options as named function arguments, for example `this = ocsf_cast(this, null_fill=true)`.
-
-The functions return `null` with a warning when they cannot resolve the OCSF version or class, while the operators drop those events. The `ocsf_cast` function also validates required fields and constraints, and leaves `@name` unchanged. Set the name explicitly if downstream pipelines depend on it.
+The functions return `null` with a warning when they cannot resolve the OCSF version or class. The `ocsf_cast` function also validates required fields and constraints, and leaves `@name` unchanged. Set the name explicitly if downstream pipelines depend on it.
 
 Assign the result to a new field to preserve an unresolved event for inspection or routing. For example, when the OCSF event lives in `ocsf`:
 

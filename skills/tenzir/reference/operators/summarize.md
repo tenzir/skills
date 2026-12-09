@@ -83,7 +83,7 @@ Choose which rows represent a completed result:
 * `"trigger"`: Enrich only the event that reaches a count boundary. Count boundaries use this policy by default. This treats one real input event as a checkpoint carrying interval or cumulative statistics without replaying the other events.
 * `"events"`: Emit every input event exactly once with the final aggregate values for its group. Choose this policy when every original event needs the completed statistics. Empty input produces no output.
 
-The current implementation accepts `summary` at final and duration boundaries, `trigger` at count boundaries, and `events` at the final input boundary. It rejects other combinations. In particular, `events` cannot be combined with a count or duration `emit` value or the legacy `frequency` option.
+The current implementation accepts `summary` at final and duration boundaries, `trigger` at count boundaries, and `events` at the final input boundary. It rejects other combinations. In particular, `events` cannot be combined with a count or duration `emit` value.
 
 A count boundary applies to the entire input of one `summarize` instance, not independently to each grouping key. With `trigger`, only the triggering event’s group is represented in the output. In reset mode, state for the other groups is also cleared at that boundary. Put `summarize` inside an outer `group` subpipeline when each key needs an independent count and checkpoint.
 

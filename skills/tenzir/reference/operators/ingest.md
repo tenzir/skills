@@ -38,7 +38,7 @@ Each request becomes one event:
 
 The `method` is in lowercase, and `headers` leaves out the `authorization` header. Parse the `body` in the pipeline that follows, for example with [`parse_json`](../functions/parse_json.md).
 
-Every pipeline that reads an endpoint receives every event. A deployed pipeline resumes where it left off when it restarts, and starts with the events that arrive from then on the first time it runs or after you rename its file. If a deployed pipeline falls behind the endpoint’s 24-hour or 10 GB buffer, it skips ahead to the events that arrive next. When a deployment loses access to an endpoint or is deleted, the platform discards its pipelines’ positions. An ad-hoc pipeline, such as one in the Explorer, reads only the events that arrive while it runs.
+Every pipeline that reads an endpoint receives every event. A deployed pipeline resumes where it left off when it restarts, and starts with the events that arrive from then on the first time it runs or after you rename its file. An endpoint buffers events for 24 hours, up to 100 MB on Community and 10 GB on Enterprise. If a deployed pipeline falls behind that buffer, it skips ahead to the events that arrive next. When a deployment loses access to an endpoint or is deleted, the platform discards its pipelines’ positions. An ad-hoc pipeline, such as one in the Explorer, reads only the events that arrive while it runs.
 
 ### `name: string`
 

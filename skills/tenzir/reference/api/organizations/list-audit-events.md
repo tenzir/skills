@@ -12,7 +12,7 @@ section: "Docs"
 
 `GET /api/organizations/{org}/audit`
 
-A page of an organization's audit log, most recent first, filtered by an optional search over actor, action and resource. Not available on Community Edition.
+A page of an organization's audit log, most recent first, filtered by an optional search over actor, action and resource. Events are deleted after 12 months. Not available on Community Edition.
 
 Authentication: `bearer` + `session`.
 

@@ -1,6 +1,6 @@
 ---
 title: "Install Tenzir"
-description: "Install the tenzir command on macOS or Linux with Homebrew, a Debian or RPM package, a static tarball, Docker, or uv, and run your first pipeline."
+description: "Install the tenzir command on macOS or Linux with Homebrew, a Debian or RPM package, a static tarball, Docker, uv, or Nix, and run your first pipeline."
 canonical: https://tenzir.com/docs/guides/installation
 source: https://tenzir.com/docs/guides/installation.md
 section: "Docs"
@@ -8,7 +8,7 @@ section: "Docs"
 
 # Install Tenzir
 
-> Install the tenzir command on macOS or Linux with Homebrew, a Debian or RPM package, a static tarball, Docker, or uv, and run your first pipeline.
+> Install the tenzir command on macOS or Linux with Homebrew, a Debian or RPM package, a static tarball, Docker, uv, or Nix, and run your first pipeline.
 
 You install one program, the `tenzir` command, and it does everything you need from a terminal: it runs pipelines on your machine with `tenzir run`, runs a deployment on your machine or server with `tenzir up`, and manages your organizations, workspaces, configurations, and deployments on the [platform](../explanations/platform.md). Every method in this guide installs the same command with the pipeline engine built in, so pick the one that fits how you already manage software.
 
@@ -28,6 +28,7 @@ Each method suits a different situation:
 | You work in containers or on Windows                               | [Run the Docker image](installation.md#run-tenzir-in-docker)                                                                                       |
 | A server only runs a deployment in Docker                          | [Use the install command from the app](add-a-deployment.md#run-a-deployment-on-a-server)                                                           |
 | You want a quick try, a CI job, or an agent’s isolated environment | [Install with uv](installation.md#install-with-uv), or [run it with uvx](installation.md#run-it-without-installing) |
+| You manage your software with Nix                                  | [Install with Nix](installation.md#install-with-nix)                                                                                               |
 | You want to change the engine itself                               | [Build from source](installation.md#build-from-source)                                                                                             |
 
 When in doubt, use the package manager of your system: Homebrew on macOS, and apt or dnf on Linux. It keeps Tenzir up to date with the rest of your software.
@@ -176,6 +177,42 @@ pip install tenzir
 
 The command is then available while the environment is active.
 
+## Install with Nix
+
+If you manage your software with [Nix](https://nixos.org), the flake in our [GitHub repository](https://github.com/tenzir/tenzir) installs the same statically linked `tenzir` command as our tarballs, without root access. It needs Nix with flakes enabled.
+
+Run Tenzir without installing it:
+
+```sh
+nix run github:tenzir/tenzir -- run 'from {x: 42}'
+```
+
+Or install it into your Nix profile:
+
+```sh
+nix profile add github:tenzir/tenzir
+```
+
+Older Nix versions call this subcommand `install`. Upgrade with `nix profile upgrade tenzir`, and remove the command with `nix profile remove tenzir`.
+
+To add Tenzir to a NixOS configuration, add the flake as an input in your `flake.nix`:
+
+```nix
+inputs.tenzir.url = "github:tenzir/tenzir";
+```
+
+Then install its default package in a module that receives the flake inputs, for example through `specialArgs`:
+
+```nix
+environment.systemPackages = [
+  inputs.tenzir.packages.${pkgs.stdenv.hostPlatform.system}.default
+];
+```
+
+With Home Manager, add the same package to `home.packages` instead.
+
+Run `nix flake update tenzir` to move to a newer release. Unlike the other methods in this guide, the flake follows our newest release of any kind, release candidates included.
+
 ## Build from source
 
 Building from source gives you the open-source pipeline engine core (TQL, the core runtime, and open plugins) under the Apache License 2.0 (`Apache-2.0`), for when you want to modify or contribute to it. That source build runs standalone pipelines locally with `tenzir run`. Official prebuilt `tenzir` binaries, packages, and container images are open-core builds governed by our [Terms and Conditions](https://tenzir.com/legal/terms-and-conditions.md): they add the proprietary deployment service, platform integration (such as `tenzir up` and `tenzir auth login`), and proprietary plugins. Our guide on [building Tenzir from source](development/build-from-source.md) walks through the build.
@@ -188,7 +225,7 @@ Before a release ships, we publish release candidates so that you can test it ea
 * With Docker, use the candidate’s tag, such as `tenzir/tenzir:v7.0.0-rc.1`.
 * With uv, run `uv tool install --prerelease allow tenzir`.
 
-Homebrew installs stable releases only.
+Our [Nix flake](installation.md#install-with-nix) installs release candidates without opting in, because it follows our newest release of any kind. Homebrew installs stable releases only.
 
 ## Check the installation
 

@@ -55,7 +55,7 @@ Authentication: `bearer` + `session` + `apiKey`.
 
         * `_tag` (`"Organization"`, required)
         * `orgId` (`string`, optional): A UUID
-        * `edition` (`enum`, optional): What an organization can do: Community is free with a daily self-hosted ingress allowance and credits (signup and carried-over grants) for Tenzir-hosted deployments and overflow usage, Enterprise adds everything else and is billed by usage, Sovereign has everything Enterprise has on a licensed installation of its own, Provisioned has everything Enterprise has for one organization that Tenzir sets up, such as its demo, with nothing billed, and Agent is Community on a plan of its own for the sandbox of an agent, until a person claims it. Allowed values: `community`, `enterprise`, `sovereign`, `provisioned`, `agent`.
+        * `edition` (`enum`, optional): What an organization can do: Community is free with a daily self-hosted ingress allowance and credits (signup and carried-over grants) for Tenzir-hosted deployments and overflow usage, Enterprise adds everything else and is billed by usage, Sovereign has everything Enterprise has on a licensed installation of its own, Provisioned has everything Enterprise has for one organization that Tenzir sets up, such as its demo, with nothing billed, and Agent is Community on a plan of its own for the sandbox of an agent, which stays on it once a person claims it. Allowed values: `community`, `enterprise`, `sovereign`, `provisioned`, `agent`.
 
       * **Invitation Selector** (`Invitation Selector`)
 
@@ -234,7 +234,7 @@ Media type: `application/json`
 
         * `_tag` (`"Organization"`, required)
         * `orgId` (`string`, optional): A UUID
-        * `edition` (`enum`, optional): What an organization can do: Community is free with a daily self-hosted ingress allowance and credits (signup and carried-over grants) for Tenzir-hosted deployments and overflow usage, Enterprise adds everything else and is billed by usage, Sovereign has everything Enterprise has on a licensed installation of its own, Provisioned has everything Enterprise has for one organization that Tenzir sets up, such as its demo, with nothing billed, and Agent is Community on a plan of its own for the sandbox of an agent, until a person claims it. Allowed values: `community`, `enterprise`, `sovereign`, `provisioned`, `agent`.
+        * `edition` (`enum`, optional): What an organization can do: Community is free with a daily self-hosted ingress allowance and credits (signup and carried-over grants) for Tenzir-hosted deployments and overflow usage, Enterprise adds everything else and is billed by usage, Sovereign has everything Enterprise has on a licensed installation of its own, Provisioned has everything Enterprise has for one organization that Tenzir sets up, such as its demo, with nothing billed, and Agent is Community on a plan of its own for the sandbox of an agent, which stays on it once a person claims it. Allowed values: `community`, `enterprise`, `sovereign`, `provisioned`, `agent`.
 
       * **Invitation Selector** (`Invitation Selector`)
 

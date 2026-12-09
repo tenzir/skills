@@ -39,8 +39,6 @@ Media type: `application/json`
 
 * `name` (`string`, required): The name pipelines refer to an ingest endpoint by, unique in its organization: lowercase letters, digits, and single dashes. Length: `>= 2, <= 21`.
 
-* `description` (`string`, required)
-
 * `region` (`string`, required): The cloud region whose broker buffers the events, such as `europe-west3`. Only deployments that Tenzir hosts there may read the endpoint, unless the platform offers no ingest regions. It never changes
 
 * `cloud` (`enum | null`, optional): The cloud a deployment Tenzir runs is in: Google Cloud or Amazon Web Services. Allowed values: `gcp`, `aws`.
