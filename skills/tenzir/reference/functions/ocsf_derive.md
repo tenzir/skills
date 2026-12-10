@@ -23,6 +23,8 @@ Use the function for both top-level and nested OCSF events. To transform the who
 
 When the function cannot resolve the OCSF version or class of `x`, it returns `null` with a warning and keeps the rest of the event. It also returns `null` with a warning when `x` is not a record, and returns `null` without a warning when `x` is `null`.
 
+Use [`ocsf_populate_observables`](ocsf_populate_observables.md) to populate the event’s observables.
+
 ### `x: record`
 
 The OCSF event to complete.

@@ -165,6 +165,6 @@ Grant the application query access to the target workspace, for example with the
 ## See Also
 
 * [AWS Authentication](aws-authentication.md)
-* [Azure Blob Storage](https://tenzir.com/product/integrations/microsoft/azure-blob-storage.md)
+* [Azure blob storage](https://tenzir.com/product/integrations/microsoft/azure-blob-storage)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

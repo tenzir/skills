@@ -280,7 +280,7 @@ select timestamp, tenant, labels, line
 
 * [`from_loki`](from_loki.md)
 * [`to_loki`](to_loki.md)
-* [Grafana Loki](https://tenzir.com/product/integrations/grafana-loki.md)
+* [Grafana loki](https://tenzir.com/product/integrations/grafana-loki)
 * [Query open archives in place](../../guides/search/query-open-archives-in-place.md)
 * [Read from data stores](../../guides/collect/read-from-data-stores.md)
 * [Transpilation](../../explanations/transpilation.md)

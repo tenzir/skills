@@ -61,6 +61,6 @@ to_file "filtered_conn.log" {
 
 * [`read_zeek_json`](read_zeek_json.md)
 * [`read_zeek_tsv`](read_zeek_tsv.md)
-* [Zeek](https://tenzir.com/product/integrations/zeek.md)
+* [Zeek](https://tenzir.com/product/integrations/zeek)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

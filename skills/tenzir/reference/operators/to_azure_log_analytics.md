@@ -85,7 +85,7 @@ to_azure_log_analytics tenant_id="00a00a00-0a00-0a00-00aa-000aa0a0a000",
 ## See Also
 
 * [Map to ASIM](../../guides/normalize/map-to-asim.md)
-* [Azure Log Analytics](https://tenzir.com/product/integrations/microsoft/azure-log-analytics.md)
+* [Azure log analytics](https://tenzir.com/product/integrations/microsoft/azure-log-analytics)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

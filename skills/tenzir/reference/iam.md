@@ -155,7 +155,7 @@ The app groups actions into areas, each with levels, under **Settings** → **IA
 |                    | Buy credits                 | `Organization.purchaseCredits`                                                                                                                                                                                                                                                                                                                                                                                                     |
 |                    | Change plan                 | `Organization.changePlan`                                                                                                                                                                                                                                                                                                                                                                                                          |
 
-The operations of the [API](api.md#permissions) and the tools of the [MCP server](mcp.md#permissions) name the action they require.
+The operations of the [API](https://tenzir.com/docs/reference/api/#permissions) and the tools of the [MCP server](mcp.md#permissions) name the action they require.
 
 ## Policies
 
@@ -228,7 +228,7 @@ The relationships `parent`, `child`, and `consumer` tie deployments to their own
 
 * [Control access](../guides/control-access.md)
 * [Set up your agent](../guides/set-up-your-agent.md)
-* [API](api.md)
+* [API](https://tenzir.com/docs/reference/api)
 * [MCP](mcp.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

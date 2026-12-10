@@ -100,7 +100,7 @@ Choose the reader that fits your workload:
 
 ## Query Grafana Loki 4 archives directly
 
-If your team archives logs in [Grafana Loki 4](https://tenzir.com/product/integrations/grafana-loki.md) object storage, use [`from_loki_storage`](../../reference/operators/from_loki_storage.md) to read TSDB indexes and MemChunk objects directly from `s3://`, `gs://`, `az://`, `abfs://`, `abfss://`, Azure HTTPS endpoints, or local filesystems without running a Loki server. Access is strictly read-only.
+If your team archives logs in [Grafana Loki 4](https://tenzir.com/product/integrations/grafana-loki) object storage, use [`from_loki_storage`](../../reference/operators/from_loki_storage.md) to read TSDB indexes and MemChunk objects directly from `s3://`, `gs://`, `az://`, `abfs://`, `abfss://`, Azure HTTPS endpoints, or local filesystems without running a Loki server. Access is strictly read-only.
 
 Just like `read_parquet`, `from_loki_storage` uses downstream [`where`](../../reference/operators/where.md) predicates and [`head`](../../reference/operators/head.md) limits to prune TSDB periods, postings, and chunks while preserving exact TQL semantics:
 
@@ -156,9 +156,9 @@ Querying in place is designed for selective investigations and analytics over st
 * [Search across data stores](search-across-data-stores.md)
 * [Write partitioned files](../store/write-partitioned-files.md)
 * [Replay historical events](../replay/replay-historical-events.md)
-* [Amazon S3](https://tenzir.com/product/integrations/amazon/s3.md)
-* [DuckDB](https://tenzir.com/product/integrations/duckdb.md)
-* [Grafana Loki](https://tenzir.com/product/integrations/grafana-loki.md)
+* [S3](https://tenzir.com/product/integrations/amazon/s3)
+* [Duckdb](https://tenzir.com/product/integrations/duckdb)
+* [Grafana loki](https://tenzir.com/product/integrations/grafana-loki)
 * [Transpilation](../../explanations/transpilation.md)
 * [Pipeline](../../explanations/pipeline.md)
 * [Optimizations](../../reference/optimizations.md)

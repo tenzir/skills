@@ -123,7 +123,7 @@ to_amazon_sqs "my-queue", aws_iam={
 
 * [`from_amazon_sqs`](from_amazon_sqs.md)
 * [Send to destinations](../../guides/route/send-to-destinations.md)
-* [Amazon SQS](https://tenzir.com/product/integrations/amazon/sqs.md)
+* [Sqs](https://tenzir.com/product/integrations/amazon/sqs)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

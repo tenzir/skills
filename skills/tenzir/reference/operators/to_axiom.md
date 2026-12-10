@@ -110,7 +110,7 @@ to_axiom "eu-logs",
 ## See Also
 
 * [`from_axiom`](from_axiom.md)
-* [Axiom](https://tenzir.com/product/integrations/axiom.md)
+* [Axiom](https://tenzir.com/product/integrations/axiom)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

@@ -162,7 +162,7 @@ from_azure_blob_storage "abfs://data/**.json" {
 * [`from_azure_blob_storage`](from_azure_blob_storage.md)
 * [`to_azure_blob_storage`](to_azure_blob_storage.md)
 * [Azure Authentication](../azure-authentication.md)
-* [Azure Blob Storage](https://tenzir.com/product/integrations/microsoft/azure-blob-storage.md)
+* [Azure blob storage](https://tenzir.com/product/integrations/microsoft/azure-blob-storage)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

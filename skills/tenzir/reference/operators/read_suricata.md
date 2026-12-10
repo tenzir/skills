@@ -79,6 +79,6 @@ Suricata’s `unix-command` socket is separate from EVE output. It is a control 
 
 * [`read_json`](read_json.md)
 * [`accept_unix_socket`](accept_unix_socket.md)
-* [Suricata](https://tenzir.com/product/integrations/suricata.md)
+* [Suricata](https://tenzir.com/product/integrations/suricata)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

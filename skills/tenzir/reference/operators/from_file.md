@@ -125,7 +125,7 @@ from_file "/logs/*.json", max_age=1h
 * [`from_file`](from_file.md)
 * [Enrich with asset inventory](../../guides/enrich/enrich-with-asset-inventory.md)
 * [Use lookup tables](../../guides/enrich/use-lookup-tables.md)
-* [File](https://tenzir.com/product/integrations/file.md)
+* [File](https://tenzir.com/product/integrations/file)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

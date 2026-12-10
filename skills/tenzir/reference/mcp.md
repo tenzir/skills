@@ -26,7 +26,7 @@ The server signs agents in with OAuth. The first time an agent connects, it open
 
 An agent can also sign up for the platform by itself through `https://platform.tenzir.com/auth.md`, without a person who signs in first, and request a token for the resource `https://platform.tenzir.com/mcp`. Our guide on [setting up your agent](../guides/set-up-your-agent.md#let-your-agent-sign-up-by-itself) shows how.
 
-The server accepts only these tokens. API keys work with the [API](api.md) and the [CLI](cli.md), not with MCP.
+The server accepts only these tokens. API keys work with the [API](https://tenzir.com/docs/reference/api/) and the [CLI](cli.md), not with MCP.
 
 ## Permissions
 

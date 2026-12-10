@@ -135,7 +135,7 @@ The operator falls back to a single instance when an argument ties the run to on
 
 ## Amazon MSK
 
-The operator supports [Amazon MSK](https://tenzir.com/product/integrations/amazon/msk.md) with IAM authentication.
+The operator supports [Amazon MSK](https://tenzir.com/product/integrations/amazon/msk) with IAM authentication.
 
 ### `aws_iam = record (optional)`
 
@@ -198,7 +198,7 @@ from_kafka "^tenant-.*\\.alerts$", offset="beginning"
 ## See Also
 
 * [`to_kafka`](to_kafka.md)
-* [Kafka](https://tenzir.com/product/integrations/kafka.md)
+* [Kafka](https://tenzir.com/product/integrations/kafka)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

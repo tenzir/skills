@@ -281,8 +281,8 @@ to_iceberg "lake.events",
 * [`to_s3`](to_s3.md)
 * [`to_clickhouse`](to_clickhouse.md)
 * [Send to destinations](../../guides/route/send-to-destinations.md)
-* [Apache Iceberg](https://tenzir.com/product/integrations/iceberg.md)
-* [AWS Glue](https://tenzir.com/product/integrations/amazon/glue.md)
-* [Cloud Lakehouse](https://tenzir.com/product/integrations/google/cloud-lakehouse.md)
+* [Iceberg](https://tenzir.com/product/integrations/iceberg)
+* [Glue](https://tenzir.com/product/integrations/amazon/glue)
+* [Cloud lakehouse](https://tenzir.com/product/integrations/google/cloud-lakehouse)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

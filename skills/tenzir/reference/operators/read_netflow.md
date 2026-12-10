@@ -163,6 +163,6 @@ where netflow.record_type == "options"
 
 * [`accept_udp`](accept_udp.md)
 * [`from_file`](from_file.md)
-* [NetFlow](https://tenzir.com/product/integrations/netflow.md)
+* [Netflow](https://tenzir.com/product/integrations/netflow)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

@@ -61,7 +61,7 @@ to_google_cloud_pubsub project_id="amazing-project-123456", topic_id="alerts-top
 ## See Also
 
 * [`from_google_cloud_pubsub`](from_google_cloud_pubsub.md)
-* [Google Cloud Pub/Sub](https://tenzir.com/product/integrations/google/cloud-pubsub.md)
+* [Cloud pubsub](https://tenzir.com/product/integrations/google/cloud-pubsub)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

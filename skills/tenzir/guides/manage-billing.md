@@ -15,14 +15,14 @@ You manage your organization’s plan, payment details, credits, monthly budget,
 Before you begin
 
 * Viewing and changing billing settings requires the **Owner** role or a custom role with the corresponding organization billing permissions. Our [IAM reference](../reference/iam.md) lists each permission.
-* Current rates and plan limits live on the [pricing page](https://tenzir.com/pricing.md).
+* Current rates and plan limits live on the [pricing page](https://tenzir.com/pricing).
 
 ## Switch plans
 
 Every organization starts on **Community** with no credit card required. You can compare plans and switch between **Community** and **Enterprise** from the **Plan** section on **Settings → Billing**:
 
 1. On Community, select **Upgrade**; on Enterprise, select **Change plan**. Both open the **Plans** dialog comparing Community and Enterprise side by side.
-2. To upgrade from Community to Enterprise, select **Upgrade** under **Enterprise**. You complete setup through Stripe Checkout to start a self-serve monthly Enterprise subscription by credit card. Checkout asks for your company name and, in most countries, your VAT or tax ID; if your company doesn’t have one, [contact sales](https://tenzir.com/contact.md). For an annual or multi-year **Enterprise Contract** (PO/invoice billing, custom committed volume pricing, custom MSA/DPA, or a contractual SLA), contact an [authorized Tenzir Partner](https://tenzir.com/company/partners.md) or [Tenzir Sales](https://tenzir.com/contact.md).
+2. To upgrade from Community to Enterprise, select **Upgrade** under **Enterprise**. You complete setup through Stripe Checkout to start a self-serve monthly Enterprise subscription by credit card. Checkout asks for your company name and, in most countries, your VAT or tax ID; if your company doesn’t have one, [contact sales](https://tenzir.com/contact). For an annual or multi-year **Enterprise Contract** (PO/invoice billing, custom committed volume pricing, custom MSA/DPA, or a contractual SLA), contact an [authorized Tenzir Partner](https://tenzir.com/company/partners) or [Tenzir Sales](https://tenzir.com/contact).
 3. To downgrade from Enterprise to Community, select **Downgrade** under **Community**. The Stripe Customer Portal schedules cancellation at the end of the current UTC calendar month.
 4. While a downgrade is scheduled, **Settings → Billing** displays a **Scheduled downgrade** banner showing the effective date and any workspaces, deployments, ingest endpoints, or roles that exceed Community limits. Bring those resources within Community limits before period end, or select **Keep Enterprise** (in the banner or the **Plans** dialog) to cancel the scheduled downgrade.
 
@@ -55,7 +55,7 @@ An inquiry from your card issuer or bank isn’t a chargeback. To settle a billi
 
 A good-faith chargeback over a stolen card, a duplicate charge, or a payment-processing error isn’t a breach, doesn’t end your subscription, and doesn’t affect credits from other purchases. Tenzir suspends or restricts affected services only while needed for a material payment or fraud risk during the dispute.
 
-Because usage is metered per UTC day, a cancellation or suspension takes effect at 00:00 UTC on the day Tenzir processes it. None of that day’s usage, including usage earlier that day, is covered by those credits; it draws on other credits or is billed at the pay-as-you-go rate. Under **Credits**, canceled and suspended credits show as **Revoked**. See our [Terms and Conditions](https://tenzir.com/legal/terms-and-conditions.md) for the full legal terms.
+Because usage is metered per UTC day, a cancellation or suspension takes effect at 00:00 UTC on the day Tenzir processes it. None of that day’s usage, including usage earlier that day, is covered by those credits; it draws on other credits or is billed at the pay-as-you-go rate. Under **Credits**, canceled and suspended credits show as **Revoked**. See our [Terms and Conditions](https://tenzir.com/legal/terms-and-conditions) for the full legal terms.
 
 ## Set a monthly budget
 

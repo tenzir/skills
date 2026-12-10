@@ -211,7 +211,7 @@ Printers and direct sinks report the events they receive as egress events and th
 Egress carries no separate per-GB Tenzir charge, with the following networking and Fair Use rules:
 
 * **Self-hosted egress:** Free and never billed on any edition, and never counts toward Community’s daily self-hosted ingress allowance.
-* **Tenzir-hosted egress:** Carries no separate Tenzir charge under our [Fair Use Policy](https://tenzir.com/legal/terms-and-conditions.md). Traffic from Tenzir-hosted deployments to Google Cloud APIs in the same region bypasses Cloud NAT and is excluded from hosted internet egress accounting. Any third-party cloud provider or destination ingress, storage, or transfer fees remain separate.
+* **Tenzir-hosted egress:** Carries no separate Tenzir charge under our [Fair Use Policy](https://tenzir.com/legal/terms-and-conditions). Traffic from Tenzir-hosted deployments to Google Cloud APIs in the same region bypasses Cloud NAT and is excluded from hosted internet egress accounting. Any third-party cloud provider or destination ingress, storage, or transfer fees remain separate.
 * **Outbound IPs:** Base Tenzir-hosted deployments use dynamic outbound IP addresses; dedicated static egress IPs are a planned paid add-on.
 
 ## Credits and rates
@@ -259,7 +259,7 @@ Enterprise organizations have no workspace, deployment, ingest endpoint, or volu
   | `150,000` to `499,999` credits | `12%`                | `€0.88` / `$0.88` |
   | `500,000+` credits             | `15%`                | `€0.85` / `$0.85` |
 
-* **Enterprise Contracts:** Committed annual and multi-year Enterprise Contracts (including for workloads from `€1,500` / `$1,500` per month, or when you need PO/invoice billing, custom MSA/DPA, or a contractual SLA) are available through [authorized Tenzir Partners](https://tenzir.com/company/partners.md) or [Tenzir Sales](https://tenzir.com/contact.md).
+* **Enterprise Contracts:** Committed annual and multi-year Enterprise Contracts (including for workloads from `€1,500` / `$1,500` per month, or when you need PO/invoice billing, custom MSA/DPA, or a contractual SLA) are available through [authorized Tenzir Partners](https://tenzir.com/company/partners) or [Tenzir Sales](https://tenzir.com/contact).
 
 * **Optional PAYG budgets:** You can configure an optional monthly spending budget in your organization’s currency. A budget tracks PAYG usage only (excluding any monthly minimum-spend shortfall, taxes, and prepaid credit purchases) and is not a hard invoice cap: usage arriving before enforcement completes or during a grace period remains billable. A warning fires at 90%. At 100%, Tenzir-hosted deployments and ingest endpoints enter a 24-hour grace period (continuing to run and accept billable traffic) before sticky suspension (`403` on ingest endpoints), while self-hosted deployments enter a 7-day grace period before configuration updates lock. Suspended resources stay suspended until you raise or remove the budget or add credits and trigger an explicit resume. When no budget is set, deployments and ingest endpoints keep operating normally on PAYG.
 
@@ -273,7 +273,7 @@ Community is free with no credit card and enforces the following resource limits
 * **Suspension:** When a Community organization reaches zero credits or exceeds the hosted internet egress guardrail, its Tenzir-hosted deployment suspends immediately (0-hour grace) and its ingest endpoint refuses new HTTP requests immediately with `403`. Both stay suspended until you upgrade to Enterprise or receive new credits and explicitly resume them.
 * **Downgrading from Enterprise to Community:** Moving an Enterprise organization to Community takes effect at the end of the current UTC calendar month, regardless of resource counts. Resources that exceed Community limits (at most one workspace, at most one deployment in total, at most one ingest endpoint, and no Large or X-Large Tenzir-hosted deployment) are then restricted until the organization is back within those limits or upgrades back to Enterprise; you can still export and delete them. Downgrading does not pause credit expiration.
 
-Our [pricing page](https://tenzir.com/pricing.md) lists the full plan comparison and includes a cost calculator for your workload.
+Our [pricing page](https://tenzir.com/pricing) lists the full plan comparison and includes a cost calculator for your workload.
 
 ## Internal traffic does not count
 
@@ -318,5 +318,5 @@ Tenzir reports what each operator can measure directly and estimates only where 
 * [Transpilation](transpilation.md)
 * [Receive events with ingest endpoints](../guides/collect/receive-events-with-ingest-endpoints.md)
 * [CLI](../reference/cli.md)
-* [API](../reference/api.md)
+* [API](https://tenzir.com/docs/reference/api)
 * [MCP](../reference/mcp.md)

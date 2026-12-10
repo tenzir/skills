@@ -17,7 +17,7 @@ A badge next to the title of a reference page shows its level:
 
 | Level      | What you can rely on                                                                                                                                                                   |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Evolving   | Ready to use. Its names, options, behavior, and output may change or go away in any release. The [changelog](https://tenzir.com/changelog.md) describes what changed.                  |
+| Evolving   | Ready to use. Its names, options, behavior, and output may change or go away in any release. The [changelog](https://tenzir.com/changelog/) describes what changed.                    |
 | Stable     | Ready to use. Breaking changes are [announced](stability.md#breaking-changes-to-stable-interfaces) at least three months ahead, with few exceptions. |
 | Deprecated | Scheduled for removal. The page names a replacement if there is one.                                                                                                                   |
 
@@ -38,6 +38,6 @@ The stability levels apply to what the reference describes. They don’t cover:
 * Operators, options, flags, and fields that the reference doesn’t describe.
 * The wording of diagnostics and log messages.
 * The data that deployments and the platform exchange with each other, and the state that a deployment keeps in its object store.
-* The [test framework](test-framework.md) and the [ship framework](ship-framework.md), which have releases of their own.
+* The [test framework](https://tenzir.com/docs/reference/test-framework/) and the [ship framework](https://tenzir.com/docs/reference/ship-framework/), which have releases of their own.
 
-The stability levels describe how we develop Tenzir. They don’t change our [Terms and Conditions](https://tenzir.com/legal/terms-and-conditions.md) or any other agreement you have with us.
+The stability levels describe how we develop Tenzir. They don’t change our [Terms and Conditions](https://tenzir.com/legal/terms-and-conditions) or any other agreement you have with us.

@@ -160,6 +160,6 @@ y = x.parse_cef()
 * [`read_cef`](../operators/read_cef.md)
 * [`read_syslog`](../operators/read_syslog.md)
 * [Parse string fields](../../guides/parse/parse-string-fields.md)
-* [Syslog](https://tenzir.com/product/integrations/syslog.md)
+* [Syslog](https://tenzir.com/product/integrations/syslog)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

@@ -186,7 +186,7 @@ Create a key with that policy, or give an existing key a new one:
     --policy '[[{"target":{"_tag":"Workspace"},"relationships":[]},["Workspace.listDeployments"]]]'
   ```
 
-Give each script its own key with the smallest policy that works. A request that the policy doesn’t allow fails with `403`, and the operation in the [API reference](../reference/api.md#permissions) names the action it requires. A policy may grant only actions that you hold yourself.
+Give each script its own key with the smallest policy that works. A request that the policy doesn’t allow fails with `403`, and the operation in the [API reference](https://tenzir.com/docs/reference/api/#permissions) names the action it requires. A policy may grant only actions that you hold yourself.
 
 Agents act as you
 

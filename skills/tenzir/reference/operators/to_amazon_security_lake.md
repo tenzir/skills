@@ -118,6 +118,6 @@ to_amazon_security_lake $s3_uri,
 * [`ocsf_cast`](../functions/ocsf_cast.md)
 * [`to_s3`](to_s3.md)
 * [Write partitioned files](../../guides/store/write-partitioned-files.md)
-* [Amazon Security Lake](https://tenzir.com/product/integrations/amazon/security-lake.md)
+* [Security lake](https://tenzir.com/product/integrations/amazon/security-lake)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

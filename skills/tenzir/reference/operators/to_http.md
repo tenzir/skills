@@ -244,6 +244,6 @@ This reduces the bytes sent over the network. The server decompresses the body a
 * [`each`](each.md)
 * [`every`](every.md)
 * [Fetch via HTTP and APIs](../../guides/collect/fetch-via-http-and-apis.md)
-* [HTTP](https://tenzir.com/product/integrations/http.md)
+* [Http](https://tenzir.com/product/integrations/http)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

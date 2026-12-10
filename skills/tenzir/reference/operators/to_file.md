@@ -119,6 +119,6 @@ to_file "/tmp/logs/events_{uuid}.json", timeout=1min {
 
 * [`from_file`](from_file.md)
 * [`to_file`](to_file.md)
-* [File](https://tenzir.com/product/integrations/file.md)
+* [File](https://tenzir.com/product/integrations/file)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

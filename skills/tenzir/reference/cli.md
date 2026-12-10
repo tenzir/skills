@@ -9,7 +9,7 @@ section: "Docs"
 
 > The tenzir command runs pipelines on your machine and on your deployments, runs a deployment on your machine, and does everything the platform offers from a terminal, under the same permissions as the app, the API, and the MCP server. This page lists its settings and commands. Our guide on connecting to Tenzir installs it.
 
-The `tenzir` command runs pipelines on your machine and on your deployments, runs a deployment on your machine, and does everything the [platform](../explanations/platform.md) offers from a terminal, under the same permissions as the app, the [API](api.md), and the [MCP server](mcp.md). This page lists its settings and commands. Our guide on [connecting to Tenzir](../guides/connect-to-tenzir.md) installs it.
+The `tenzir` command runs pipelines on your machine and on your deployments, runs a deployment on your machine, and does everything the [platform](../explanations/platform.md) offers from a terminal, under the same permissions as the app, the [API](https://tenzir.com/docs/reference/api/), and the [MCP server](mcp.md). This page lists its settings and commands. Our guide on [connecting to Tenzir](../guides/connect-to-tenzir.md) installs it.
 
 Run `tenzir` without arguments for the commands most people start with, `tenzir help --all` for every command, and `tenzir help <command>` for the subcommands, flags, and examples of one. Agents learn the command the same way.
 

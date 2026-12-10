@@ -105,7 +105,7 @@ write_syslog
 * [`read_syslog`](../operators/read_syslog.md)
 * [`write_syslog`](../operators/write_syslog.md)
 * [`parse_leef`](parse_leef.md)
-* [IBM QRadar](https://tenzir.com/product/integrations/qradar.md)
-* [Syslog](https://tenzir.com/product/integrations/syslog.md)
+* [Qradar](https://tenzir.com/product/integrations/qradar)
+* [Syslog](https://tenzir.com/product/integrations/syslog)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

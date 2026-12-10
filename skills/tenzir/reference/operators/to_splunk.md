@@ -265,7 +265,7 @@ to_splunk "https://localhost:8088",
 ## See Also
 
 * [Map to CIM](../../guides/normalize/map-to-cim.md)
-* [Splunk](https://tenzir.com/product/integrations/splunk.md)
+* [Splunk](https://tenzir.com/product/integrations/splunk)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

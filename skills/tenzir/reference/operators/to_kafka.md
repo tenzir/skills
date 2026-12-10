@@ -145,7 +145,7 @@ to_kafka "events", options={"compression.type": "none"}
 ## See Also
 
 * [`from_kafka`](from_kafka.md)
-* [Kafka](https://tenzir.com/product/integrations/kafka.md)
+* [Kafka](https://tenzir.com/product/integrations/kafka)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

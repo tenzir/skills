@@ -184,7 +184,7 @@ When you provide a `schema` or `selector`, the last value of a repeated key wins
 * [`write_syslog`](write_syslog.md)
 * [`parse_leef`](../functions/parse_leef.md)
 * [`print_leef`](../functions/print_leef.md)
-* [IBM QRadar](https://tenzir.com/product/integrations/qradar.md)
-* [Syslog](https://tenzir.com/product/integrations/syslog.md)
+* [Qradar](https://tenzir.com/product/integrations/qradar)
+* [Syslog](https://tenzir.com/product/integrations/syslog)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

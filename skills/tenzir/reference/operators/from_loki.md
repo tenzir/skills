@@ -309,7 +309,7 @@ head 50
 
 * [`from_loki_storage`](from_loki_storage.md)
 * [`to_loki`](to_loki.md)
-* [Grafana Loki](https://tenzir.com/product/integrations/grafana-loki.md)
+* [Grafana loki](https://tenzir.com/product/integrations/grafana-loki)
 * [LogQL](../optimizations/logql.md)
 * [Push queries to data stores](../../guides/search/push-queries-to-data-stores.md)
 * [Transpilation](../../explanations/transpilation.md)

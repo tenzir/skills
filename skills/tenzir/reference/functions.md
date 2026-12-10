@@ -1035,6 +1035,14 @@ Assigns enum strings of an OCSF event record from their integer counterparts and
 ocsf_derive(ocsf)
 ```
 
+### [ocsf\_populate\_observables](functions/ocsf_populate_observables.md)
+
+Populates an OCSF event record with schema-declared observables.
+
+```tql
+ocsf_populate_observables(ocsf)
+```
+
 ### [ocsf\_trim](functions/ocsf_trim.md)
 
 Drops fields from an OCSF event record to reduce its size.

@@ -542,6 +542,6 @@ from_file "/var/log/auth.log" {
 
 * [`write_syslog`](write_syslog.md)
 * [`parse_syslog`](../functions/parse_syslog.md)
-* [Syslog](https://tenzir.com/product/integrations/syslog.md)
+* [Syslog](https://tenzir.com/product/integrations/syslog)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

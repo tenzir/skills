@@ -20,8 +20,7 @@ description: >-
 
 > The security data pipeline platform.
 
-This map covers the documentation of Tenzir 7.0.0, the newest version, which is in preview.
-If the user works with an older version, read that version's index at <https://tenzir.com/docs/v<version>/llms.txt> instead; <https://tenzir.com/docs/versions.json> lists the published versions.
+This map covers the documentation of Tenzir 7.0.0.
 Every link below is relative to this map and leads to the Markdown version of a page, which you can read on its own. Online, the same pages are at <https://tenzir.com/docs/>.
 
 ## How to use this skill
@@ -132,119 +131,7 @@ Invite members and give them the roles they need, limit what scripts and AI agen
 
 Switch plans, manage your payment method and billing details, buy credit packs, set a monthly budget, download invoices, and resolve failed payments in the Tenzir Platform.
 
-### Collect
-
-#### [Overview](guides/collect.md)
-
-Read events and bytes from files, APIs, brokers, stores, and networks.
-
-##### [Read and watch files](guides/collect/read-and-watch-files.md)
-
-##### [Fetch via HTTP and APIs](guides/collect/fetch-via-http-and-apis.md)
-
-##### [Read from message brokers](guides/collect/read-from-message-brokers.md)
-
-##### [Read from data stores](guides/collect/read-from-data-stores.md)
-
-##### [Get data from the network](guides/collect/get-data-from-the-network.md)
-
-##### [Receive events with ingest endpoints](guides/collect/receive-events-with-ingest-endpoints.md)
-
-### Parse
-
-#### [Overview](guides/parse.md)
-
-Turn byte streams and text fields into structured events.
-
-##### [Parse delimited text](guides/parse/parse-delimited-text.md)
-
-##### [Parse binary data](guides/parse/parse-binary-data.md)
-
-##### [Parse string fields](guides/parse/parse-string-fields.md)
-
-##### [Clean up values](guides/parse/clean-up-values.md)
-
-### Shape
-
-#### [Overview](guides/shape.md)
-
-Prepare event fields and records for downstream processing.
-
-##### [Transform values](guides/shape/transform-values.md)
-
-##### [Manipulate strings](guides/shape/manipulate-strings.md)
-
-##### [Normalize event timestamps](guides/shape/normalize-event-timestamps.md)
-
-##### [Repair out-of-order events](guides/shape/repair-out-of-order-events.md)
-
-##### [Calculate with time](guides/shape/calculate-with-time.md)
-
-##### [Shape lists](guides/shape/shape-lists.md)
-
-##### [Shape records](guides/shape/shape-records.md)
-
-##### [Reshape complex data](guides/shape/reshape-complex-data.md)
-
-##### [Convert data formats](guides/shape/convert-data-formats.md)
-
-### Normalize
-
-#### [Overview](guides/normalize.md)
-
-Map source-specific events into a shared schema.
-
-##### [Map to ASIM](guides/normalize/map-to-asim.md)
-
-##### [Map to CIM](guides/normalize/map-to-cim.md)
-
-##### [Map to ECS](guides/normalize/map-to-ecs.md)
-
-##### [Map to OCSF](guides/normalize/map-to-ocsf.md)
-
-##### [Map to UDM](guides/normalize/map-to-udm.md)
-
-### Optimize
-
-#### [Overview](guides/optimize.md)
-
-Reduce data volume and processing work in a pipeline.
-
-##### [Filter and select data](guides/optimize/filter-and-select-data.md)
-
-##### [Slice and sample data](guides/optimize/slice-and-sample-data.md)
-
-##### [Deduplicate events](guides/optimize/deduplicate-events.md)
-
-### Protect
-
-#### [Overview](guides/protect.md)
-
-Limit sensitive-data exposure while preserving useful structure.
-
-##### [Mask sensitive data](guides/protect/mask-sensitive-data.md)
-
-##### [Encrypt sensitive data](guides/protect/encrypt-sensitive-data.md)
-
-### Enrich
-
-#### [Overview](guides/enrich.md)
-
-Add context that the original event does not contain.
-
-##### [Declare contexts](guides/enrich/declare-contexts.md)
-
-##### [Use lookup tables](guides/enrich/use-lookup-tables.md)
-
-##### [Enrich with asset inventory](guides/enrich/enrich-with-asset-inventory.md)
-
-##### [Enrich with threat intel](guides/enrich/enrich-with-threat-intel.md)
-
-##### [Enrich events with AI](guides/enrich/enrich-events-with-ai.md)
-
-##### [Join event streams](guides/enrich/join-event-streams.md)
-
-### Analyze
+### Work with data
 
 #### [Overview](guides/analyze.md)
 
@@ -266,7 +153,21 @@ Summarize event streams and compare current activity with prior behavior.
 
 ##### [Find cardinality spikes](guides/analyze/find-cardinality-spikes.md)
 
-### Detect
+#### [Overview](guides/collect.md)
+
+Read events and bytes from files, APIs, brokers, stores, and networks.
+
+##### [Read and watch files](guides/collect/read-and-watch-files.md)
+
+##### [Fetch via HTTP and APIs](guides/collect/fetch-via-http-and-apis.md)
+
+##### [Read from message brokers](guides/collect/read-from-message-brokers.md)
+
+##### [Read from data stores](guides/collect/read-from-data-stores.md)
+
+##### [Get data from the network](guides/collect/get-data-from-the-network.md)
+
+##### [Receive events with ingest endpoints](guides/collect/receive-events-with-ingest-endpoints.md)
 
 #### [Overview](guides/detect.md)
 
@@ -290,27 +191,71 @@ Match security activity and model the resulting findings.
 
 ##### [Scan bytes with YARA](guides/detect/scan-bytes-with-yara.md)
 
-### Store
+#### [Overview](guides/enrich.md)
 
-#### [Overview](guides/store.md)
+Add context that the original event does not contain.
 
-Persist events for later search, replay, and analysis.
+##### [Declare contexts](guides/enrich/declare-contexts.md)
 
-##### [Write partitioned files](guides/store/write-partitioned-files.md)
+##### [Use lookup tables](guides/enrich/use-lookup-tables.md)
 
-### Search
+##### [Enrich with asset inventory](guides/enrich/enrich-with-asset-inventory.md)
 
-#### [Overview](guides/search.md)
+##### [Enrich with threat intel](guides/enrich/enrich-with-threat-intel.md)
 
-Push selective queries to data stores, search across heterogeneous backends in one pipeline, and scan Parquet archives in place.
+##### [Enrich events with AI](guides/enrich/enrich-events-with-ai.md)
 
-##### [Push queries to data stores](guides/search/push-queries-to-data-stores.md)
+##### [Join event streams](guides/enrich/join-event-streams.md)
 
-##### [Search across data stores](guides/search/search-across-data-stores.md)
+#### [Overview](guides/normalize.md)
 
-##### [Query open archives in place](guides/search/query-open-archives-in-place.md)
+Map source-specific events into a shared schema.
 
-### Route
+##### [Map to ASIM](guides/normalize/map-to-asim.md)
+
+##### [Map to CIM](guides/normalize/map-to-cim.md)
+
+##### [Map to ECS](guides/normalize/map-to-ecs.md)
+
+##### [Map to OCSF](guides/normalize/map-to-ocsf.md)
+
+##### [Map to UDM](guides/normalize/map-to-udm.md)
+
+#### [Overview](guides/optimize.md)
+
+Reduce data volume and processing work in a pipeline.
+
+##### [Filter and select data](guides/optimize/filter-and-select-data.md)
+
+##### [Slice and sample data](guides/optimize/slice-and-sample-data.md)
+
+##### [Deduplicate events](guides/optimize/deduplicate-events.md)
+
+#### [Overview](guides/parse.md)
+
+Turn byte streams and text fields into structured events.
+
+##### [Parse delimited text](guides/parse/parse-delimited-text.md)
+
+##### [Parse binary data](guides/parse/parse-binary-data.md)
+
+##### [Parse string fields](guides/parse/parse-string-fields.md)
+
+##### [Clean up values](guides/parse/clean-up-values.md)
+
+#### [Overview](guides/protect.md)
+
+Limit sensitive-data exposure while preserving useful structure.
+
+##### [Mask sensitive data](guides/protect/mask-sensitive-data.md)
+
+##### [Encrypt sensitive data](guides/protect/encrypt-sensitive-data.md)
+
+#### [Overview](guides/replay.md)
+
+Run stored events through live pipelines again.
+
+##### [Replay historical events](guides/replay/replay-historical-events.md)
 
 #### [Overview](guides/route.md)
 
@@ -326,13 +271,43 @@ Deliver event streams to the systems that need them.
 
 ##### [Load-balance pipelines](guides/route/load-balance-pipelines.md)
 
-### Replay
+#### [Overview](guides/search.md)
 
-#### [Overview](guides/replay.md)
+Push selective queries to data stores, search across heterogeneous backends in one pipeline, and scan Parquet archives in place.
 
-Run stored events through live pipelines again.
+##### [Push queries to data stores](guides/search/push-queries-to-data-stores.md)
 
-##### [Replay historical events](guides/replay/replay-historical-events.md)
+##### [Search across data stores](guides/search/search-across-data-stores.md)
+
+##### [Query open archives in place](guides/search/query-open-archives-in-place.md)
+
+#### [Overview](guides/shape.md)
+
+Prepare event fields and records for downstream processing.
+
+##### [Transform values](guides/shape/transform-values.md)
+
+##### [Manipulate strings](guides/shape/manipulate-strings.md)
+
+##### [Normalize event timestamps](guides/shape/normalize-event-timestamps.md)
+
+##### [Repair out-of-order events](guides/shape/repair-out-of-order-events.md)
+
+##### [Calculate with time](guides/shape/calculate-with-time.md)
+
+##### [Shape lists](guides/shape/shape-lists.md)
+
+##### [Shape records](guides/shape/shape-records.md)
+
+##### [Reshape complex data](guides/shape/reshape-complex-data.md)
+
+##### [Convert data formats](guides/shape/convert-data-formats.md)
+
+#### [Overview](guides/store.md)
+
+Persist events for later search, replay, and analysis.
+
+##### [Write partitioned files](guides/store/write-partitioned-files.md)
 
 ### Contribute
 
@@ -520,14 +495,6 @@ The package.lock file pins every package that a configuration uses to one versio
 
 A deployment is the program that runs your pipelines.
 
-#### [Test Framework](reference/test-framework.md)
-
-The tenzir-test harness discovers and runs integration tests for pipelines, fixtures, and custom runners.
-
-#### [Ship Framework](reference/ship-framework.md)
-
-tenzir-ship ships as a Python package that requires Python 3.12 or later.
-
 ### Security
 
 #### [AWS Authentication](reference/aws-authentication.md)
@@ -544,10 +511,6 @@ The platform decides every request with role-based access control: a member’s 
 
 ### Interfaces
 
-#### [Overview](reference/terraform.md)
-
-The Tenzir Terraform provider manages the platform as code: organizations, workspaces, access, secrets, ingest endpoints, deployments, and the files of a workspace’s configuration.
-
 #### [MCP](reference/mcp.md)
 
 The platform’s MCP server lets an AI agent do what you do in the app, with your permissions: run pipelines, read diagnostics, change the configuration, and manage deployments.
@@ -559,12 +522,6 @@ The tenzir command runs pipelines on your machine and on your deployments, runs 
 #### [Stability](reference/stability.md)
 
 Every reference page states how far you can rely on what it describes, so you know before you build on an operator, a command, or an API whether its interface may still change.
-
-### API
-
-#### [Overview](reference/api.md)
-
-The platform’s REST API offers everything that the app, the MCP server, and the CLI do, under the same permissions, for your own scripts and tools.
 
 ### Operators
 

@@ -147,6 +147,6 @@ this = string(message).parse_json()
 
 * [`to_nats`](to_nats.md)
 * [Read from message brokers](../../guides/collect/read-from-message-brokers.md)
-* [NATS](https://tenzir.com/product/integrations/nats.md)
+* [Nats](https://tenzir.com/product/integrations/nats)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

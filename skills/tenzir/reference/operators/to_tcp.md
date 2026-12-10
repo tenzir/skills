@@ -79,6 +79,6 @@ to_tcp "collector.example.com:5044", tls={} { write_json }
 * [`accept_tcp`](accept_tcp.md)
 * [`to_unix_socket`](to_unix_socket.md)
 * [`write_delimited`](write_delimited.md)
-* [TCP](https://tenzir.com/product/integrations/tcp.md)
+* [Tcp](https://tenzir.com/product/integrations/tcp)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

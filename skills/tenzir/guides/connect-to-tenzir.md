@@ -99,4 +99,4 @@ With your interface connected, add the deployments that run your pipelines, as o
 * [Platform](../explanations/platform.md)
 * [MCP](../reference/mcp.md)
 * [CLI](../reference/cli.md)
-* [API](../reference/api.md)
+* [API](https://tenzir.com/docs/reference/api)

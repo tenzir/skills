@@ -394,6 +394,6 @@ When the pipeline ends while an SPL2 search job is still running, the operator d
 * [`every`](every.md)
 * [`from_http`](from_http.md)
 * [`to_splunk`](to_splunk.md)
-* [Splunk](https://tenzir.com/product/integrations/splunk.md)
+* [Splunk](https://tenzir.com/product/integrations/splunk)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

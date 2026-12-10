@@ -146,6 +146,6 @@ from_sentinelone_data_lake "https://<tenant>.sentinelone.net",
 ## See Also
 
 * [`to_sentinelone_data_lake`](to_sentinelone_data_lake.md)
-* [SentinelOne Data Lake](https://tenzir.com/product/integrations/sentinelone-data-lake.md)
+* [Sentinelone data lake](https://tenzir.com/product/integrations/sentinelone-data-lake)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
