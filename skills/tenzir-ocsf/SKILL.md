@@ -21,16 +21,16 @@ Pick the OCSF version in this order:
 3. The `metadata.version` of the events at hand, which is also the version a
    product emits.
 4. For a new mapping, the version its surrounding mappings and consumers use.
-5. Otherwise v1.10.0, the latest stable version,
+5. Otherwise v1.9.0, the latest stable version,
    which also answers general schema questions.
 
 To compare or migrate, name the version of each statement; otherwise stay
 within one version per answer.
 
-Available: v1.0.0 through v1.10.0 and v1.11.0-dev (unreleased).
+Available: v1.0.0 through v1.9.0 and v1.11.0-dev (unreleased).
 Each version directory is complete, including extensions and constraints.
 
-Paths below use `v1.10.0/`; swap in the version you need.
+Paths below use `v1.9.0/`; swap in the version you need.
 
 ## Data files
 
@@ -38,17 +38,17 @@ All paths are relative to this skill's directory. Run searches from there.
 
 | File | Contents |
 | --- | --- |
-| [`v1.10.0/version.yaml`](v1.10.0/version.yaml) | Status, source commit, extensions, and changes since the previous version |
-| [`v1.10.0/changelog.md`](v1.10.0/changelog.md) | Upstream release notes: added, improved, deprecated, and fixed items with PR links |
-| [`v1.10.0/categories.yaml`](v1.10.0/categories.yaml) | Categories with UID and classes |
-| [`v1.10.0/classes.yaml`](v1.10.0/classes.yaml) | Class index: UID, category, summary, `activities`, path |
-| `v1.10.0/classes/{name}.yaml` | One class, fully resolved |
-| [`v1.10.0/objects.yaml`](v1.10.0/objects.yaml) | Object index: group, summary, path |
-| `v1.10.0/objects/{name}.yaml` | One object, fully resolved |
-| [`v1.10.0/profiles.yaml`](v1.10.0/profiles.yaml) | Profiles with their attributes and `applies_to` |
-| [`v1.10.0/attributes.yaml`](v1.10.0/attributes.yaml) | Attribute dictionary with `used_by` |
-| [`v1.10.0/types.yaml`](v1.10.0/types.yaml) | Data types with base type, constraints, and observable type ID |
-| `v1.10.0/extensions/{ext}/{classes,objects}/{name}.yaml` | Extension classes and objects, and patches of core items |
+| [`v1.9.0/version.yaml`](v1.9.0/version.yaml) | Status, source commit, extensions, and changes since the previous version |
+| [`v1.9.0/changelog.md`](v1.9.0/changelog.md) | Upstream release notes: added, improved, deprecated, and fixed items with PR links |
+| [`v1.9.0/categories.yaml`](v1.9.0/categories.yaml) | Categories with UID and classes |
+| [`v1.9.0/classes.yaml`](v1.9.0/classes.yaml) | Class index: UID, category, summary, `activities`, path |
+| `v1.9.0/classes/{name}.yaml` | One class, fully resolved |
+| [`v1.9.0/objects.yaml`](v1.9.0/objects.yaml) | Object index: group, summary, path |
+| `v1.9.0/objects/{name}.yaml` | One object, fully resolved |
+| [`v1.9.0/profiles.yaml`](v1.9.0/profiles.yaml) | Profiles with their attributes and `applies_to` |
+| [`v1.9.0/attributes.yaml`](v1.9.0/attributes.yaml) | Attribute dictionary with `used_by` |
+| [`v1.9.0/types.yaml`](v1.9.0/types.yaml) | Data types with base type, constraints, and observable type ID |
+| `v1.9.0/extensions/{ext}/{classes,objects}/{name}.yaml` | Extension classes and objects, and patches of core items |
 
 Names resolve within the same version: `object: actor` →
 `objects/actor.yaml`; `object: win/reg_key` →
@@ -59,16 +59,16 @@ file; `type`, `profile`, and `category` → the key in `types.yaml`,
 
 Searches that avoid opening many files:
 
-- Find a class by keyword: `grep -n -i "keyword" v1.10.0/classes.yaml`
-- Show one class entry by name: `grep -n -A 8 "^- name: authentication$" v1.10.0/classes.yaml`
-- Show one class entry by UID: `grep -n -B 2 -A 8 "^  uid: 3002$" v1.10.0/classes.yaml`
+- Find a class by keyword: `grep -n -i "keyword" v1.9.0/classes.yaml`
+- Show one class entry by name: `grep -n -A 8 "^- name: authentication$" v1.9.0/classes.yaml`
+- Show one class entry by UID: `grep -n -B 2 -A 8 "^  uid: 3002$" v1.9.0/classes.yaml`
 - `classes.yaml` and `objects.yaml` are lists of `- name:` entries. Extension
   items carry their extension in the name, such as
   `win/windows_service_activity`, and every entry has the `path` of its file.
   Open classes and objects through that `path`.
-- Find an attribute and where it is used: `grep -n -A 12 "^src_endpoint:" v1.10.0/attributes.yaml`
-- Jump to an attribute in a class: `grep -n -A 20 "^  actor:" v1.10.0/classes/process_activity.yaml`
-- Find what holds an object: `referenced_by` in `v1.10.0/objects/{name}.yaml`
+- Find an attribute and where it is used: `grep -n -A 12 "^src_endpoint:" v1.9.0/attributes.yaml`
+- Jump to an attribute in a class: `grep -n -A 20 "^  actor:" v1.9.0/classes/process_activity.yaml`
+- Find what holds an object: `referenced_by` in `v1.9.0/objects/{name}.yaml`
 
 ## Reading class and object files
 
