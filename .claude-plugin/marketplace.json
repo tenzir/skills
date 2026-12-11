@@ -11,6 +11,7 @@
       "displayName": "Tenzir Skills",
       "source": "./",
       "skills": [
+        "./skills/tenzir-application-security-logging",
         "./skills/tenzir-asim",
         "./skills/tenzir-cef",
         "./skills/tenzir-cim",
