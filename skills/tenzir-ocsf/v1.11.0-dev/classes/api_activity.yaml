@@ -8,6 +8,8 @@ category_uid: 6
 extends: application
 description: 'API events describe general API activities: create, read, update, delete and list.'
 profiles: [ai_operation, cloud, container, data_classification, datetime, host, osint, physical_site, record_integrity, security_control, trace]
+constraints:
+  at_least_one: [actor, ai_agent]
 attributes:
   activity_id:
     caption: Activity ID
@@ -38,13 +40,6 @@ attributes:
       99:
         caption: Other
         description: The event activity is not mapped. See the `activity_name` attribute, which contains a data source specific value.
-  actor:
-    caption: Actor
-    type: object_t
-    object: actor
-    requirement: required
-    group: primary
-    description: The user, process, or service that initiated the activity on the host. For system-level events this is typically a process; for IAM events it is typically a user or role.
   api:
     caption: API Details
     type: object_t
@@ -96,6 +91,20 @@ attributes:
     sibling: type_name
     description: 'The event/finding type ID. It identifies the event''s semantics and structure. Producers and mappers must compute this as `class_uid * 100 + activity_id`. It uniquely identifies the combination of event class and activity across the entire schema. For example, `Detection Finding: Create` is `200401`.'
   action_id: {caption: Action ID, type: integer_t, requirement: recommended, group: primary, profile: security_control, sibling: action, enum: {0: Unknown, 1: Allowed, 2: Denied, 3: Observed, 4: Modified, 99: Other}, from: base_event}
+  actor:
+    caption: Actor
+    type: object_t
+    object: actor
+    requirement: recommended
+    group: primary
+    description: The user, process, or service that initiated the activity on the host. For system-level events this is typically a process; for IAM events it is typically a user or role.
+  ai_agent:
+    caption: AI Agent
+    type: object_t
+    object: ai_agent
+    requirement: recommended
+    group: primary
+    description: The autonomous AI agent that initiated the API call. When an agent made the call, describe it here and use `actor` for the security principal the call was authenticated or authorized as, if there is one.
   ai_model: {caption: AI Model, type: object_t, object: ai_model, requirement: recommended, group: context, profile: ai_operation, from: application}
   confidence_id: {caption: Confidence ID, type: integer_t, requirement: recommended, group: context, profile: security_control, sibling: confidence, enum: {0: Unknown, 1: Low, 2: Medium, 3: High, 99: Other}, from: base_event}
   device: {caption: Device, type: object_t, object: device, requirement: recommended, group: primary, profile: host, observable: 20, from: base_event}
@@ -186,7 +195,6 @@ attributes:
   action: {caption: Action, type: string_t, requirement: optional, group: primary, profile: security_control, from: base_event}
   activity_name: {caption: Activity, type: string_t, requirement: optional, group: classification, from: base_event}
   additional_firewall_rules: {caption: Additional Security Control Rules, type: object_t, object: firewall_rule_evaluation, array: true, requirement: optional, group: primary, profile: security_control, from: base_event}
-  ai_agent: {caption: AI Agent, type: object_t, object: ai_agent, requirement: optional, group: context, profile: ai_operation, from: application}
   ai_capability: {caption: AI Capability, type: object_t, object: ai_capability, requirement: optional, group: context, profile: ai_operation, from: application}
   ai_status: {caption: AI Status, type: object_t, object: ai_status, requirement: optional, group: context, profile: ai_operation, from: application}
   attacks: {caption: MITRE ATT&CK® and ATLAS™ Details, type: object_t, object: attack, array: true, requirement: optional, group: primary, profile: security_control, from: base_event}
