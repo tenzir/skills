@@ -3,7 +3,7 @@ status: development
 source:
   repository: https://github.com/ocsf/ocsf-schema.git
   ref: main
-  commit: 8f2d17bfd332fd5c64cda7cb5f64b90712da2e0c
+  commit: 46ec52ee766c8836903862be0ac5e4d912d26f47
   compiler: ocsf-schema-compiler 1.1.1
 extensions:
   linux:
