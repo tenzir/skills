@@ -29,7 +29,9 @@ not be edited by hand here:
 
 The nightly sync copies `skills/tenzir/` from the agent map of the default
 documentation at <https://tenzir.com/docs/SKILL.md>, so the skill follows
-whichever version the website serves at `/docs/`.
+whichever version the website serves at `/docs/`. It also copies the
+integration pages that the docs link, from `/product/integrations/` into
+`skills/tenzir/integrations/`.
 
 ## Skill authoring guidelines
 

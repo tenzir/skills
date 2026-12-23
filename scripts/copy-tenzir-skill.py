@@ -16,9 +16,14 @@ absolute links below ``/docs/`` as well, except into the versioned docs of
 other releases. It rejects redirects, so no page of another release or site
 enters the skill.
 
+The integration pages live outside the docs, at ``/product/integrations/``,
+and follow no Tenzir version. The docs link them, so the copy follows those
+links too and keeps the pages below ``integrations/``, next to their catalog
+``integrations.md``.
+
 The copy rewrites links to the pages it copied into paths relative to the
 linking file, keeping their anchors, so the skill navigates offline. It leaves
-links in code and links outside the docs as they are.
+links in code and links to other pages as they are.
 """
 
 from __future__ import annotations
@@ -39,6 +44,9 @@ from pathlib import Path
 from urllib.parse import urldefrag, urljoin
 
 SKILL_MAP = "SKILL.md"
+# The catalog of the integrations and the directory of their pages, which
+# have these paths both below the website's /product/ and in the copy.
+INTEGRATIONS = "integrations"
 USER_AGENT = "tenzir-skills-sync (+https://github.com/tenzir/skills)"
 
 # Pages of other corpora below a docs root, which the copy never follows.
@@ -75,9 +83,9 @@ def fetch(url: str) -> tuple[str, bytes]:
 def map_links(markdown: str, href_map: Callable[[str], str]) -> str:
     """A Markdown text with its link destinations outside code mapped.
 
-    Inline links and reference definitions get the mapped destination.
-    Autolinks are passed to the mapping but keep their destination, because
-    an autolink can only hold an absolute URL.
+    Inline links and reference definitions get the mapped destination. An
+    autolink can only hold an absolute URL, so one whose destination the
+    mapping changes becomes an inline link that shows its new destination.
     """
     out: list[str] = []
     fence = None
@@ -105,9 +113,14 @@ def map_links(markdown: str, href_map: Callable[[str], str]) -> str:
 
 
 def map_prose(text: str, href_map: Callable[[str], str]) -> str:
-    for url in AUTOLINK.findall(text):
-        href_map(url)
-    return INLINE_LINK.sub(lambda m: m.group(1) + href_map(m.group(2)), text)
+    def autolink(match: re.Match[str]) -> str:
+        mapped = href_map(match.group(1))
+        return match.group(0) if mapped == match.group(1) else f"[{mapped}]({mapped})"
+
+    # Inline links first, so that the links autolinks become are not mapped
+    # a second time.
+    text = INLINE_LINK.sub(lambda m: m.group(1) + href_map(m.group(2)), text)
+    return AUTOLINK.sub(autolink, text)
 
 
 def links(markdown: str) -> list[str]:
@@ -131,6 +144,50 @@ def docs_path(href: str, page_url: str, root: str) -> str | None:
     if path == SKILL_MAP or OTHER_CORPUS.match(path) or not safe_path(path):
         return None
     return path
+
+
+def is_integration(path: str) -> bool:
+    return path == f"{INTEGRATIONS}.md" or path.startswith(f"{INTEGRATIONS}/")
+
+
+def product_root(root: str) -> str:
+    """The address of the product pages of the website with this docs root."""
+    return root.removesuffix("docs/") + "product/"
+
+
+def integration_path(href: str, page_url: str, root: str) -> str | None:
+    """The path of a link in the copy, if it leads to an integration page.
+
+    The docs link the integration pages themselves, without `.md`, and the
+    twins link each other.
+    """
+    url = urldefrag(urljoin(page_url, href)).url.split("?")[0].rstrip("/")
+    product = product_root(root)
+    if not url.startswith(product):
+        return None
+    path = url[len(product) :]
+    if not path.endswith(".md"):
+        if "." in posixpath.basename(path):
+            return None
+        path += ".md"
+    return path if is_integration(path) and safe_path(path) else None
+
+
+def copy_path(href: str, page_url: str, root: str) -> str | None:
+    """The path of a link in the copy, if it leads to a page the copy takes."""
+    path = docs_path(href, page_url, root)
+    if path is None:
+        return integration_path(href, page_url, root)
+    if is_integration(path):
+        raise CopyError(
+            f"{root}{path} is a docs page where the copy keeps the integrations"
+        )
+    return path
+
+
+def source_url(path: str, root: str) -> str:
+    """The address the copy downloads a path from."""
+    return (product_root(root) if is_integration(path) else root) + path
 
 
 def safe_path(path: str) -> bool:
@@ -159,17 +216,22 @@ def crawl(root: str, jobs: int = 8) -> dict[str, bytes]:
 
     files = {SKILL_MAP: skill_map}
     # The map's links must resolve; the archive build checks that they do.
+    # The integration pages are not part of the docs, so a missing one
+    # only costs the skill that page.
     required = {
         path for href in links(text) if (path := docs_path(href, map_url, root))
+    }
+    linked = {
+        path for href in links(text) if (path := copy_path(href, map_url, root))
     }
     if not required:
         raise CopyError(f"{map_url} links no Markdown twins")
     skipped: list[str] = []
-    pending = sorted(required)
+    pending = sorted(linked)
     seen = set(pending)
 
     def get(path: str) -> tuple[str, bytes | None]:
-        url = root + path
+        url = source_url(path, root)
         try:
             final, body = fetch(url)
         except urllib.error.HTTPError as error:
@@ -198,7 +260,7 @@ def crawl(root: str, jobs: int = 8) -> dict[str, bytes]:
                 if path not in files:
                     continue
                 for href in links(files[path].decode()):
-                    target = docs_path(href, root + path, root)
+                    target = copy_path(href, source_url(path, root), root)
                     if target and target not in seen:
                         seen.add(target)
                         pending.append(target)
@@ -221,7 +283,7 @@ def local_href(href: str, path: str, files: dict[str, bytes], root: str) -> str:
     """A link of a copied page, relative to it if it leads to a copied page."""
     if not re.match(r"^(?:[a-z][a-z\d+.-]*:|/)", href, re.IGNORECASE):
         return href
-    target = docs_path(href, root + path, root)
+    target = copy_path(href, source_url(path, root), root)
     if target is None or target not in files:
         return href
     relative = posixpath.relpath(target, posixpath.dirname(path) or ".")
