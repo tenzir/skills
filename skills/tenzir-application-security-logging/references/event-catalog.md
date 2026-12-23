@@ -44,6 +44,15 @@ whether it succeeded or not.
   `idp` (the configured provider name) and `idp_session_id` when the
   assertion carries a session reference. A refused assertion has `reason`
   such as `assertion_invalid` or `account_not_provisioned`.
+- **When every request carries the credential**, as with basic auth or an
+  API key: no sign-in takes place, so write no `auth.login`. A failed check
+  is a refusal of the attempted action: write the record under that
+  action's event name, as for a [rejected session](#rejected-session), with
+  `method`, `reason: "invalid_credentials"` or `credentials_missing`, and
+  the requested target. A passed check needs no record of its own; the
+  record of the action carries `actor_id` and `method`. No `session_id`
+  exists. `actor_id` is the account the credential belongs to, also when
+  the account is a configured name shared by several people.
 - **Keep out**: the password, the issued token, the submitted login name,
   the assertion and ID token. The public response stays the same for every
   failure reason; the record carries the precise one.
@@ -59,10 +68,11 @@ whether it succeeded or not.
 Events `auth.logout`, `session.expire`, `session.revoke`. Write the record
 when the session stops being valid.
 
-- **Always**: `session_id` of the ended session, `actor_id` (who ended it),
-  `target_id` (whose session, when an administrator or a password change ended
-  it), `reason` for revocation (`password_changed`, `account_disabled`,
-  `admin_revoked`).
+- **Always**: `session_id` of the ended session, `actor_id` (who ended it).
+  An expiry has no actor.
+- **When someone else or a rule ended it**: `target_type: "user"`,
+  `target_id` (whose session) and `reason` (`password_changed`,
+  `account_disabled`, `admin_revoked`, `idle_timeout`).
 - **When several sessions end at once**: `sessions_revoked` with the count.
 - **Keep out**: the token.
 
@@ -104,6 +114,10 @@ challenge is issued and one when it is answered, expires or is abandoned.
 - **Keep out**: codes, secrets, recovery codes.
 - **Check**: `actor_id` and `session_id` appear only on the sign-in record
   written after verification succeeded.
+
+```json
+{"...":"...","event":"auth.mfa_verify","peer_address":"198.51.100.24","target_type":"user","target_id":"u42","factor":"totp","challenge_id":"4b1e6f0c-8a2d-4c9e-b3f7-0d5a6c7e8f91","outcome":"denied","reason":"invalid_code","status":401}
+```
 
 ## Password and credential change
 
@@ -152,6 +166,8 @@ confirmed, or when the change is refused or fails.
 - **Always**: `actor_id` (who made the change), `target_type: "user"`,
   `target_id` (whose permissions change), `old_role` and `new_role` (or the
   permission and scope granted or revoked), `decision`, `effect`.
+- **For a group membership**: `group_id` of the group the user joins or
+  leaves.
 - **On refusal**: the requested `target_id` (see
   [Refused access](#refused-access)) on every refusal, including a missing
   role and an invalid role value; the requested `new_role` when it is one of
@@ -177,18 +193,30 @@ else.
 - **On every record written while impersonating**: `actor_id` stays the real
   identity and `on_behalf_of` names the assumed one.
 
+```json
+{"...":"...","event":"impersonation.start","actor_id":"u7","tenant_id":"t1","target_type":"user","target_id":"u42","approval_id":"SUP-1182","expires_at":"2026-03-01T10:30:00Z","decision":"allow","outcome":"success","effect":"committed","status":200}
+```
+
 ## Refused access
 
 Event: the name of the action that was attempted, such as `report.read` or
 `claim.update`. Write the record when an authenticated caller is refused.
 
 - **Always**: `actor_id`, `tenant_id`, `decision: "deny"`,
-  `outcome: "denied"`, `effect: "none"`, `target_type`, the requested
-  `target_id`, `reason`. A refusal by role check carries the requested
-  `target_id` too, even though the object was never looked up.
+  `outcome: "denied"`, `target_type`, the requested `target_id`, `reason`.
+  A refusal by role check carries the requested `target_id` too, even though
+  the object was never looked up.
+- **When the refused action would have changed something**:
+  `effect: "none"`. A refused read has no `effect`.
 - **Requested `target_id`**: record it when it has the exact format the app
   generates (a UUID, an integer, a fixed prefix plus digits) or names an
   existing object. Leave any other caller-supplied string out.
+- **When the identifier grants access**, such as the token of a private
+  link: leave it out whether the lookup succeeded or not. Name a found
+  object by its internal ID. See
+  [Keep identifiers that grant access out of the log](../SKILL.md#rules-that-make-records-trustworthy).
+- **When the caller is anonymous**: the same record without `actor_id` and
+  `tenant_id`.
 - **Reasons**: `role_required` when the role is insufficient; `not_found`
   for both a missing object and an object the caller may not see, wherever
   the public answer is the same for both; a rule name such as
@@ -200,7 +228,7 @@ Event: the name of the action that was attempted, such as `report.read` or
   arbitrary text; the record has no `target_id`.
 
 ```json
-{"...":"...","event":"report.read","actor_id":"u42","tenant_id":"t1","session_id":"9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d","target_type":"report","target_id":"3f2b8c1e-6a4d-4e7f-9b0a-2c5d8e1f4a7b","decision":"deny","outcome":"denied","reason":"not_found","effect":"none","status":404}
+{"...":"...","event":"report.read","actor_id":"u42","tenant_id":"t1","session_id":"9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d","target_type":"report","target_id":"3f2b8c1e-6a4d-4e7f-9b0a-2c5d8e1f4a7b","decision":"deny","outcome":"denied","reason":"not_found","status":404}
 ```
 
 ## Sensitive read
@@ -227,7 +255,8 @@ record after the write is confirmed, or when it is refused or fails.
 - **On update**: `changed_fields` with the names of the fields whose values
   differ from before. When none differ: `effect: "none"`,
   `reason: "unchanged"`, `changed_fields: []`.
-- **When the object has a state**: `new_state` on create, `state` otherwise.
+- **When the object has a state**: `new_state` on create; `state` on an
+  update or delete that leaves the state as it was.
 - **When the write fails**: `outcome: "failed"`, `error_code`,
   `effect: "none"` when nothing was stored, `effect: "unknown"` otherwise.
 - **When the object is in the wrong state**: `outcome: "rejected"`,
@@ -247,9 +276,9 @@ transition is refused.
 - **Always**: `actor_id`, `tenant_id`, `target_type`, `target_id`,
   `old_state`, `new_state`, `effect`.
 - **On refusal**: `reason` such as `role_required`, `self_approval`,
-  `invalid_state`. `old_state` when the caller may see the object, and on
-  every `invalid_state` refusal, where the answer itself tells the caller
-  the state is wrong.
+  `invalid_state`. `state` (the current, unchanged state) when the caller
+  may see the object, and on every `invalid_state` refusal, where the answer
+  itself tells the caller the state is wrong.
 - **Check**: a successful rejection of a claim is `outcome: "success"` with
   `new_state: "rejected"`; a refused approval is `outcome: "denied"`.
 
@@ -282,7 +311,17 @@ and when a shared link is used.
 
 - **Always**: `actor_id`, `target_type`, `target_id`, `audience` (`user`,
   `group`, `public`), `share_id`, `expires_at` when set.
-- **Keep out**: the link and its token.
+- **`share_id`**: an internal reference stored beside the share. It is a
+  different value from the token in the link and grants no access.
+- **On `share.access`**: `share_id`, `target_type`, `target_id` and
+  `peer_address`; `actor_id` only when the visitor is signed in. A link that
+  matches no share gives a record without `share_id` and `target_id`, with
+  `reason: "not_found"`.
+- **Keep out**: the link and its token, on every one of these records.
+
+```json
+{"...":"...","event":"share.access","peer_address":"203.0.113.9","target_type":"report","target_id":"r7","share_id":"s-3391","audience":"public","outcome":"success","status":200}
+```
 
 ## Payment or other external effect
 
@@ -303,7 +342,7 @@ external system answers or the call gives up.
   effect. `receipt_id` is the join, so record it exactly as returned.
 - **On a repeat of a completed action, or an object in the wrong state**:
   `outcome: "rejected"`, `reason: "invalid_state"` or `already_completed`,
-  `old_state` with the current state, `effect: "none"`.
+  `state` with the current state, `effect: "none"`.
 - **Keep out**: card data, provider credentials, raw provider responses.
 - **Check**: count the calls the provider actually received and compare.
 
@@ -325,6 +364,10 @@ delivery confirmation or bounce arrives.
   the provider refused before accepting, `effect: "unknown"` on timeout.
 - **Keep out**: message bodies, recipient addresses unless policy allows
   them, links and tokens inside the message.
+
+```json
+{"...":"...","event":"email.submit","request_id":"c1a2e0f4-5b7d-4c3a-9e1f-8d2b6a4c0e9f","actor_id":"u42","tenant_id":"t1","provider":"mailer","message_type":"password_reset","receipt_id":"msg-77120","delivery":"accepted","outcome":"success","effect":"committed"}
+```
 
 ## Background job
 
@@ -362,6 +405,10 @@ automation invokes a tool that reads sensitive data or changes something.
 - **When approval was required**: `approval_id`.
 - **Keep out**: prompts, model output, raw tool arguments and results.
 
+```json
+{"...":"...","event":"tool.call","actor_id":"svc-assistant","on_behalf_of":"u42","tenant_id":"t1","tool":"refund_payment","tool_version":"3","target_type":"claim","target_id":"c81","approval_id":"ap-204","decision":"allow","outcome":"success","effect":"committed"}
+```
+
 ## Rejected input
 
 Event: the name of the attempted action when it is known, such as
@@ -375,8 +422,9 @@ input fails parsing or validation.
   `allowed_values`. For a property the app does not know: `rule:
   "unknown_field"` and no `field`.
 - **For a body that cannot be parsed**: `reason: "malformed_request"` and
-  nothing derived from the body: no actor, no target, no operation name. Add
-  `peer_address` only when the transport supplied it apart from the body.
+  nothing derived from the body: no actor, no target, no operation name.
+  What the transport supplied apart from the body still counts, such as
+  `peer_address` and an event name the route determines.
 - **When the request names a target**: `target_type` and `target_id` under
   the rule in [Refused access](#refused-access), so a rejected attempt on an
   object stays linked to it.
@@ -396,7 +444,8 @@ the failing action is known. Write it at the boundary that catches the error.
 
 - **Always**: `outcome: "failed"`, `error_code` (a fixed code such as
   `db_write_failed`), `error_class` (the exception type name), `stage`
-  (`validate`, `authorize`, `write`, `dependency`), `effect`.
+  (such as `startup`, `validate`, `authorize`, `write`, `dependency`,
+  `respond`), `effect`.
 - **For a dependency**: `dependency` with its configured name, `retryable`.
 - **Keep out**: the exception message, stack trace, SQL, connection strings
   and anything the dependency returned as text.
@@ -409,8 +458,9 @@ the failing action is known. Write it at the boundary that catches the error.
 
 ## Service start and stop
 
-Events `service.start`, `service.stop`. Write `service.start` once, when
-the service is ready to serve, as the first record of the run. Write
+Events `service.start`, `service.stop`. Write `service.start` once per
+run, at the moment the service is ready to serve. Records written earlier in
+the run, such as a migration, carry the same `instance_id`. Write
 `service.stop` on every orderly exit: end of input, shutdown request,
 termination signal.
 
@@ -427,8 +477,11 @@ termination signal.
 - **On stop**: `reason` (`end_of_input`, `signal`, `shutdown_requested`,
   `fatal_error`).
 - **Keep out**: environment variables, configuration values, secrets.
-- **Check**: run the process to a normal end and assert the first record is
-  `service.start` and the last is `service.stop`.
+- **When the run fails before it is ready**: no `service.start`; a
+  `service.stop` with `reason: "fatal_error"`.
+- **Check**: run the process to a normal end and assert exactly one
+  `service.start`, written before the first request record, and
+  `service.stop` as the last record.
 
 ```json
 {"time":"2026-03-01T09:00:00.000Z","event_id":"a7c4e1b8-2d5f-4a9c-8e3b-6f0d1c2e3a4b","event":"service.start","schema_version":1,"level":"info","service":"billing-portal","version":"2.4.1","environment":"production","instance_id":"7b1d4e0a-93c5-4f0e-8a3e-2f6f3f1c9d20"}
@@ -450,12 +503,16 @@ record when a setting that affects security or behavior changes at runtime.
 - **Keep out**: secret values and key material. Refer to a key by ID and
   version.
 
+```json
+{"...":"...","event":"feature_flag.change","actor_id":"u7","tenant_id":"t1","setting":"export.enabled","old_revision":"41","new_revision":"42","decision":"allow","outcome":"success","effect":"committed","status":200}
+```
+
 ## Rate limit or lockout
 
 Events `ratelimit.block`, `account.lock`, `account.unlock`. Write the record
 when a protective control acts.
 
-- **Always**: `rule` (the control's name), `threshold`, `window_s`,
+- **Always**: `control` (the control's name), `threshold`, `window_s`,
   `peer_address`, `target_id` when an account is affected, `action_taken`
   (`blocked`, `locked`, `challenged`).
 - **Volume**: after the first record of a block, write one summary record
@@ -463,6 +520,10 @@ when a protective control acts.
 - **When a gateway or WAF handles it**: its log is the record of what it
   blocked. Write these events for the controls the app enforces itself, and
   record `upstream_request_id` on the requests that pass, so both logs join.
+
+```json
+{"...":"...","event":"ratelimit.block","peer_address":"198.51.100.24","control":"login_per_address","threshold":10,"window_s":60,"action_taken":"blocked","suppressed_count":37,"outcome":"denied","reason":"rate_limited","level":"warning","status":429}
+```
 
 ## Audit log access and log failure
 
@@ -477,12 +538,16 @@ app cannot write a record.
   losses after the record left the process. The app covers its own audit
   views and its own write errors.
 
+```json
+{"...":"...","event":"audit.export","actor_id":"u7","tenant_id":"t1","scope":"tenant","record_count":1240,"format":"csv","decision":"allow","outcome":"success","status":200}
+```
+
 ## Any other event
 
 For an action the catalog lacks, write one record with:
 
 - `event`: `<object>.<action>` in the product's own words.
-- Who: `actor_id`, `tenant_id`, `session_id`.
+- Who: `actor_id`, `tenant_id`, `session_id`, as far as the app has them.
 - Joins: the reference another system uses for the same occurrence, when
   one took part.
 - To what: `target_type`, `target_id`.

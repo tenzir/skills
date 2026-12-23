@@ -30,23 +30,39 @@ facts.
 |---|---|---|
 | `auth.login` | Authentication 3002 | Logon 1 |
 | `auth.logout`, `session.expire`, `session.revoke` | Authentication 3002 | Logoff 2 |
-| `credential.change`, `credential.reset` | Account Change 3001 | Password Change 3, Password Reset 4 |
-| `account.create`, `account.enable`, `account.disable`, `account.delete` | Account Change 3001 | Create 1, Enable 2, Disable 5, Delete 6 |
-| `account.lock`, `account.unlock` | Account Change 3001 | Lock 9, Unlock 12 |
-| `role.change` | User Access Management 3005 | Assign Role 3, Remove Role 4 |
-| `permission.grant`, `permission.revoke` | User Access Management 3005 | Assign Privileges 1, Revoke Privileges 2 |
+| `impersonation.start` | Authentication 3002 | Account Switch 7, with `account_switch_type_id` Impersonate 2 |
+| `credential.change`, `credential.reset` | User Management 3007 | Password Change 8, Password Reset 9; Enable MFA Factors 12 and Disable MFA Factors 13 for an MFA factor |
+| `apikey.create`, `apikey.revoke` | User Management 3007 | Add Programmatic Credentials 18, Remove Programmatic Credentials 19 |
+| `account.create`, `account.enable`, `account.disable`, `account.delete` | User Management 3007 | Create 1, Enable 4, Disable 5, Delete 3 |
+| `account.lock`, `account.unlock` | User Management 3007 | Lock 6, Unlock 7 |
+| `role.change` | User Management 3007 | Assign Roles 16, Remove Roles 17 |
+| `permission.grant`, `permission.revoke` | User Management 3007 | Assign Privileges 14, Remove Privileges 15 |
 | `group.member_add`, `group.member_remove` | Group Management 3006 | Add User 3, Remove User 4 |
 | `<object>.read`, `.create`, `.update`, `.delete` | API Activity 6003 | Read 2, Create 1, Update 3, Delete 4 |
-| `<object>.export`, `share.create` | Web Resources Activity 6001 | Export 7, Share 8 |
+| `<object>.export`, `audit.export`, `share.create` | Web Resources Activity 6001 | Export 7, Share 8 |
+| `audit.read`, `tool.call` | API Activity 6003 | Read 2; for a tool call the activity of what the tool did |
+| `config.change`, `feature_flag.change`, `secret.rotate` | Entity Management 3004 | Update 3 |
 | Approvals, payments and other business actions | API Activity 6003 | Update 3, or Other 99 with `activity_name` |
 | `email.submit` | Email Activity 4009 | Send 1 |
 | `job.create`, `job.attempt` | API Activity 6003 for the request that triggered it | Create 1, Update 3 |
 | `request.reject` | API Activity 6003 | Other 99 |
-| `app.error` | Application Error 6008 | General Error 1 |
+| `app.error`, `log.write_failed` | Application Error 6008 | General Error 1 |
 | `service.start`, `service.stop` | Application Lifecycle 6002 | Start 3, Stop 4 |
 
 A refused or failed action maps to the same class as its success, with
 `status_id` Failure.
+
+User Management 3007 exists from OCSF 1.9.0, which deprecates Account Change
+3001 and User Access Management 3005 in its favor. For a target version
+before 1.9.0, use those two classes and look up their activity IDs, which
+differ from the ones above.
+
+Keep every other event native: `auth.mfa_challenge`, `auth.mfa_verify`
+(their result goes to `is_mfa` and `auth_factors` on the Logon event that
+follows), `impersonation.stop`,
+`share.revoke`, `share.access`, `webhook.send`, `ratelimit.block`, a
+rejected session, and any event of the product's own that fits no row. A
+class chosen only to avoid a gap says something the record does not.
 
 ## Common fields to attributes
 
@@ -68,6 +84,7 @@ A refused or failed action maps to the same class as its success, with
 | `peer_address` | `src_endpoint.ip` |
 | `client_address` | `src_endpoint.ip`; `peer_address` then goes to `src_endpoint.intermediate_ips` |
 | `target_type: "user"`, `target_id` | `user.uid` in the identity classes |
+| `group_id` | `group.uid` in Group Management |
 | other `target_type`, `target_id` | `resources[].type`, `resources[].uid` in API Activity; `web_resources[]` in Web Resources Activity |
 | `outcome` | `status_id`: `success` 1, `denied`, `rejected` and `failed` 2, `unknown` 0 |
 | `reason`, `error_code` | `status_detail`, `status_code` |
@@ -86,8 +103,12 @@ These decide whether a native record can be mapped at all. Confirm them in
 - Authentication 3002 requires `user` and at least one of `service` and
   `dst_endpoint`. A failed sign-in whose name matched no account has no
   `target_id`; keep that record native.
-- Account Change 3001 and User Access Management 3005 require `user`, the
-  affected account. The administrator goes to `actor`.
+- User Management 3007, and before 1.9.0 Account Change 3001 and User
+  Access Management 3005, require `user`, the affected account. The
+  administrator goes to `actor`.
+- Group Management 3006 requires `group`, from `group_id`. The member goes
+  to `users`.
+- Entity Management 3004 requires `entity`, the setting that changed.
 - API Activity 6003 requires `actor`, `api` (with `operation`) and
   `src_endpoint`. A record without a verified actor, such as a rejected
   session, lacks the first.

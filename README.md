@@ -15,8 +15,8 @@ Skills for coding agents in the Tenzir ecosystem, built on the
 
 - [`tenzir-application-security-logging`](skills/tenzir-application-security-logging/SKILL.md)
   tells a coding agent which security events an app should log, which fields
-  each record carries, and what stays out of logs. Includes an event catalog
-  and an optional OCSF mapping.
+  each record carries, and what stays out of logs. Includes an event catalog,
+  a review procedure for existing apps and an optional OCSF mapping.
 
 ### 🧬 Schemas
 
