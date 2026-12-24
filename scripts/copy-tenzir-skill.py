@@ -54,7 +54,7 @@ OTHER_CORPUS = re.compile(r"^(?:v\d+\.\d+\.\d+|unreleased|latest)(?:/|\.md$)")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 CODE_SPAN = re.compile(r"(`+).*?\1")
 INLINE_LINK = re.compile(r"(\]\(\s*<?)([^)\s>]+)")
-AUTOLINK = re.compile(r"(?<!\\)<(https?://[^>\s]+)>")
+AUTOLINK = re.compile(r"(?<!\\)(?<!\]\()<(https?://[^>\s]+)>")
 # An inline link with a title, whose text is no Markdown.
 TITLED_LINK = re.compile(r"""\]\([^)\s]*\s+(?:"[^"]*"|'[^']*')\)""")
 DEFINITION = re.compile(r"^(\s{0,3}\[[^\]]+\]:\s*<?)([^\s>]+)")
@@ -105,7 +105,12 @@ def map_links(markdown: str, href_map: Callable[[str], str]) -> str:
         if fence is not None:
             out.append(line)
             continue
-        line = DEFINITION.sub(lambda m: m.group(1) + href_map(m.group(2)), line)
+        if DEFINITION.match(line):
+            # What follows the destination is the title, which is text.
+            out.append(
+                DEFINITION.sub(lambda m: m.group(1) + href_map(m.group(2)), line)
+            )
+            continue
         prose, last = [], 0
         for span in CODE_SPAN.finditer(line):
             prose.append(map_prose(line[last : span.start()], href_map))
@@ -289,14 +294,20 @@ def crawl(root: str, jobs: int = 8) -> dict[str, bytes]:
     # share it with the integrations.
     for url in sorted(reserved):
         try:
-            fetch(url)
+            final, _ = fetch(url)
         except urllib.error.HTTPError as error:
-            if error.code not in (404, 410):
+            missing = error.code in (404, 410)
+            if not missing or url.removeprefix(root) in required:
                 raise CopyError(f"cannot download {url}: HTTP {error.code}")
             skipped.append(f"a broken link to {url} (HTTP {error.code})")
             continue
         except OSError as error:
             raise CopyError(f"cannot download {url}: {error}")
+        if final != url:
+            if url.removeprefix(root) in required:
+                raise CopyError(f"{url} redirects to {final}, outside the docs")
+            skipped.append(f"{url}, which redirects to {final} outside the docs")
+            continue
         raise CopyError(
             f"{url} is a docs page where the copy keeps the integrations"
         )
@@ -317,12 +328,8 @@ def localize(files: dict[str, bytes], root: str) -> dict[str, bytes]:
 
 def local_href(href: str, path: str, files: dict[str, bytes], root: str) -> str:
     """A link of a copied page, relative to it if it leads to a copied page."""
-    if not re.match(r"^(?:[a-z][a-z\d+.-]*:|/)", href, re.IGNORECASE):
-        # A relative link to a twin is right as the website wrote it. One to
-        # an integration page itself, without `.md`, is not.
-        address = urldefrag(href).url.split("?")[0]
-        if not address or address.endswith(".md"):
-            return href
+    if not urldefrag(href).url:
+        return href
     target = copy_path(href, source_url(path, root), root)
     if target is None or target not in files:
         return href

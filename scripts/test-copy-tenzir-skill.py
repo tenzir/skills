@@ -265,13 +265,17 @@ class CopyTest(unittest.TestCase):
     def test_turns_only_autolinks_into_links(self) -> None:
         mapped = copy.map_links(
             "<https://a/x.md#(b)> <https://a/[y].md> <https://a/other.md>\n"
-            '[T](t.md "See <https://a/x.md>") \\<https://a/x.md>\n',
+            '[T](t.md "See <https://a/x.md>") \\<https://a/x.md>\n'
+            '[ref]: https://a/t.md "See <https://a/x.md>"\n'
+            "[P](<https://a/p(1).md>)\n",
             lambda href: href if "other" in href else href.removeprefix("https://a/"),
         )
         self.assertEqual(
             mapped,
             "[x.md#(b)](<x.md#(b)>) [\\[y\\].md]([y].md) <https://a/other.md>\n"
-            '[T](t.md "See <https://a/x.md>") \\<https://a/x.md>\n',
+            '[T](t.md "See <https://a/x.md>") \\<https://a/x.md>\n'
+            '[ref]: t.md "See <https://a/x.md>"\n'
+            "[P](<p(1).md>)\n",
         )
 
     def test_rewrites_links_to_copied_pages(self) -> None:
