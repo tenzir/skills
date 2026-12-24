@@ -58,6 +58,7 @@ OPERATORS = """# Operators
 - [Splunk]({site}/product/integrations/splunk)
 - [Planned]({site}/product/integrations/planned)
 - [Logo]({site}/product/integrations/logo.svg)
+- [Moved]({root}integrations/moved.md)
 
 [ref]: {root}guides.md
 
@@ -79,6 +80,7 @@ CATALOG = """# Integration Catalog
 - [Splunk]({site}/product/integrations/splunk.md)
 - [Amazon S3]({site}/product/integrations/amazon/s3.md)
 - [Soon]({site}/product/integrations.md)
+- [Relative](integrations/amazon/s3#setup)
 - [Pricing]({site}/product/pricing.md)
 """
 
@@ -172,6 +174,9 @@ class CopyTest(unittest.TestCase):
         )
         pages["/docs/v5.0.0/guides.md"] = "# Foreign\n"
         pages["/redirects/docs/x.md"] = "# Foreign\n"
+        # The docs have a page where the copy keeps the integrations.
+        mini("taken", "[Taken]({root}integrations/splunk.md)\n")
+        pages["/taken/docs/integrations/splunk.md"] = "# Docs page\n"
         # A page the map links redirects to another release.
         pages["/required/docs/SKILL.md"] = MINI_MAP
         pages["/required/docs/guides.md"] = ("Location", "/docs/v5.0.0/guides.md")
@@ -232,6 +237,7 @@ class CopyTest(unittest.TestCase):
         self.assertIn("- [Splunk](integrations/splunk.md)", catalog)
         self.assertIn("- [Amazon S3](integrations/amazon/s3.md)", catalog)
         self.assertIn("- [Soon](integrations.md)", catalog)
+        self.assertIn("- [Relative](integrations/amazon/s3.md#setup)", catalog)
         splunk = files["integrations/splunk.md"]
         self.assertIn("[where](../reference/operators/where.md)", splunk)
         self.assertIn("[Amazon S3](amazon/s3.md#setup)", splunk)
@@ -246,9 +252,27 @@ class CopyTest(unittest.TestCase):
         self.assertIn("integrations/planned.md (HTTP 404)", warnings)
 
     def test_fails_when_the_docs_take_the_integrations_path(self) -> None:
-        page = self.root + "guides.md"
         with self.assertRaisesRegex(copy.CopyError, "keeps the integrations"):
-            copy.copy_path(f"{self.root}integrations/splunk.md", page, self.root)
+            self.crawl("taken")
+        # A link to a docs page that is gone takes no path.
+        files, root, warnings = self.crawl()
+        self.assertIn(f"broken link to {root}integrations/moved.md", warnings)
+        self.assertIn(
+            f"- [Moved]({root}integrations/moved.md)",
+            copy.localize(files, root)["reference/operators.md"].decode(),
+        )
+
+    def test_turns_only_autolinks_into_links(self) -> None:
+        mapped = copy.map_links(
+            "<https://a/x.md#(b)> <https://a/[y].md> <https://a/other.md>\n"
+            '[T](t.md "See <https://a/x.md>") \\<https://a/x.md>\n',
+            lambda href: href if "other" in href else href.removeprefix("https://a/"),
+        )
+        self.assertEqual(
+            mapped,
+            "[x.md#(b)](<x.md#(b)>) [\\[y\\].md]([y].md) <https://a/other.md>\n"
+            '[T](t.md "See <https://a/x.md>") \\<https://a/x.md>\n',
+        )
 
     def test_rewrites_links_to_copied_pages(self) -> None:
         files = self.copy()
