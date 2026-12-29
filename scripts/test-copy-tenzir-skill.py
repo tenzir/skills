@@ -4,7 +4,8 @@
 # ///
 """Tests for copy-tenzir-skill.py against a local stand-in for tenzir.com.
 
-The site serves its docs at /docs/, whose pages link their absolute addresses.
+The site serves its docs at /docs/, whose pages link their absolute addresses,
+and its integration pages at /product/integrations/.
 Small sites below their own prefix, such as /flaky/docs/, each exercise one
 failure.
 """
@@ -39,6 +40,7 @@ description: >-
 
 Every link below is relative to <{root}>.
 See <{site}/changelog.md> and [integrations]({site}/integrations/splunk.md).
+The catalog is at <{site}/product/integrations.md>.
 
 - [Operators](reference/operators.md)
 - [Guides](guides.md)
@@ -53,6 +55,10 @@ OPERATORS = """# Operators
 - [Gone]({root}reference/operators/gone.md)
 - [Spec]({root}_downloads/node.yaml)
 - [Escape]({root}/tmp/outside.md)
+- [Splunk]({site}/product/integrations/splunk)
+- [Planned]({site}/product/integrations/planned)
+- [Logo]({site}/product/integrations/logo.svg)
+- [Moved]({root}integrations/moved.md)
 
 [ref]: {root}guides.md
 
@@ -68,6 +74,23 @@ Inline `[code]({root}guides.md)` stays.
 WHERE = "# where\n\nSee [Operators]({root}reference/operators.md#top).\n"
 GUIDES = "# Guides\n\nSee [where](reference/operators/where.md).\n"
 
+
+CATALOG = """# Integration Catalog
+
+- [Splunk]({site}/product/integrations/splunk.md)
+- [Amazon S3]({site}/product/integrations/amazon/s3.md)
+- [Soon]({site}/product/integrations.md)
+- [Relative](integrations/amazon/s3#setup)
+- [Pricing]({site}/product/pricing.md)
+"""
+
+SPLUNK = """# Splunk integration
+
+Use [where]({root}reference/operators/where.md) or
+[Amazon S3]({site}/product/integrations/amazon/s3.md#setup).
+"""
+
+S3 = "# Amazon S3 integration\n\nBack to the [catalog]({site}/product/integrations.md).\n"
 
 MINI_MAP = "---\nname: tenzir\n---\n\n- [Guides](guides.md)\n"
 
@@ -121,6 +144,15 @@ class CopyTest(unittest.TestCase):
         }
         for path, text in corpus(cls.root, cls.site).items():
             pages["/docs/" + path] = text
+        for path, text in {
+            "integrations.md": CATALOG,
+            "integrations/splunk.md": SPLUNK,
+            "integrations/amazon/s3.md": S3,
+            # Served, so that only the copy keeps them out of the skill.
+            "integrations/logo.svg.md": "# Logo\n",
+            "pricing.md": "# Pricing\n",
+        }.items():
+            pages["/product/" + path] = text.format(root=cls.root, site=cls.site)
         other_origin = f"http://localhost:{cls.server.server_port}"
 
         def mini(name: str, guides: str, **extra: str | int | tuple[str, str]):
@@ -142,6 +174,9 @@ class CopyTest(unittest.TestCase):
         )
         pages["/docs/v5.0.0/guides.md"] = "# Foreign\n"
         pages["/redirects/docs/x.md"] = "# Foreign\n"
+        # The docs have a page where the copy keeps the integrations.
+        mini("taken", "[Taken]({root}integrations/splunk.md)\n")
+        pages["/taken/docs/integrations/splunk.md"] = "# Docs page\n"
         # A page the map links redirects to another release.
         pages["/required/docs/SKILL.md"] = MINI_MAP
         pages["/required/docs/guides.md"] = ("Location", "/docs/v5.0.0/guides.md")
@@ -182,9 +217,65 @@ class CopyTest(unittest.TestCase):
             [
                 "SKILL.md",
                 "guides.md",
+                "integrations.md",
+                "integrations/amazon/s3.md",
+                "integrations/splunk.md",
                 "reference/operators.md",
                 "reference/operators/where.md",
             ],
+        )
+
+    def test_copies_the_integration_pages_the_docs_link(self) -> None:
+        site = self.site
+        files = self.copy()
+        self.assertIn(
+            "The catalog is at [integrations.md](integrations.md).", files["SKILL.md"]
+        )
+        operators = files["reference/operators.md"]
+        self.assertIn("- [Splunk](../integrations/splunk.md)", operators)
+        catalog = files["integrations.md"]
+        self.assertIn("- [Splunk](integrations/splunk.md)", catalog)
+        self.assertIn("- [Amazon S3](integrations/amazon/s3.md)", catalog)
+        self.assertIn("- [Soon](integrations.md)", catalog)
+        self.assertIn("- [Relative](integrations/amazon/s3.md#setup)", catalog)
+        splunk = files["integrations/splunk.md"]
+        self.assertIn("[where](../reference/operators/where.md)", splunk)
+        self.assertIn("[Amazon S3](amazon/s3.md#setup)", splunk)
+        self.assertIn(
+            "[catalog](../../integrations.md)", files["integrations/amazon/s3.md"]
+        )
+        # Other product pages, files, and integrations without a page stay links.
+        self.assertIn(f"- [Pricing]({site}/product/pricing.md)", catalog)
+        self.assertIn(f"- [Logo]({site}/product/integrations/logo.svg)", operators)
+        self.assertIn(f"- [Planned]({site}/product/integrations/planned)", operators)
+        _, _, warnings = self.crawl()
+        self.assertIn("integrations/planned.md (HTTP 404)", warnings)
+
+    def test_fails_when_the_docs_take_the_integrations_path(self) -> None:
+        with self.assertRaisesRegex(copy.CopyError, "keeps the integrations"):
+            self.crawl("taken")
+        # A link to a docs page that is gone takes no path.
+        files, root, warnings = self.crawl()
+        self.assertIn(f"broken link to {root}integrations/moved.md", warnings)
+        self.assertIn(
+            f"- [Moved]({root}integrations/moved.md)",
+            copy.localize(files, root)["reference/operators.md"].decode(),
+        )
+
+    def test_turns_only_autolinks_into_links(self) -> None:
+        mapped = copy.map_links(
+            "<https://a/x.md#(b)> <https://a/[y].md> <https://a/other.md>\n"
+            '[T](t.md "See <https://a/x.md>") \\<https://a/x.md>\n'
+            '[ref]: https://a/t.md "See <https://a/x.md>"\n'
+            "[P](<https://a/p(1).md>)\n",
+            lambda href: href if "other" in href else href.removeprefix("https://a/"),
+        )
+        self.assertEqual(
+            mapped,
+            "[x.md#(b)](<x.md#(b)>) [\\[y\\].md]([y].md) <https://a/other.md>\n"
+            '[T](t.md "See <https://a/x.md>") \\<https://a/x.md>\n'
+            '[ref]: t.md "See <https://a/x.md>"\n'
+            "[P](<p(1).md>)\n",
         )
 
     def test_rewrites_links_to_copied_pages(self) -> None:
