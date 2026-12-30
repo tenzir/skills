@@ -139,9 +139,9 @@ to_opensearch "localhost:9200", action="create", index="main"
 * [`accept_opensearch`](accept_opensearch.md)
 * [`to_elasticsearch`](to_elasticsearch.md)
 * [Map to ECS](../../guides/normalize/map-to-ecs.md)
-* [Opensearch](https://tenzir.com/product/integrations/opensearch)
-* [Elasticsearch](https://tenzir.com/product/integrations/elasticsearch)
-* [Victorialogs](https://tenzir.com/product/integrations/victorialogs)
+* [Opensearch](../../integrations/opensearch.md)
+* [Elasticsearch](../../integrations/elasticsearch.md)
+* [Victorialogs](../../integrations/victorialogs.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

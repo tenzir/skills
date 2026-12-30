@@ -82,6 +82,6 @@ from_ftp "ftp://user:pass@ftp.example.org/events.json.gz" {
 ## See Also
 
 * [`to_ftp`](to_ftp.md)
-* [Ftp](https://tenzir.com/product/integrations/ftp)
+* [Ftp](../../integrations/ftp.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

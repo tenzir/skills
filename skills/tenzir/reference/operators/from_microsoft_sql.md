@@ -258,6 +258,6 @@ from_microsoft_sql table="dbo.events",
 
 ## See Also
 
-* [Sql server](https://tenzir.com/product/integrations/microsoft/sql-server)
+* [Sql server](../../integrations/microsoft/sql-server.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

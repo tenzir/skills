@@ -135,7 +135,7 @@ to_google_cloud_logging log_id="LOG_ID", project="PROJECT_ID"
 ## See Also
 
 * [`to_google_secops`](to_google_secops.md)
-* [Cloud logging](https://tenzir.com/product/integrations/google/cloud-logging)
+* [Cloud logging](../../integrations/google/cloud-logging.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

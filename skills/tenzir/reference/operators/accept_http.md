@@ -165,6 +165,6 @@ accept_http "0.0.0.0:8443" {
 * [`to_http`](to_http.md)
 * [`serve_http`](serve_http.md)
 * [Fetch via HTTP and APIs](../../guides/collect/fetch-via-http-and-apis.md)
-* [Http](https://tenzir.com/product/integrations/http)
+* [Http](../../integrations/http.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

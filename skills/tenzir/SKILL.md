@@ -38,7 +38,7 @@ Navigate the documentation based on the type of question:
 |---|---|
 | "How do I…" tasks | [Guides](guides.md) — step-by-step instructions organized by task |
 | Operator or function syntax | [Operator Index](reference/operators.md) or [Function Index](reference/functions.md), then the specific page |
-| Integration setup (Splunk, Kafka, S3…) | <https://tenzir.com/product/integrations.md> — per-product setup and pipeline examples |
+| Integration setup (Splunk, Kafka, S3…) | [integrations.md](integrations.md) — per-product setup and pipeline examples |
 | Concepts (deployments, workspaces, pipelines) | [Explanations](explanations.md) — architecture and design |
 | Learning from scratch | [Tutorials](tutorials.md) — guided lessons |
 | Mapping events to OCSF | [Map to OCSF](guides/normalize/map-to-ocsf.md) — return minimal OCSF: set `class_uid`, `metadata.version`, and the integer enums such as `activity_id`, and leave their string siblings to [ocsf_derive](reference/functions/ocsf_derive.md), which adds them where a consumer needs them. Validate the mapping with [ocsf_cast](reference/functions/ocsf_cast.md) in the package tests |
@@ -64,7 +64,7 @@ memory:
 | Topic | Where to look |
 |---|---|
 | Release notes, "when was X added/changed" | <https://tenzir.com/changelog.md> |
-| Integrations with third-party products | <https://tenzir.com/product/integrations.md> |
+| Integrations with third-party products | [integrations.md](integrations.md) |
 | The platform, its API, the Helm chart, and the test and ship frameworks | <https://tenzir.com/docs/llms.txt> — they ship on their own schedule, so only the current documentation has them |
 | Blog posts and announcements | <https://tenzir.com/blog.md> |
 | Solution use cases | <https://tenzir.com/solutions.md> |
@@ -76,7 +76,7 @@ memory:
 → Read [where](reference/operators/where.md), explain the syntax, show the doc's TQL examples.
 
 **Integration question** — *"How do I send data to Splunk?"*
-→ Read <https://tenzir.com/product/integrations/splunk.md> and [to_splunk](reference/operators/to_splunk.md), provide the pipeline example from the page.
+→ Read [integrations/splunk.md](integrations/splunk.md) and [to_splunk](reference/operators/to_splunk.md), provide the pipeline example from the page.
 
 **Task question** — *"How do I parse syslog?"*
 → Read [Parse delimited text](guides/parse/parse-delimited-text.md) and

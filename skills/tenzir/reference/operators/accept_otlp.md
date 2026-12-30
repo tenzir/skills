@@ -266,6 +266,6 @@ Configure OpenTelemetry SDKs or the OpenTelemetry Collector to use `http/protobu
 ## See also
 
 * [Get data from the network](../../guides/collect/get-data-from-the-network.md)
-* [Http](https://tenzir.com/product/integrations/http)
+* [Http](../../integrations/http.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

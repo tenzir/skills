@@ -99,7 +99,7 @@ accept_opensearch "0.0.0.0:8443",
 
 * [`to_opensearch`](to_opensearch.md)
 * [`accept_elasticsearch`](accept_elasticsearch.md)
-* [Opensearch](https://tenzir.com/product/integrations/opensearch)
-* [Elasticsearch](https://tenzir.com/product/integrations/elasticsearch)
+* [Opensearch](../../integrations/opensearch.md)
+* [Elasticsearch](../../integrations/elasticsearch.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

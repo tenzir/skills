@@ -362,6 +362,6 @@ This retries transient transport failures and HTTP `429` and `5xx` responses up 
 * [Fetch via HTTP and APIs](../../guides/collect/fetch-via-http-and-apis.md)
 * [Enrich with threat intel](../../guides/enrich/enrich-with-threat-intel.md)
 * [Use lookup tables](../../guides/enrich/use-lookup-tables.md)
-* [Http](https://tenzir.com/product/integrations/http)
+* [Http](../../integrations/http.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

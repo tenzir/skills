@@ -222,6 +222,6 @@ The input emits the MQTT topic and stores the JSON message under `payload`.
 
 ## See also
 
-* [Fluent bit](https://tenzir.com/product/integrations/fluent-bit)
+* [Fluent bit](../../integrations/fluent-bit.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

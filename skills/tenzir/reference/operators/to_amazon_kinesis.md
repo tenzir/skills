@@ -168,7 +168,7 @@ to_amazon_kinesis "security-events",
 
 * [`from_amazon_kinesis`](from_amazon_kinesis.md)
 * [Send to destinations](../../guides/route/send-to-destinations.md)
-* [Kinesis](https://tenzir.com/product/integrations/amazon/kinesis)
+* [Kinesis](../../integrations/amazon/kinesis.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

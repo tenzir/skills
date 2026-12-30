@@ -236,4 +236,4 @@ this = {
 * [Create multi-stage detectors](create-multi-stage-detectors.md)
 * [Manage packages](../manage-packages.md)
 * [Map to OCSF](../normalize/map-to-ocsf.md)
-* [Windows event logs](https://tenzir.com/product/integrations/microsoft/windows-event-logs)
+* [Windows event logs](../../integrations/microsoft/windows-event-logs.md)

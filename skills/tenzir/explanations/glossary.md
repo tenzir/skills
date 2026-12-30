@@ -173,7 +173,7 @@ Documentation and prebuilt TQL for working with one third-party product.
 
 An integration tells you which operators to use for a given vendor, what to configure on their side, and which [package](glossary.md#package) provides operators for it if one exists.
 
-* List of [all integrations](https://tenzir.com/product/integrations)
+* List of [all integrations](../integrations.md)
 * [Does Tenzir have an integration for my system or format?](https://tenzir.com/faqs/does-tenzir-have-an-integration-for-x)
 
 ## Library

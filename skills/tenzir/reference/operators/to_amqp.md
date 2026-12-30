@@ -129,7 +129,7 @@ to_amqp "amqp://broker/vhost", message=payload, options={
 
 * [`from_amqp`](from_amqp.md)
 * [Send to destinations](../../guides/route/send-to-destinations.md)
-* [Amqp](https://tenzir.com/product/integrations/amqp)
+* [Amqp](../../integrations/amqp.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

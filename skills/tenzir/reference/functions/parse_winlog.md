@@ -356,6 +356,6 @@ where System.EventID in [4624, 4625]
 
 * [`parse_xml`](parse_xml.md)
 * [`parse_syslog`](parse_syslog.md)
-* [Windows event logs](https://tenzir.com/product/integrations/microsoft/windows-event-logs)
+* [Windows event logs](../../integrations/microsoft/windows-event-logs.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

@@ -185,7 +185,7 @@ to_amazon_cloudwatch "/tenzir/events",
 ## See Also
 
 * [`from_amazon_cloudwatch`](from_amazon_cloudwatch.md)
-* [Cloudwatch](https://tenzir.com/product/integrations/amazon/cloudwatch)
+* [Cloudwatch](../../integrations/amazon/cloudwatch.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

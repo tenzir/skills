@@ -313,8 +313,8 @@ where severity_id >= 4
 
 * [`to_iceberg`](to_iceberg.md)
 * [Read from data stores](../../guides/collect/read-from-data-stores.md)
-* [Iceberg](https://tenzir.com/product/integrations/iceberg)
-* [Glue](https://tenzir.com/product/integrations/amazon/glue)
-* [Cloud lakehouse](https://tenzir.com/product/integrations/google/cloud-lakehouse)
+* [Iceberg](../../integrations/iceberg.md)
+* [Glue](../../integrations/amazon/glue.md)
+* [Cloud lakehouse](../../integrations/google/cloud-lakehouse.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.

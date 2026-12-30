@@ -315,7 +315,7 @@ to_google_secops \
 
 * [`to_google_cloud_logging`](to_google_cloud_logging.md)
 * [Map to UDM](../../guides/normalize/map-to-udm.md)
-* [Secops](https://tenzir.com/product/integrations/google/secops)
+* [Secops](../../integrations/google/secops.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
 

@@ -171,11 +171,11 @@ The role’s trust policy must allow your active principal (for example an EC2 i
 * [`to_s3`](operators/to_s3.md)
 * [`to_amazon_sqs`](operators/to_amazon_sqs.md)
 * [Azure Authentication](azure-authentication.md)
-* [Cloudwatch](https://tenzir.com/product/integrations/amazon/cloudwatch)
-* [Glue](https://tenzir.com/product/integrations/amazon/glue)
-* [Msk](https://tenzir.com/product/integrations/amazon/msk)
-* [S3](https://tenzir.com/product/integrations/amazon/s3)
-* [Security lake](https://tenzir.com/product/integrations/amazon/security-lake)
-* [Sqs](https://tenzir.com/product/integrations/amazon/sqs)
+* [Cloudwatch](../integrations/amazon/cloudwatch.md)
+* [Glue](../integrations/amazon/glue.md)
+* [Msk](../integrations/amazon/msk.md)
+* [S3](../integrations/amazon/s3.md)
+* [Security lake](../integrations/amazon/security-lake.md)
+* [Sqs](../integrations/amazon/sqs.md)
 
 Stability: Evolving. Ready to use. Its interface may change or go away in any release, and the changelog announces each change.
