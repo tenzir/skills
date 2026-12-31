@@ -114,7 +114,7 @@ section: "Integrations"
 - [Azure Data Lake Storage (ADLS)](integrations.md): Microsoft's scalable and secure data lake solution, the primary destination for security data archival and analytics within the Azure ecosystem. Status: planned. Subcategory: Object Storage.
 - [ClickHouse](integrations/clickhouse.md): Send structured events to ClickHouse tables. Status: available. Subcategory: Analytical Database.
 - [Cloud Lakehouse](integrations/google/cloud-lakehouse.md): Read and write Iceberg tables in Google's Lakehouse for Apache Iceberg (formerly BigLake) and query them with BigQuery. Status: available. Subcategory: Lakehouse.
-- [Databricks](integrations.md): A unified platform for data and AI, enabling advanced analytics and machine learning on security data stored in an open "lakehouse" format. Status: planned. Subcategory: Lakehouse.
+- [Databricks](integrations/databricks.md): Load normalized security events into Delta tables in Databricks Unity Catalog. Status: available. Subcategory: Lakehouse.
 - [DuckDB](integrations/duckdb.md): Read from and write to DuckDB database files with an embedded DuckDB engine. Status: available. Subcategory: Analytical Database.
 - [Elasticsearch](integrations/elasticsearch.md): Index, search, and analyze data in a distributed and scalable manner. Status: available. Subcategory: Search & Analytics.
 - [Google Cloud Storage](integrations/google/cloud-storage.md): Store, retrieve, and manage data objects across a scalable, cloud-based environment. Status: available. Subcategory: Object Storage.
